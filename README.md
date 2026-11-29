@@ -5,7 +5,7 @@
 
 **The design layer for the agent era.**
 
-> **Prerelease channel.** This `develop` branch installs `@imgly/codesign-mcp@0.8.1-next.20261127134339.g3c22828` —
+> **Prerelease channel.** This `develop` branch installs `@imgly/codesign-mcp@0.8.1-next.20261129074610.g52286db` —
 > unreleased builds, published on every merge to IMG.LY's development branch.
 > For the stable release, use the [`main` branch](https://github.com/imgly/codesign/tree/main).
 
@@ -128,21 +128,24 @@ print, video, and social:
   in the plugin folder. Both run over stdio. IMG.LY's CE.SDK engine imports, renders and exports on your machine,
   from your files, and designs are saved in a local workspace.
 - **A launcher, and the runtime it installs.** The plugin carries only
-  launchers: `runtime/codesign`, a `sh` script (`codesign.cmd` on
-  Windows); the native launcher of each OS in `runtime/launcher/`, which answers
-  from `runtime/answers.json` until the runtime is installed; and readable
-  JavaScript modules in `runtime/codesign-shim/` that run on your Node.js, for
-  Windows and the other hosts, which answer from `runtime/snapshot.json`. The runtime (CoDesign with its own Node.js, a CE.SDK engine and its
+  launchers: `runtime/codesign`, a `sh` script; `runtime/codesign.exe`, the
+  native launcher on Windows, and the native launcher of macOS and Linux in
+  `runtime/launcher/`, which answer from `runtime/answers.json` until the
+  runtime is installed; and readable JavaScript modules in
+  `runtime/codesign-shim/` that run on your Node.js, for the other hosts, which
+  answer from `runtime/snapshot.json`. The runtime (CoDesign with its own Node.js, a CE.SDK engine and its
   assets) is downloaded into `~/.codesign` from IMG.LY's release server,
   `https://get.codesign.co/runtime/<channel>/`, and checks there for an update
   every 6 hours. Every download is listed in a release manifest signed with
   IMG.LY's Ed25519 key, which the launcher carries, and must match the SHA-256
   and size the manifest gives; a manifest older than the last one accepted is
   refused.
-- **The native launcher (macOS and Linux).** There `runtime/codesign` starts
-  `runtime/launcher/<platform>/codesign`, a program IMG.LY compiles from Go
-  (its standard library, and Mozilla's root certificates from
-  `golang.org/x/crypto` for a system that has none). Until the runtime is
+- **The native launcher (macOS, Linux and Windows).** On macOS and Linux
+  `runtime/codesign` starts `runtime/launcher/<platform>/codesign`; on Windows
+  Claude Code starts `runtime/codesign.exe`, signed by IMG.LY. Both are programs
+  IMG.LY compiles from Go (its standard library, Mozilla's root certificates from
+  `golang.org/x/crypto` for a system that has none, and on Windows
+  `golang.org/x/sys`). Until the runtime is
   installed it answers from `runtime/answers.json` and downloads the runtime
   from the same release server. Before it runs anything it downloaded, it checks
   the release manifest's Ed25519 signature with IMG.LY's key, which it carries,
@@ -187,18 +190,18 @@ print, video, and social:
 
 > **Read this first — the failure modes below are silent.**
 
-- **Claude Code on macOS and Linux needs no Node.js.** There it starts the
-  native launcher the plugin carries, which installs and starts the runtime
-  without Node. musl Linux (Alpine) is not supported. Claude Code on Windows needs Node.js ≥ 18 on `PATH` until the
-  runtime is installed, and Codex, Copilot CLI, Antigravity and Cursor (untested)
-  on every start. On an older Node the server says what to install. With no Node
-  at all those hosts cannot start it and report the server as failed with no
-  useful reason — typically `spawn node ENOENT`, `local: 0` or
-  `MCP error -32000`. The direct recipes need Node.js ≥ 22.15. Install Node
-  first: <https://nodejs.org>, or see <https://codesign.co/install>.
+- **Claude Code needs no Node.js.** On macOS, Linux and Windows it starts
+  the native launcher the plugin carries, which installs and starts the runtime
+  without Node. musl Linux (Alpine) is not supported. Codex, Copilot CLI,
+  Antigravity and Cursor (untested) need Node.js ≥ 18 on `PATH` on every start.
+  On an older Node the server says what to install. With no Node at all those
+  hosts cannot start it and report the server as failed with no useful reason —
+  typically `spawn node ENOENT`, `local: 0` or `MCP error -32000`. The direct
+  recipes need Node.js ≥ 22.15. Install Node first: <https://nodejs.org>, or see
+  <https://codesign.co/install>.
 - **The runtime updates itself.** It checks its channel for an update every 6
   hours, with no plugin update. The launcher changes only with a plugin update.
-- **Pin `@0.8.1-next.20261127134339.g3c22828` — every direct recipe names that exact version.** Each release
+- **Pin `@0.8.1-next.20261129074610.g52286db` — every direct recipe names that exact version.** Each release
   republishes this repo with a new pin — update your recipe to
   move forward.
 - **Windows: the direct recipes need WSL.** Hosts that spawn `npx` directly
@@ -206,8 +209,7 @@ print, video, and social:
   ([anthropics/claude-code#58510](https://github.com/anthropics/claude-code/issues/58510)).
   The plugin runs no `npx` and needs no Git to run; Claude Code needs `git` to add the plugin from a GitHub marketplace. Claude Code, Codex and Copilot CLI
   start it natively on Windows; Antigravity and Cursor on Windows are untested.
-  Without Node, Claude Code can use the plugin if you first run
-  `irm https://get.codesign.co/runtime/next/install.ps1 | iex`.
+  Windows on ARM is untested: the plugin ships the native launcher for x64 only.
 
 ## Install
 
@@ -223,7 +225,7 @@ claude plugin install codesign@imgly-codesign-next
 Or add the MCP server directly, without the plugin:
 
 ```bash
-claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261127134339.g3c22828 stdio
+claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129074610.g52286db stdio
 ```
 
 ### Codex
@@ -238,7 +240,7 @@ codex plugin add codesign@imgly-codesign-next
 Or add the MCP server directly, without the plugin:
 
 ```bash
-codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261127134339.g3c22828 stdio
+codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129074610.g52286db stdio
 ```
 
 ### Antigravity CLI
@@ -253,7 +255,7 @@ agy plugin install ./codesign/plugins/codesign
 Or add the MCP server directly, without the plugin:
 
 ```bash
-agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261127134339.g3c22828 stdio
+agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129074610.g52286db stdio
 ```
 
 ### GitHub Copilot CLI
@@ -268,7 +270,7 @@ copilot plugin install codesign@imgly-codesign-next
 Or add the MCP server directly, without the plugin:
 
 ```bash
-copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261127134339.g3c22828 stdio
+copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129074610.g52286db stdio
 ```
 
 ### Cursor
@@ -295,7 +297,7 @@ Or add the MCP server directly, without the plugin, in `.cursor/mcp.json`:
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.8.1-next.20261127134339.g3c22828",
+        "@imgly/codesign-mcp@0.8.1-next.20261129074610.g52286db",
         "stdio"
       ]
     }
@@ -315,7 +317,7 @@ the top-level key differ. Add this block to the host’s MCP config:
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.8.1-next.20261127134339.g3c22828",
+        "@imgly/codesign-mcp@0.8.1-next.20261129074610.g52286db",
         "stdio"
       ]
     }
@@ -338,7 +340,7 @@ VS Code (`servers` key):
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.8.1-next.20261127134339.g3c22828",
+        "@imgly/codesign-mcp@0.8.1-next.20261129074610.g52286db",
         "stdio"
       ]
     }
@@ -356,7 +358,7 @@ Zed (`context_servers`):
         "path": "npx",
         "args": [
           "-y",
-          "@imgly/codesign-mcp@0.8.1-next.20261127134339.g3c22828",
+          "@imgly/codesign-mcp@0.8.1-next.20261129074610.g52286db",
           "stdio"
         ]
       }

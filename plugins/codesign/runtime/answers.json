@@ -1,5 +1,5 @@
 {
-  "runtime": "0.8.1-next.20261127134339.g3c22828",
+  "runtime": "0.8.1-next.20261129074610.g52286db",
   "protocolVersions": [
     "2025-11-25",
     "2025-06-18",
@@ -25,7 +25,7 @@
     },
     "serverInfo": {
       "name": "codesign",
-      "version": "0.8.1-next.20261127134339.g3c22828",
+      "version": "0.8.1-next.20261129074610.g52286db",
       "websiteUrl": "https://codesign.co",
       "icons": [
         {
@@ -883,13 +883,13 @@
               },
               {
                 "uri": "skill://codesign/animate/reference/schedule.md",
-                "digest": "sha256:136c37d13f6b062e8d3885f56c9379cf6ce2d7ab8d469957be7fc58ccb344185",
-                "size": 25384
+                "digest": "sha256:24319191cec29c3d4ef10d2dd323f97cba8d5301de1085249d18e29008282e0b",
+                "size": 25578
               },
               {
                 "uri": "skill://codesign/animate/reference/styles.md",
-                "digest": "sha256:7e429873e04e9a5ea887c2c4e360a3d607d5a2c4a1351f187752c018b129d2b0",
-                "size": 2378
+                "digest": "sha256:78bb0a5f87d53eec947a0413f8b18199443551f9a438aa702891aadc2952135f",
+                "size": 2549
               }
             ]
           },
@@ -2087,13 +2087,13 @@
               },
               {
                 "uri": "skill://codesign/animate/reference/schedule.md",
-                "digest": "sha256:136c37d13f6b062e8d3885f56c9379cf6ce2d7ab8d469957be7fc58ccb344185",
-                "size": 25384
+                "digest": "sha256:24319191cec29c3d4ef10d2dd323f97cba8d5301de1085249d18e29008282e0b",
+                "size": 25578
               },
               {
                 "uri": "skill://codesign/animate/reference/styles.md",
-                "digest": "sha256:7e429873e04e9a5ea887c2c4e360a3d607d5a2c4a1351f187752c018b129d2b0",
-                "size": 2378
+                "digest": "sha256:78bb0a5f87d53eec947a0413f8b18199443551f9a438aa702891aadc2952135f",
+                "size": 2549
               }
             ]
           },
