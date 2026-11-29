@@ -5,7 +5,7 @@
 
 **The design layer for the agent era.**
 
-> **Prerelease channel.** This `develop` branch installs `@imgly/codesign-mcp@0.8.1-next.20261129131105.g27573c6` —
+> **Prerelease channel.** This `develop` branch installs `@imgly/codesign-mcp@0.8.1-next.20261129171434.gb9b4a36` —
 > unreleased builds, published on every merge to IMG.LY's development branch.
 > For the stable release, use the [`main` branch](https://github.com/imgly/codesign/tree/main).
 
@@ -158,9 +158,11 @@ print, video, and social:
   client's config; once CoDesign is installed, `cdsn telemetry off` turns it
   off too.
 - **Where the signed launchers come from.** IMG.LY's release workflow builds
-  them from the launcher's source, signs them (on Windows with Azure Artifact Signing) and stores each
+  them from the launcher's source, signs them (on macOS with IMG.LY's Developer ID, notarized by Apple; on Windows with Azure Artifact Signing) and stores each
   once on IMG.LY's release server. The files in this plugin are those bytes; to
   check one, download it and compare its SHA-256:
+  - `runtime/launcher/darwin-arm64/codesign`: <https://get.codesign.co/launcher/4aed6f552de0/darwin-arm64/codesign>, SHA-256 `da4757b305ceccd3152ed008e150eff82886be25fc7928dbc96264ae9f37f9da`
+  - `runtime/launcher/darwin-x64/codesign`: <https://get.codesign.co/launcher/4aed6f552de0/darwin-x64/codesign>, SHA-256 `6d8d980ba1116466dc3d67cbf7e1f52e5af50b5f2129e76d3d995e128796ee4d`
   - `runtime/codesign.exe`: <https://get.codesign.co/launcher/4aed6f552de0/win32-x64/codesign.exe>, SHA-256 `5317ddf7943215b9175d9f66fe08504b0fdc610257bc8a6c67966f93ceaf4ac6`
 - **No hooks.** The plugin runs nothing at session start. When the runtime
   is missing, the server answers from `runtime/answers.json` (the native launcher) or
@@ -206,7 +208,7 @@ print, video, and social:
   <https://codesign.co/install>.
 - **The runtime updates itself.** It checks its channel for an update every 6
   hours, with no plugin update. The launcher changes only with a plugin update.
-- **Pin `@0.8.1-next.20261129131105.g27573c6` — every direct recipe names that exact version.** Each release
+- **Pin `@0.8.1-next.20261129171434.gb9b4a36` — every direct recipe names that exact version.** Each release
   republishes this repo with a new pin — update your recipe to
   move forward.
 - **Windows: the direct recipes need WSL.** Hosts that spawn `npx` directly
@@ -230,7 +232,7 @@ claude plugin install codesign@imgly-codesign-next
 Or add the MCP server directly, without the plugin:
 
 ```bash
-claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129131105.g27573c6 stdio
+claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129171434.gb9b4a36 stdio
 ```
 
 ### Codex
@@ -245,7 +247,7 @@ codex plugin add codesign@imgly-codesign-next
 Or add the MCP server directly, without the plugin:
 
 ```bash
-codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129131105.g27573c6 stdio
+codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129171434.gb9b4a36 stdio
 ```
 
 ### Antigravity CLI
@@ -260,7 +262,7 @@ agy plugin install ./codesign/plugins/codesign
 Or add the MCP server directly, without the plugin:
 
 ```bash
-agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129131105.g27573c6 stdio
+agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129171434.gb9b4a36 stdio
 ```
 
 ### GitHub Copilot CLI
@@ -275,7 +277,7 @@ copilot plugin install codesign@imgly-codesign-next
 Or add the MCP server directly, without the plugin:
 
 ```bash
-copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129131105.g27573c6 stdio
+copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129171434.gb9b4a36 stdio
 ```
 
 ### Cursor
@@ -302,7 +304,7 @@ Or add the MCP server directly, without the plugin, in `.cursor/mcp.json`:
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.8.1-next.20261129131105.g27573c6",
+        "@imgly/codesign-mcp@0.8.1-next.20261129171434.gb9b4a36",
         "stdio"
       ]
     }
@@ -322,7 +324,7 @@ the top-level key differ. Add this block to the host’s MCP config:
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.8.1-next.20261129131105.g27573c6",
+        "@imgly/codesign-mcp@0.8.1-next.20261129171434.gb9b4a36",
         "stdio"
       ]
     }
@@ -345,7 +347,7 @@ VS Code (`servers` key):
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.8.1-next.20261129131105.g27573c6",
+        "@imgly/codesign-mcp@0.8.1-next.20261129171434.gb9b4a36",
         "stdio"
       ]
     }
@@ -363,7 +365,7 @@ Zed (`context_servers`):
         "path": "npx",
         "args": [
           "-y",
-          "@imgly/codesign-mcp@0.8.1-next.20261129131105.g27573c6",
+          "@imgly/codesign-mcp@0.8.1-next.20261129171434.gb9b4a36",
           "stdio"
         ]
       }
