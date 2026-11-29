@@ -24,9 +24,10 @@ case $machine in
   'Linux aarch64' | 'Linux arm64') native=linux-arm64 ;;
   *) native=none ;;
 esac
+home=${IMGLY_CODESIGN_HOME:-$HOME/.codesign}
 launcher=$here/launcher/$native/codesign
 if [ -x "$launcher" ]; then
-  # Gatekeeper blocks a quarantined, unnotarized binary without a word: start without it.
+  # Gatekeeper blocks a quarantined, unnotarized binary without a word; a notarized one starts once it is installed.
   case $native in
     darwin-*)
       # Go builds run on macOS 12 (Darwin 21) and newer only.
@@ -37,17 +38,20 @@ if [ -x "$launcher" ]; then
       esac
       if [ "$darwin" -lt 21 ]; then
         :
-      elif /usr/bin/xattr -p com.apple.quarantine "$launcher" >/dev/null 2>&1; then
-        echo "CoDesign: macOS holds $launcher in quarantine (a downloaded copy), so it starts without it" >&2
-      else
+      elif ! /usr/bin/xattr -p com.apple.quarantine "$launcher" >/dev/null 2>&1; then
         exec "$launcher" mcp
+      elif [ -x "$home/bin/cdsn" ]; then
+        exec "$home/bin/cdsn" mcp
+      elif [ -e "${launcher%/*}/notarized" ]; then
+        exec "$launcher" mcp
+      else
+        echo "CoDesign: macOS holds $launcher in quarantine (a downloaded copy), so it starts without it" >&2
       fi
       ;;
     *) exec "$launcher" mcp ;;
   esac
 fi
 
-home=${IMGLY_CODESIGN_HOME:-$HOME/.codesign}
 [ -x "$home/bin/cdsn" ] && exec "$home/bin/cdsn" mcp
 
 version=$(node --version 2>/dev/null) || version=

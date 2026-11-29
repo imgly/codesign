@@ -5,7 +5,7 @@
 
 **The design layer for the agent era.**
 
-> **Prerelease channel.** This `develop` branch installs `@imgly/codesign-mcp@0.8.1-next.20261129075701.g40177fd` —
+> **Prerelease channel.** This `develop` branch installs `@imgly/codesign-mcp@0.8.1-next.20261129131105.g27573c6` —
 > unreleased builds, published on every merge to IMG.LY's development branch.
 > For the stable release, use the [`main` branch](https://github.com/imgly/codesign/tree/main).
 
@@ -157,6 +157,11 @@ print, video, and social:
   `IMGLY_ERROR_REPORTING=off` in the `env` of CoDesign's entry in your MCP
   client's config; once CoDesign is installed, `cdsn telemetry off` turns it
   off too.
+- **Where the signed launchers come from.** IMG.LY's release workflow builds
+  them from the launcher's source, signs them (on Windows with Azure Artifact Signing) and stores each
+  once on IMG.LY's release server. The files in this plugin are those bytes; to
+  check one, download it and compare its SHA-256:
+  - `runtime/codesign.exe`: <https://get.codesign.co/launcher/4aed6f552de0/win32-x64/codesign.exe>, SHA-256 `5317ddf7943215b9175d9f66fe08504b0fdc610257bc8a6c67966f93ceaf4ac6`
 - **No hooks.** The plugin runs nothing at session start. When the runtime
   is missing, the server answers from `runtime/answers.json` (the native launcher) or
   `runtime/snapshot.json` (the shim) and installs it
@@ -201,7 +206,7 @@ print, video, and social:
   <https://codesign.co/install>.
 - **The runtime updates itself.** It checks its channel for an update every 6
   hours, with no plugin update. The launcher changes only with a plugin update.
-- **Pin `@0.8.1-next.20261129075701.g40177fd` — every direct recipe names that exact version.** Each release
+- **Pin `@0.8.1-next.20261129131105.g27573c6` — every direct recipe names that exact version.** Each release
   republishes this repo with a new pin — update your recipe to
   move forward.
 - **Windows: the direct recipes need WSL.** Hosts that spawn `npx` directly
@@ -225,7 +230,7 @@ claude plugin install codesign@imgly-codesign-next
 Or add the MCP server directly, without the plugin:
 
 ```bash
-claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129075701.g40177fd stdio
+claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129131105.g27573c6 stdio
 ```
 
 ### Codex
@@ -240,7 +245,7 @@ codex plugin add codesign@imgly-codesign-next
 Or add the MCP server directly, without the plugin:
 
 ```bash
-codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129075701.g40177fd stdio
+codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129131105.g27573c6 stdio
 ```
 
 ### Antigravity CLI
@@ -255,7 +260,7 @@ agy plugin install ./codesign/plugins/codesign
 Or add the MCP server directly, without the plugin:
 
 ```bash
-agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129075701.g40177fd stdio
+agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129131105.g27573c6 stdio
 ```
 
 ### GitHub Copilot CLI
@@ -270,7 +275,7 @@ copilot plugin install codesign@imgly-codesign-next
 Or add the MCP server directly, without the plugin:
 
 ```bash
-copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129075701.g40177fd stdio
+copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261129131105.g27573c6 stdio
 ```
 
 ### Cursor
@@ -297,7 +302,7 @@ Or add the MCP server directly, without the plugin, in `.cursor/mcp.json`:
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.8.1-next.20261129075701.g40177fd",
+        "@imgly/codesign-mcp@0.8.1-next.20261129131105.g27573c6",
         "stdio"
       ]
     }
@@ -317,7 +322,7 @@ the top-level key differ. Add this block to the host’s MCP config:
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.8.1-next.20261129075701.g40177fd",
+        "@imgly/codesign-mcp@0.8.1-next.20261129131105.g27573c6",
         "stdio"
       ]
     }
@@ -340,7 +345,7 @@ VS Code (`servers` key):
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.8.1-next.20261129075701.g40177fd",
+        "@imgly/codesign-mcp@0.8.1-next.20261129131105.g27573c6",
         "stdio"
       ]
     }
@@ -358,7 +363,7 @@ Zed (`context_servers`):
         "path": "npx",
         "args": [
           "-y",
-          "@imgly/codesign-mcp@0.8.1-next.20261129075701.g40177fd",
+          "@imgly/codesign-mcp@0.8.1-next.20261129131105.g27573c6",
           "stdio"
         ]
       }
