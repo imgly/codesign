@@ -1,5 +1,5 @@
 {
-  "runtime": "0.8.1-next.20261130091621.ge97e02f",
+  "runtime": "0.8.1-next.20261130093011.g53c318d",
   "protocolVersions": [
     "2025-11-25",
     "2025-06-18",
@@ -25,7 +25,7 @@
     },
     "serverInfo": {
       "name": "codesign",
-      "version": "0.8.1-next.20261130091621.ge97e02f",
+      "version": "0.8.1-next.20261130093011.g53c318d",
       "websiteUrl": "https://codesign.co",
       "icons": [
         {
@@ -728,7 +728,7 @@
             "name": "auto-layout",
             "description": "Use when converting a flat CoDesign / CE.SDK design with absolute positions to auto layout, so that it resizes correctly; when asked to \"apply auto layout\", \"make this responsive\" or \"make this perfectly resizable\"; or when building a design, card, table, dashboard or list that must hold at several sizes.",
             "mimeType": "text/markdown",
-            "size": 13266
+            "size": 13540
           },
           {
             "uri": "skill://codesign/brand/SKILL.md",
@@ -902,8 +902,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/auto-layout/SKILL.md",
-                "digest": "sha256:a56b666945804e36adea7e3ae70f6daeda010d31ed899dd61257cb74e354231f",
-                "size": 13266
+                "digest": "sha256:71eb6cdfd0b7e78f0e1fbd2751e8629af5b4d1b687b897db46ad7b83f7dccd1a",
+                "size": 13540
               }
             ]
           },
@@ -1063,8 +1063,8 @@
               },
               {
                 "uri": "skill://codesign/judge/design-rules.md",
-                "digest": "sha256:d15d2675fcaa26cd6ba36e6ab078b00fb71136fc0b0d0cd036cf0504229111b0",
-                "size": 48679
+                "digest": "sha256:16b26c5984411b4d26598b53a904562a83a98cc2ce7cb09eccd379844df24b24",
+                "size": 48826
               }
             ]
           },
@@ -1932,7 +1932,7 @@
             "name": "auto-layout",
             "description": "Use when converting a flat CoDesign / CE.SDK design with absolute positions to auto layout, so that it resizes correctly; when asked to \"apply auto layout\", \"make this responsive\" or \"make this perfectly resizable\"; or when building a design, card, table, dashboard or list that must hold at several sizes.",
             "mimeType": "text/markdown",
-            "size": 13266
+            "size": 13540
           },
           {
             "uri": "skill://codesign/brand/SKILL.md",
@@ -2106,8 +2106,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/auto-layout/SKILL.md",
-                "digest": "sha256:a56b666945804e36adea7e3ae70f6daeda010d31ed899dd61257cb74e354231f",
-                "size": 13266
+                "digest": "sha256:71eb6cdfd0b7e78f0e1fbd2751e8629af5b4d1b687b897db46ad7b83f7dccd1a",
+                "size": 13540
               }
             ]
           },
@@ -2267,8 +2267,8 @@
               },
               {
                 "uri": "skill://codesign/judge/design-rules.md",
-                "digest": "sha256:d15d2675fcaa26cd6ba36e6ab078b00fb71136fc0b0d0cd036cf0504229111b0",
-                "size": 48679
+                "digest": "sha256:16b26c5984411b4d26598b53a904562a83a98cc2ce7cb09eccd379844df24b24",
+                "size": 48826
               }
             ]
           },
