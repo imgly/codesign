@@ -201,7 +201,7 @@ async function installRelease(opts) {
 	async function installLocked() {
 		const engineBefore = readUpdateState(paths).engine;
 		const versionDir = paths.version(opts.manifest.runtime);
-		if (!existsSync(join(versionDir, "manifest.json"))) {
+		if (!versionComplete(versionDir)) {
 			progress(`downloading CoDesign ${opts.manifest.runtime} (${megabytes(core)})`);
 			const staged = await unpackArtifact(core, paths.versions, progress, opts.fetch, `unpacking CoDesign ${opts.manifest.runtime}`);
 			try {
@@ -227,7 +227,33 @@ async function installRelease(opts) {
 					throw err;
 				}
 				linkEnginePack(staged, versionDir, packDir, choice.kind);
-				renameSync(staged, versionDir);
+				const broken = `${staged}.broken`;
+				if (existsSync(versionDir)) try {
+					renameSync(versionDir, broken);
+				} catch (err) {
+					if (opts.activate !== false) throw err;
+					try {
+						rmSync(staged, {
+							recursive: true,
+							force: true
+						});
+					} catch {}
+					return opts.manifest.runtime;
+				}
+				try {
+					renameSync(staged, versionDir);
+				} catch (err) {
+					try {
+						if (existsSync(broken)) renameSync(broken, versionDir);
+					} catch {}
+					throw err;
+				}
+				try {
+					rmSync(broken, {
+						recursive: true,
+						force: true
+					});
+				} catch {}
 				writeUpdateState(paths, {
 					...readUpdateState(paths),
 					engine: {
@@ -258,6 +284,14 @@ async function installRelease(opts) {
 	}
 	progress(`CoDesign ${version} is installed`);
 	return version;
+}
+/** A version folder holds its manifest and what its `cdsn` starts; on Windows that is its Node and app (versionCommand), which an antivirus may have taken. */
+function versionComplete(dir, platform = process.platform) {
+	return ["manifest.json", ...platform === "win32" ? [
+		join("bin", "cdsn.cmd"),
+		join("node", "node.exe"),
+		join("app", "dist", "runtime", "cli", "main.js")
+	] : [join("bin", "cdsn")]].every((f) => existsSync(join(dir, f)));
 }
 function megabytes(artifact) {
 	return artifact.size < 1e6 ? `${Math.max(1, Math.round(artifact.size / 1e3))} KB` : `${(artifact.size / 1e6).toFixed(0)} MB`;
@@ -584,4 +618,4 @@ function writeAtomic(file, text) {
 }
 
 //#endregion
-export { CHANNELS, InstallError, RUNTIME_PUBLIC_KEYS, WORKSPACE_FORMAT_FLOOR, activate, alive, assertAcceptable, collect, currentPlatform, currentVersion, fetchManifest, installRelease, keyIdOf, linkEnginePack, onCollect, readUpdateState, recordAccepted, releaseBase, tarCommand, unpackArtifact, untar, verifyManifest, withInstallLock, writeUpdateState };
+export { CHANNELS, InstallError, RUNTIME_PUBLIC_KEYS, WORKSPACE_FORMAT_FLOOR, activate, alive, assertAcceptable, collect, currentPlatform, currentVersion, fetchManifest, installRelease, keyIdOf, linkEnginePack, onCollect, readUpdateState, recordAccepted, releaseBase, tarCommand, unpackArtifact, untar, verifyManifest, versionComplete, withInstallLock, writeUpdateState };
