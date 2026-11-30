@@ -5,7 +5,7 @@
 
 **The design layer for the agent era.**
 
-> **Prerelease channel.** This `develop` branch installs `@imgly/codesign-mcp@0.8.1-next.20261130063612.gf495294` —
+> **Prerelease channel.** This `develop` branch installs `@imgly/codesign-mcp@0.8.1-next.20261130091621.ge97e02f` —
 > unreleased builds, published on every merge to IMG.LY's development branch.
 > For the stable release, use the [`main` branch](https://github.com/imgly/codesign/tree/main).
 
@@ -208,7 +208,7 @@ print, video, and social:
   <https://codesign.co/install>.
 - **The runtime updates itself.** It checks its channel for an update every 6
   hours, with no plugin update. The launcher changes only with a plugin update.
-- **Pin `@0.8.1-next.20261130063612.gf495294` — every direct recipe names that exact version.** Each release
+- **Pin `@0.8.1-next.20261130091621.ge97e02f` — every direct recipe names that exact version.** Each release
   republishes this repo with a new pin — update your recipe to
   move forward.
 - **Windows: the direct recipes need WSL.** Hosts that spawn `npx` directly
@@ -232,7 +232,7 @@ claude plugin install codesign@imgly-codesign-next
 Or add the MCP server directly, without the plugin:
 
 ```bash
-claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261130063612.gf495294 stdio
+claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261130091621.ge97e02f stdio
 ```
 
 ### Codex
@@ -247,7 +247,7 @@ codex plugin add codesign@imgly-codesign-next
 Or add the MCP server directly, without the plugin:
 
 ```bash
-codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261130063612.gf495294 stdio
+codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261130091621.ge97e02f stdio
 ```
 
 ### Antigravity CLI
@@ -262,7 +262,7 @@ agy plugin install ./codesign/plugins/codesign
 Or add the MCP server directly, without the plugin:
 
 ```bash
-agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261130063612.gf495294 stdio
+agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261130091621.ge97e02f stdio
 ```
 
 ### GitHub Copilot CLI
@@ -277,7 +277,7 @@ copilot plugin install codesign@imgly-codesign-next
 Or add the MCP server directly, without the plugin:
 
 ```bash
-copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261130063612.gf495294 stdio
+copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.1-next.20261130091621.ge97e02f stdio
 ```
 
 ### Cursor
@@ -304,7 +304,7 @@ Or add the MCP server directly, without the plugin, in `.cursor/mcp.json`:
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.8.1-next.20261130063612.gf495294",
+        "@imgly/codesign-mcp@0.8.1-next.20261130091621.ge97e02f",
         "stdio"
       ]
     }
@@ -324,7 +324,7 @@ the top-level key differ. Add this block to the host’s MCP config:
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.8.1-next.20261130063612.gf495294",
+        "@imgly/codesign-mcp@0.8.1-next.20261130091621.ge97e02f",
         "stdio"
       ]
     }
@@ -347,7 +347,7 @@ VS Code (`servers` key):
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.8.1-next.20261130063612.gf495294",
+        "@imgly/codesign-mcp@0.8.1-next.20261130091621.ge97e02f",
         "stdio"
       ]
     }
@@ -365,7 +365,7 @@ Zed (`context_servers`):
         "path": "npx",
         "args": [
           "-y",
-          "@imgly/codesign-mcp@0.8.1-next.20261130063612.gf495294",
+          "@imgly/codesign-mcp@0.8.1-next.20261130091621.ge97e02f",
           "stdio"
         ]
       }
