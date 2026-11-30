@@ -1,10 +1,9 @@
 CoDesign launcher
 Copyright (c) 2026 IMG.LY GmbH
 
-The CoDesign launcher is proprietary software of IMG.LY GmbH under the terms below: codesign-shim.mjs, the
-modules in its codesign-shim/codesign-mcp/ and codesign-shim/codesign-router/ folders, and the files shipped
-with them (codesign, codesign.cmd, snapshot.json). No open-source licence of a repository or package that
-carries them applies to them.
+The CoDesign launcher is proprietary software of IMG.LY GmbH under the terms below: codesign-shim.mjs and the
+modules in its codesign-shim/codesign-mcp/ and codesign-shim/codesign-router/ folders. No open-source licence
+of a repository or package that carries them applies to them.
 
 # License
 
@@ -260,3 +259,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+----- IMG.LY files in this plugin -----
+
+In this plugin, IMG.LY's terms for the CoDesign launcher at the top of this file also cover runtime/codesign, runtime/codesign.cmd and runtime/snapshot.json.

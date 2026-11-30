@@ -175,13 +175,13 @@ print, video, and social:
 - **The plugin updates itself.** It installs the runtime of its channel and
   checks for an update every 6 hours; no plugin update is needed to move
   forward.
-- **Pin `@0.8.0` — every direct recipe names that exact version.** Each release
+- **Pin `@0.9.0` — every direct recipe names that exact version.** Each release
   republishes this repo with a new pin — update your recipe to
   move forward.
 - **Windows: the direct recipes need WSL.** Hosts that spawn `npx` directly
   hit `spawn npx ENOENT`
   ([anthropics/claude-code#58510](https://github.com/anthropics/claude-code/issues/58510)).
-  The plugin runs no `npx` and needs no Git. Claude Code, Codex and Copilot CLI
+  The plugin runs no `npx` and needs no Git to run; Claude Code needs `git` to add the plugin from a GitHub marketplace. Claude Code, Codex and Copilot CLI
   start it natively on Windows; Antigravity and Cursor on Windows are untested.
   Without Node, Claude Code can use the plugin if you first run
   `irm https://get.codesign.co/runtime/stable/install.ps1 | iex`.
@@ -200,7 +200,7 @@ claude plugin install codesign@imgly-codesign
 Or add the MCP server directly, without the plugin:
 
 ```bash
-claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.8.0 stdio
+claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.9.0 stdio
 ```
 
 ### Codex
@@ -215,7 +215,7 @@ codex plugin add codesign@imgly-codesign
 Or add the MCP server directly, without the plugin:
 
 ```bash
-codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.0 stdio
+codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.0 stdio
 ```
 
 ### Antigravity CLI
@@ -230,7 +230,7 @@ agy plugin install ./codesign/plugins/codesign
 Or add the MCP server directly, without the plugin:
 
 ```bash
-agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.0 stdio
+agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.0 stdio
 ```
 
 ### GitHub Copilot CLI
@@ -245,7 +245,7 @@ copilot plugin install codesign@imgly-codesign
 Or add the MCP server directly, without the plugin:
 
 ```bash
-copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.8.0 stdio
+copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.0 stdio
 ```
 
 ### Cursor
@@ -277,7 +277,7 @@ Or add the MCP server directly, without the plugin, in `.cursor/mcp.json`:
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.8.0",
+        "@imgly/codesign-mcp@0.9.0",
         "stdio"
       ]
     }
@@ -297,7 +297,7 @@ the top-level key differ. Add this block to the host’s MCP config:
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.8.0",
+        "@imgly/codesign-mcp@0.9.0",
         "stdio"
       ]
     }
@@ -320,7 +320,7 @@ VS Code (`servers` key):
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.8.0",
+        "@imgly/codesign-mcp@0.9.0",
         "stdio"
       ]
     }
@@ -338,7 +338,7 @@ Zed (`context_servers`):
         "path": "npx",
         "args": [
           "-y",
-          "@imgly/codesign-mcp@0.8.0",
+          "@imgly/codesign-mcp@0.9.0",
           "stdio"
         ]
       }
