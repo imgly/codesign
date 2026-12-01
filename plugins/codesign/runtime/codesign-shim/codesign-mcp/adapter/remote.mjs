@@ -19,6 +19,9 @@ async function connectRemote(opts) {
 	let routerVersion = "";
 	/** Told to the model with the first tool result after its unit died. */
 	let notice;
+	/** The design the channel's unit last changed, for that notice. */
+	let design;
+	let closed = false;
 	let connecting;
 	/** Calls in flight on each connection: an unexpected end of the unit fails them with the notice. */
 	const inFlight = /* @__PURE__ */ new Map();
@@ -53,13 +56,18 @@ async function connectRemote(opts) {
 				client: opts.client,
 				pid: process.pid
 			})).server.version;
+			if (closed) throw new Error("the link was closed");
 			try {
 				opened = await open(next, unit);
+				design = opened.design ?? design;
 			} catch (err) {
 				if (unit === void 0) throw err;
 				opened = await open(next);
+				if (opts.attach === void 0) notice = sessionEndedNotice(design);
+				design = opened.design;
 				tellToolsChanged();
 			}
+			if (closed) throw new Error("the link was closed");
 		} catch (err) {
 			next.close();
 			throw err;
@@ -73,23 +81,27 @@ async function connectRemote(opts) {
 			for (const listener of progress) listener(p);
 		});
 		next.on("design.changed", (p) => {
+			if (p.unit === unit) design = p.uri;
 			for (const listener of designChanged) listener(p);
 		});
 		next.on("tools.changed", tellToolsChanged);
 		next.on("channel.moved", (p) => {
 			if (p.channel !== channel) return;
+			if (p.unit !== unit) design = void 0;
 			unit = p.unit;
 			runtime = p.runtime;
 		});
 		next.on("server.handoff", () => {
 			if (peer === next) peer = void 0;
 			retire(next);
+			if (!closed) ready().catch(() => void 0);
 		});
 		next.on("channel.closed", (p) => {
 			if (p.channel !== channel) return;
 			channel = void 0;
 			if (p.unexpected !== true) return;
 			unit = void 0;
+			design = void 0;
 			notice = sessionEndedNotice(p.design);
 			for (const fail of inFlight.get(next) ?? []) fail(new Error(notice));
 			inFlight.delete(next);
@@ -109,6 +121,7 @@ async function connectRemote(opts) {
 		while (peer === void 0 || peer.closed || channel === void 0) {
 			if (peer !== void 0 && !peer.closed && channel === void 0) {
 				const opened = await open(peer, unit);
+				design = opened.design ?? (opened.unit === unit ? design : void 0);
 				channel = opened.channel;
 				unit = opened.unit;
 				runtime = opened.runtime;
@@ -151,7 +164,7 @@ async function connectRemote(opts) {
 		let sentTo;
 		const sameUnit = (unit) => {
 			if (sentTo !== void 0 && unit !== sentTo) {
-				notice = sessionEndedNotice();
+				notice ??= sessionEndedNotice();
 				throw new Error(notice);
 			}
 			sentTo = unit;
@@ -189,6 +202,7 @@ async function connectRemote(opts) {
 		onToolsChanged: (listener) => void toolsChanged.add(listener),
 		onDesignChanged: (listener) => void designChanged.add(listener),
 		close() {
+			closed = true;
 			peer?.close();
 		}
 	};

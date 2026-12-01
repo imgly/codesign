@@ -1,11 +1,27 @@
 import { existsSync, readFileSync, realpathSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, isAbsolute, join, posix, resolve, win32 } from "node:path";
 import { createHash } from "node:crypto";
 import { homedir } from "node:os";
 
 //#region ../codesign-router/dist/paths.js
+/** `path` as given when absolute, else resolved against this process's folder: what it starts runs in another. */
+const absolutePath = (path) => isAbsolute(path) ? path : resolve(path);
 function runtimeHome(env = process.env) {
-	return env.IMGLY_CODESIGN_HOME?.trim() || join(homedir(), ".codesign");
+	const home = env.IMGLY_CODESIGN_HOME?.trim();
+	return home ? absolutePath(home) : join(homedir(), ".codesign");
+}
+/** IMGLY_CODESIGN_CLI, a dev build's `cdsn` entry script, as an absolute path. */
+function devCli(env = process.env) {
+	const cli = env.IMGLY_CODESIGN_CLI?.trim();
+	return cli ? absolutePath(cli) : void 0;
+}
+/** `env` with IMGLY_CODESIGN_CLI absolute, for a process started in the home. */
+function withDevCli(env) {
+	const cli = devCli(env);
+	return cli ? {
+		...env,
+		IMGLY_CODESIGN_CLI: cli
+	} : env;
 }
 /**
 * The version `runtime/current` or `runtime/previous` names: a symlink into versions/, or on Windows a file holding
@@ -28,7 +44,7 @@ const STAGED_SUFFIX = 8;
 * the same for every caller of this user; two users of one Mac never share one, and the name stays as short as before. */
 function socketDir(home) {
 	const user = process.getuid?.() ?? 0;
-	return `/tmp/cdsn-${createHash("sha256").update(`${user}:${home}`).digest("hex").slice(0, 12)}`;
+	return `/tmp/cdsn-${createHash("sha256").update(`${user}:${absolutePath(home)}`).digest("hex").slice(0, 12)}`;
 }
 /** A socket at `file` in the home, or `name` in socketDir(home) when `file` would not fit sun_path; on Windows a named
 * pipe, which leaves no file there. Decided per socket: a unit's is longer than the home's own server.sock. */
@@ -42,6 +58,7 @@ function unitSocketName(id) {
 	return id.length <= 62 ? `unit-${id}` : `unit-_${createHash("sha256").update(id).digest("hex").slice(0, 16)}`;
 }
 function runtimePaths(home, platform = process.platform) {
+	if (!(platform === "win32" ? win32 : posix).isAbsolute(home)) home = resolve(home);
 	const sessions = join(home, "units");
 	const runtime = join(home, "runtime");
 	const agents = join(home, "agents");
@@ -106,4 +123,4 @@ function runtimePaths(home, platform = process.platform) {
 }
 
 //#endregion
-export { linkedVersion, runtimeHome, runtimePaths, socketDir };
+export { absolutePath, devCli, linkedVersion, runtimeHome, runtimePaths, socketDir, withDevCli };

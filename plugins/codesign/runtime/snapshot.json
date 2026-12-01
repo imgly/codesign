@@ -1,5 +1,5 @@
 {
-  "runtime": "0.9.1-next.20261130145619.g5afab68",
+  "runtime": "0.9.1-next.20261201134148.g34d6c46",
   "instructions": "**IMG.LY CoDesign** MCP server: design with a CE.SDK engine. Tool names here are bare (`edit`): call the prefixed name in your tool list (e.g. `mcp__codesign__edit`); `Edit` is your host's file editor. Skills: the installed skill of that name, else its `skill://codesign/<name>/SKILL.md` resource.\n\n**Before your first `edit`**, read in ONE message, in parallel: `skill://codesign/api/SKILL.md`, `skill://codesign/judge/SKILL.md` and `skill://codesign/judge/design-rules.md`; for a new design also `skill://codesign/create/SKILL.md`. Never guess an engine method or prop.\n\n**The loop, for every canvas change:**\n1. **Brief.** Derive what the request answers. If two or more of topic, audience, visual direction, brand and format are open (a supplied brand kit, reference or earlier design counts as stated), ask ONE round of options plus `Decide automatically` before the first `edit`, also when told to work through without stopping. Never invent the user's values (brand colours, fonts, a locale's wording): `skill://codesign/create/intake.md`.\n   Register the brief's acceptance items with `checklist({ items })` first.\n2. **Build one complete page per `edit`**, page 1 first; name blocks and find them with `findByName`. A new design is scene first: `create({ type: 'scene', children: [page] })`; a later scene replaces the design and every block built before it.\n3. **Look** at the render each changing `edit` returns (`preview` for more). Edit again only for an objective bug (overflow, overlap, missing glyphs); polish waits for the judge.\n4. **Judge** with the `judge` loop; fix each axis below 8 in place, never by rebuilding. Never report an unjudged design as done; record the pass with `scorecard({ verdict: 'pass' })` (a later `edit`, `import` or `open` clears it).\n5. **Reply.** Every change is saved to the design as you make it; there is nothing to save. Report its `uri` and `export` a file when the brief asks.\n   A new design starts with `import({ title })`; every change revises the design you are on, so `import` a copy for another edition (a locale, a format).\n\nAny design can become a video: add timed content to the scene you have, never rebuild it; read `skill://codesign/api/video.md` first.\n\n**Design must-haves:**\n- Use the brief's copy verbatim; where it gives none, write copy that is generic but true. Never invent a name, price, date or claim.\n- Fill the format: margins 8–12 % of the shortest side, no dead bands.\n- Legible sizes. Screen: body ≥ 16 px and ≥ 1.5 % of the page height, captions ≥ 12 px, nothing below 11 px. Print: body 9–12 pt, captions ≥ 7 pt, nothing below 5 pt.\n- No widows or orphans in headings and short blocks.\n- Text padded inside its container; nothing crowds, overlaps or leaves the page.\n- One alignment grid; repeated items built identically.\n- Text contrast ≥ 4.5:1 on its actual background.\n- Template slots stay editable (`editor/select` plus `text/edit` or `fill/change`).\n\n**Speak the user's language** in everything they read. The design's own text follows the brief, else that language (say so); changing it is the `localize` skill, on request. Never translate ids, tool names, typed values or URLs, and translate a chip's label, never its value.\n\nSkills: `api` and `judge` first (above); as the brief needs, `create` `animate` `brand` `resize` `auto-layout` `localize` `layerize` `formats` `templates` `onboard` `video-thumbnail-template` `launch-video`. Read `models` before any `asset_generate` call.",
   "tools": [
     {
@@ -1337,8 +1337,8 @@
       "entries": [
         {
           "uri": "skill://codesign/animate/SKILL.md",
-          "digest": "sha256:f612b9c7886b03b14e0734ede8294f3ea2bfe634f8e7a80a2fbe5dd3946481d5",
-          "size": 8817
+          "digest": "sha256:633f762eedfca0652b8bb314d15eb2da20a6d694b2ac52a3e5a46dd5cc306da4",
+          "size": 8889
         },
         {
           "uri": "skill://codesign/animate/reference/multipage.md",
@@ -1393,8 +1393,8 @@
       "entries": [
         {
           "uri": "skill://codesign/brand/SKILL.md",
-          "digest": "sha256:14497545a61b5267617dbcadb65a03168f0533acbf46a5ef3b3fb2550f084295",
-          "size": 33769
+          "digest": "sha256:22481c56765f00d7954f2a034dcf1aa4a78a4cd0a8d8b9548566abe4bba195c5",
+          "size": 33771
         },
         {
           "uri": "skill://codesign/brand/reference/asset-loading.md",
@@ -1595,8 +1595,8 @@
       "entries": [
         {
           "uri": "skill://codesign/launch-video/SKILL.md",
-          "digest": "sha256:1bd7efc6fc2e3ab1689dd3377dbe05d3b361cfd454fb65661467d20e2aaec6c3",
-          "size": 12541
+          "digest": "sha256:e6c51c2731f0f06eaa91a17b251827ccd2c34ee3e9e8020a761d264074d5a926",
+          "size": 12568
         },
         {
           "uri": "skill://codesign/launch-video/reference/sound.md",
@@ -1651,8 +1651,8 @@
       "entries": [
         {
           "uri": "skill://codesign/localize/SKILL.md",
-          "digest": "sha256:08bb482196bbb2e6d868090b0e019613e8411c3d8d8aa5e582c4a4b814d3c26a",
-          "size": 34909
+          "digest": "sha256:55790bb3da22f9cd868d3bd35a0f517385883a1a72ed4a414e083f1ca943b3d2",
+          "size": 35014
         },
         {
           "uri": "skill://codesign/localize/reference/arabic.md",
@@ -1783,18 +1783,18 @@
       "entries": [
         {
           "uri": "skill://codesign/resize/SKILL.md",
-          "digest": "sha256:980c5d07f5b5efb97d41c691ecfae8a8f89e51f3ef8d0cc535f382f1aa04d896",
-          "size": 5857
+          "digest": "sha256:2fb9599d2e067e70b07baea599f7ca95a53e3cf9c21ea21e102c64a1bd8163da",
+          "size": 5958
         },
         {
           "uri": "skill://codesign/resize/editions.md",
-          "digest": "sha256:2e66b4c0a8c749aac973aa9abbc985b93241cec5a44d362283e11e1c2f1fb21f",
-          "size": 2629
+          "digest": "sha256:24ef1071f3c4727b6a3679d2130b140a1b2516c500f16075200a810f318cc3b8",
+          "size": 2738
         },
         {
           "uri": "skill://codesign/resize/workflow.md",
-          "digest": "sha256:db220855605d9fc180c1cddd66e5b38ad723e8099f6c9299447e8ebd6a7d68ab",
-          "size": 20919
+          "digest": "sha256:605666ece17e479ca60509b7821992a9a13758437936be7ed2ccb09052931a0f",
+          "size": 20950
         }
       ]
     },
@@ -1812,8 +1812,8 @@
       "entries": [
         {
           "uri": "skill://codesign/templates/SKILL.md",
-          "digest": "sha256:76668489a126d76f3a0a6b1092f2b75d5d119db150ae36308b2b2b964df0afdf",
-          "size": 12364
+          "digest": "sha256:7e1f35240065a2186e2df74de4a070e49c5835c8854a0a79d69c7e60984e40b3",
+          "size": 12377
         }
       ]
     },

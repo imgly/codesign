@@ -8,15 +8,16 @@ const WARMUP_TIMEOUT_MS = 3e4;
 async function warmUp(core, log, { timeoutMs = WARMUP_TIMEOUT_MS } = {}) {
 	if (process.platform === "win32") return;
 	const node = join(core, "node", "bin", "node");
-	if (existsSync(node)) await run(node, "node", log, timeoutMs);
-	await run(join(core, "bin", "cdsn"), "cdsn", log, timeoutMs);
+	if (existsSync(node)) await run(node, "node", core, log, timeoutMs);
+	await run(join(core, "bin", "cdsn"), "cdsn", core, log, timeoutMs);
 }
-function run(file, name, log, timeoutMs) {
+function run(file, name, cwd, log, timeoutMs) {
 	return new Promise((resolve) => {
 		execFile(file, ["--version"], {
 			windowsHide: true,
 			timeout: timeoutMs,
-			killSignal: "SIGKILL"
+			killSignal: "SIGKILL",
+			cwd
 		}, (err, _stdout, stderr) => {
 			if (err !== null) {
 				const why = err.killed ? `timed out after ${timeoutMs} ms` : typeof err.code === "number" ? `exited ${err.code}` : err.message;

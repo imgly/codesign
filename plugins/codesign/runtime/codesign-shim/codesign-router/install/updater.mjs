@@ -9,6 +9,9 @@ import { join } from "node:path";
 //#region ../codesign-router/dist/install/updater.js
 /** How old update.json's `lastCheck` may get before a check is due. */
 const CHECK_EVERY_MS = 216e5;
+/** How long an npx router waits for a newer release after the one it installed failed its start check here; then it
+*  tries that one again (the failure may have been a slow first start). */
+const REMOVED_WAIT_MS = 864e5;
 /** One check or install at a time per home: the router's scheduled ones and `cdsn update`. */
 const CHECK_LOCK = "update-check.lock";
 /** A check is due when the last one is older than `everyMs`, unless a package manager manages the install. */
@@ -63,10 +66,11 @@ function createUpdater(home, opts = {}) {
 			...rest,
 			lastCheck: Date.now()
 		});
+		const removed = opts.keepIfNoPrevious === false && state.lastRollback?.reason === "probe-failed-removed" && state.lastRollback.version === found.runtime && Date.now() - state.lastRollback.at < 864e5;
 		return {
 			current,
 			latest: found.runtime,
-			...found.runtime === current ? { reason: "up to date" } : {}
+			...found.runtime === current ? { reason: "up to date" } : removed ? { reason: `${found.runtime} did not start here; waiting for a newer release` } : {}
 		};
 	};
 	return {
@@ -83,7 +87,8 @@ function createUpdater(home, opts = {}) {
 				home,
 				manifest: found,
 				onProgress: progress,
-				...opts.fetch ? { fetch: opts.fetch } : {}
+				...opts.fetch ? { fetch: opts.fetch } : {},
+				...opts.keepIfNoPrevious !== void 0 ? { keepIfNoPrevious: opts.keepIfNoPrevious } : {}
 			});
 			recordAccepted(paths, found);
 			for (const agent of agentPacksToUpdate(paths, installed)) try {
@@ -136,4 +141,4 @@ function createUpdater(home, opts = {}) {
 }
 
 //#endregion
-export { CHECK_EVERY_MS, CHECK_LOCK, checkDue, checkWhenDue, createUpdater };
+export { CHECK_EVERY_MS, CHECK_LOCK, REMOVED_WAIT_MS, checkDue, checkWhenDue, createUpdater };

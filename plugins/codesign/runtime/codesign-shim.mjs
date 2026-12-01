@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { runtimeHome, runtimePaths } from "./codesign-shim/codesign-router/paths.mjs";
+import { devCli, runtimeHome, runtimePaths } from "./codesign-shim/codesign-router/paths.mjs";
 import { socketAnswers } from "./codesign-shim/codesign-router/peer/ndjson.mjs";
 import { PROTOCOL_RANGE } from "./codesign-shim/codesign-router/protocol/version.mjs";
 import { Peer } from "./codesign-shim/codesign-router/peer/peer.mjs";
@@ -34,7 +34,8 @@ function progressEveryMs(env = process.env, releaseBuild = true) {
 const cdsnFile = () => process.platform === "win32" ? "cdsn.cmd" : "cdsn";
 /** `cdsn` of this install: a dev build (IMGLY_CODESIGN_CLI), the core beside this file, else `current`. */
 function cliCommand(paths, env = process.env) {
-	if (env.IMGLY_CODESIGN_CLI) return [process.execPath, env.IMGLY_CODESIGN_CLI];
+	const cli = devCli(env);
+	if (cli) return [process.execPath, cli];
 	const here = dirname(fileURLToPath(import.meta.url));
 	const core = (dir) => {
 		if (!existsSync(join(dir, "bin", cdsnFile()))) return void 0;
@@ -49,7 +50,7 @@ function cliCommand(paths, env = process.env) {
 /** Start the router unless it answers, waiting while server.lock is held (at most 5 min); the server answers meanwhile. */
 async function ensureDaemon(paths, command, timeoutMs = 3e4) {
 	if (await answersOnceStarted(paths)) return;
-	await startServer(paths.daemonSock, command, {
+	await startServer(paths, command, {
 		...process.env,
 		IMGLY_CODESIGN_HOME: paths.home
 	}, timeoutMs);

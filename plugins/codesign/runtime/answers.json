@@ -1,5 +1,5 @@
 {
-  "runtime": "0.9.1-next.20261130145619.g5afab68",
+  "runtime": "0.9.1-next.20261201134148.g34d6c46",
   "protocolVersions": [
     "2025-11-25",
     "2025-06-18",
@@ -25,7 +25,7 @@
     },
     "serverInfo": {
       "name": "codesign",
-      "version": "0.9.1-next.20261130145619.g5afab68",
+      "version": "0.9.1-next.20261201134148.g34d6c46",
       "websiteUrl": "https://codesign.co",
       "icons": [
         {
@@ -721,7 +721,7 @@
             "name": "animate",
             "description": "Use when an existing CoDesign design should move — \"animate this\", \"make it move\", \"turn this post/poster/carousel into a video\", \"motion version\", \"make a loop of this\". Turns a still single- or multi-page design into one animated page and an mp4 without redesigning it, steered by one intake round and plain-language follow-ups (\"slower\", \"logo last\", \"no bounce\"). Not for videos from a repo or website (launch-video) or for new designs (create).",
             "mimeType": "text/markdown",
-            "size": 8817
+            "size": 8889
           },
           {
             "uri": "skill://codesign/auto-layout/SKILL.md",
@@ -735,7 +735,7 @@
             "name": "brand",
             "description": "Use when applying a brand kit / brand style to an existing CoDesign / CE.SDK design — a rules-governed restyle (recolor + refont + logo + treatment by role), not a free-form style change; when a restyled design reads off-brand (free-chosen colors, wrong accent, a second colour used as structure, a coloured button the brand forbids, a headline set in a weight the brand bans, a flat bordered card, or the wrong / recoloured / redrawn logo); when loading a brand's fonts, wordmark SVG, or signature device into a scene; or when turning an external brand (a guidelines PDF, a website / URL, a Figma file, or a raw asset dump) into a reusable brand kit.",
             "mimeType": "text/markdown",
-            "size": 33769
+            "size": 33771
           },
           {
             "uri": "skill://codesign/create/SKILL.md",
@@ -763,7 +763,7 @@
             "name": "launch-video",
             "description": "Use when turning a project — a repo, an app, a product, a website — into a short launch or promo video (15–25 s, mp4): \"make a launch video\", \"brag about this\", \"make a promo for what we built\", \"turn this into a video\". Reads the project itself for the story, then builds, animates, scores and exports the video with CoDesign.",
             "mimeType": "text/markdown",
-            "size": 12541
+            "size": 12568
           },
           {
             "uri": "skill://codesign/layerize/SKILL.md",
@@ -777,7 +777,7 @@
             "name": "localize",
             "description": "Use when creating or fixing translated / localized variants of an existing CoDesign / CE.SDK design (e.g. de/ja/ru/ar editions); when a localized edition's text blocks or decorative elements have drifted, re-centered, or resized away from the source layout; when translated copy is tofu, overflowing, mis-tracked, or the wrong font after a language swap; or when loading a non-Latin script (Cyrillic / CJK / Arabic RTL / Vietnamese) font into a scene. Also for animated / video designs: longer holds, re-timed reveals, a new voice-over and captions per language.",
             "mimeType": "text/markdown",
-            "size": 34909
+            "size": 35014
           },
           {
             "uri": "skill://codesign/models/SKILL.md",
@@ -798,14 +798,14 @@
             "name": "resize",
             "description": "Use when resizing or reformatting a CoDesign / CE.SDK design to a new size or aspect ratio (ig-post ↔ ig-square ↔ ig-story ↔ widescreen, or a custom W×H); when building the size/format editions of a design from an existing design or from a brief; or when a reformatted edition has a dead void / letterboxed empty band, drifted or broken margins, off-canvas or clipped elements, mis-scaled decoration, or a stretched / squished layout. Also for animated / video designs: timed blocks, animations, captions, and audio carried into each edition.",
             "mimeType": "text/markdown",
-            "size": 5857
+            "size": 5958
           },
           {
             "uri": "skill://codesign/templates/SKILL.md",
             "name": "templates",
             "description": "Use when a design is a template someone else fills in — \"make this a template\", \"lock the layout\", \"editable fields\", text variables (`{{key}}` tokens), image or text placeholders, or which parts a person may change. Covers text and typed variables, bindings (re-theme in one write), value sets (one design, several languages or copy variants), placeholder slots, locking with scopes, and delivering a filled-in, judged template.",
             "mimeType": "text/markdown",
-            "size": 12364
+            "size": 12377
           },
           {
             "uri": "skill://codesign/video-thumbnail-template/SKILL.md",
@@ -873,8 +873,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/animate/SKILL.md",
-                "digest": "sha256:f612b9c7886b03b14e0734ede8294f3ea2bfe634f8e7a80a2fbe5dd3946481d5",
-                "size": 8817
+                "digest": "sha256:633f762eedfca0652b8bb314d15eb2da20a6d694b2ac52a3e5a46dd5cc306da4",
+                "size": 8889
               },
               {
                 "uri": "skill://codesign/animate/reference/multipage.md",
@@ -916,8 +916,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/brand/SKILL.md",
-                "digest": "sha256:14497545a61b5267617dbcadb65a03168f0533acbf46a5ef3b3fb2550f084295",
-                "size": 33769
+                "digest": "sha256:22481c56765f00d7954f2a034dcf1aa4a78a4cd0a8d8b9548566abe4bba195c5",
+                "size": 33771
               },
               {
                 "uri": "skill://codesign/brand/reference/asset-loading.md",
@@ -1078,8 +1078,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/launch-video/SKILL.md",
-                "digest": "sha256:1bd7efc6fc2e3ab1689dd3377dbe05d3b361cfd454fb65661467d20e2aaec6c3",
-                "size": 12541
+                "digest": "sha256:e6c51c2731f0f06eaa91a17b251827ccd2c34ee3e9e8020a761d264074d5a926",
+                "size": 12568
               },
               {
                 "uri": "skill://codesign/launch-video/reference/sound.md",
@@ -1117,8 +1117,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/localize/SKILL.md",
-                "digest": "sha256:08bb482196bbb2e6d868090b0e019613e8411c3d8d8aa5e582c4a4b814d3c26a",
-                "size": 34909
+                "digest": "sha256:55790bb3da22f9cd868d3bd35a0f517385883a1a72ed4a414e083f1ca943b3d2",
+                "size": 35014
               },
               {
                 "uri": "skill://codesign/localize/reference/arabic.md",
@@ -1226,18 +1226,18 @@
             "resources": [
               {
                 "uri": "skill://codesign/resize/SKILL.md",
-                "digest": "sha256:980c5d07f5b5efb97d41c691ecfae8a8f89e51f3ef8d0cc535f382f1aa04d896",
-                "size": 5857
+                "digest": "sha256:2fb9599d2e067e70b07baea599f7ca95a53e3cf9c21ea21e102c64a1bd8163da",
+                "size": 5958
               },
               {
                 "uri": "skill://codesign/resize/editions.md",
-                "digest": "sha256:2e66b4c0a8c749aac973aa9abbc985b93241cec5a44d362283e11e1c2f1fb21f",
-                "size": 2629
+                "digest": "sha256:24ef1071f3c4727b6a3679d2130b140a1b2516c500f16075200a810f318cc3b8",
+                "size": 2738
               },
               {
                 "uri": "skill://codesign/resize/workflow.md",
-                "digest": "sha256:db220855605d9fc180c1cddd66e5b38ad723e8099f6c9299447e8ebd6a7d68ab",
-                "size": 20919
+                "digest": "sha256:605666ece17e479ca60509b7821992a9a13758437936be7ed2ccb09052931a0f",
+                "size": 20950
               }
             ]
           },
@@ -1250,8 +1250,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/templates/SKILL.md",
-                "digest": "sha256:76668489a126d76f3a0a6b1092f2b75d5d119db150ae36308b2b2b964df0afdf",
-                "size": 12364
+                "digest": "sha256:7e1f35240065a2186e2df74de4a070e49c5835c8854a0a79d69c7e60984e40b3",
+                "size": 12377
               }
             ]
           },
@@ -1925,7 +1925,7 @@
             "name": "animate",
             "description": "Use when an existing CoDesign design should move — \"animate this\", \"make it move\", \"turn this post/poster/carousel into a video\", \"motion version\", \"make a loop of this\". Turns a still single- or multi-page design into one animated page and an mp4 without redesigning it, steered by one intake round and plain-language follow-ups (\"slower\", \"logo last\", \"no bounce\"). Not for videos from a repo or website (launch-video) or for new designs (create).",
             "mimeType": "text/markdown",
-            "size": 8817
+            "size": 8889
           },
           {
             "uri": "skill://codesign/auto-layout/SKILL.md",
@@ -1939,7 +1939,7 @@
             "name": "brand",
             "description": "Use when applying a brand kit / brand style to an existing CoDesign / CE.SDK design — a rules-governed restyle (recolor + refont + logo + treatment by role), not a free-form style change; when a restyled design reads off-brand (free-chosen colors, wrong accent, a second colour used as structure, a coloured button the brand forbids, a headline set in a weight the brand bans, a flat bordered card, or the wrong / recoloured / redrawn logo); when loading a brand's fonts, wordmark SVG, or signature device into a scene; or when turning an external brand (a guidelines PDF, a website / URL, a Figma file, or a raw asset dump) into a reusable brand kit.",
             "mimeType": "text/markdown",
-            "size": 33769
+            "size": 33771
           },
           {
             "uri": "skill://codesign/create/SKILL.md",
@@ -1967,7 +1967,7 @@
             "name": "launch-video",
             "description": "Use when turning a project — a repo, an app, a product, a website — into a short launch or promo video (15–25 s, mp4): \"make a launch video\", \"brag about this\", \"make a promo for what we built\", \"turn this into a video\". Reads the project itself for the story, then builds, animates, scores and exports the video with CoDesign.",
             "mimeType": "text/markdown",
-            "size": 12541
+            "size": 12568
           },
           {
             "uri": "skill://codesign/layerize/SKILL.md",
@@ -1981,7 +1981,7 @@
             "name": "localize",
             "description": "Use when creating or fixing translated / localized variants of an existing CoDesign / CE.SDK design (e.g. de/ja/ru/ar editions); when a localized edition's text blocks or decorative elements have drifted, re-centered, or resized away from the source layout; when translated copy is tofu, overflowing, mis-tracked, or the wrong font after a language swap; or when loading a non-Latin script (Cyrillic / CJK / Arabic RTL / Vietnamese) font into a scene. Also for animated / video designs: longer holds, re-timed reveals, a new voice-over and captions per language.",
             "mimeType": "text/markdown",
-            "size": 34909
+            "size": 35014
           },
           {
             "uri": "skill://codesign/models/SKILL.md",
@@ -2002,14 +2002,14 @@
             "name": "resize",
             "description": "Use when resizing or reformatting a CoDesign / CE.SDK design to a new size or aspect ratio (ig-post ↔ ig-square ↔ ig-story ↔ widescreen, or a custom W×H); when building the size/format editions of a design from an existing design or from a brief; or when a reformatted edition has a dead void / letterboxed empty band, drifted or broken margins, off-canvas or clipped elements, mis-scaled decoration, or a stretched / squished layout. Also for animated / video designs: timed blocks, animations, captions, and audio carried into each edition.",
             "mimeType": "text/markdown",
-            "size": 5857
+            "size": 5958
           },
           {
             "uri": "skill://codesign/templates/SKILL.md",
             "name": "templates",
             "description": "Use when a design is a template someone else fills in — \"make this a template\", \"lock the layout\", \"editable fields\", text variables (`{{key}}` tokens), image or text placeholders, or which parts a person may change. Covers text and typed variables, bindings (re-theme in one write), value sets (one design, several languages or copy variants), placeholder slots, locking with scopes, and delivering a filled-in, judged template.",
             "mimeType": "text/markdown",
-            "size": 12364
+            "size": 12377
           },
           {
             "uri": "skill://codesign/video-thumbnail-template/SKILL.md",
@@ -2077,8 +2077,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/animate/SKILL.md",
-                "digest": "sha256:f612b9c7886b03b14e0734ede8294f3ea2bfe634f8e7a80a2fbe5dd3946481d5",
-                "size": 8817
+                "digest": "sha256:633f762eedfca0652b8bb314d15eb2da20a6d694b2ac52a3e5a46dd5cc306da4",
+                "size": 8889
               },
               {
                 "uri": "skill://codesign/animate/reference/multipage.md",
@@ -2120,8 +2120,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/brand/SKILL.md",
-                "digest": "sha256:14497545a61b5267617dbcadb65a03168f0533acbf46a5ef3b3fb2550f084295",
-                "size": 33769
+                "digest": "sha256:22481c56765f00d7954f2a034dcf1aa4a78a4cd0a8d8b9548566abe4bba195c5",
+                "size": 33771
               },
               {
                 "uri": "skill://codesign/brand/reference/asset-loading.md",
@@ -2282,8 +2282,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/launch-video/SKILL.md",
-                "digest": "sha256:1bd7efc6fc2e3ab1689dd3377dbe05d3b361cfd454fb65661467d20e2aaec6c3",
-                "size": 12541
+                "digest": "sha256:e6c51c2731f0f06eaa91a17b251827ccd2c34ee3e9e8020a761d264074d5a926",
+                "size": 12568
               },
               {
                 "uri": "skill://codesign/launch-video/reference/sound.md",
@@ -2321,8 +2321,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/localize/SKILL.md",
-                "digest": "sha256:08bb482196bbb2e6d868090b0e019613e8411c3d8d8aa5e582c4a4b814d3c26a",
-                "size": 34909
+                "digest": "sha256:55790bb3da22f9cd868d3bd35a0f517385883a1a72ed4a414e083f1ca943b3d2",
+                "size": 35014
               },
               {
                 "uri": "skill://codesign/localize/reference/arabic.md",
@@ -2430,18 +2430,18 @@
             "resources": [
               {
                 "uri": "skill://codesign/resize/SKILL.md",
-                "digest": "sha256:980c5d07f5b5efb97d41c691ecfae8a8f89e51f3ef8d0cc535f382f1aa04d896",
-                "size": 5857
+                "digest": "sha256:2fb9599d2e067e70b07baea599f7ca95a53e3cf9c21ea21e102c64a1bd8163da",
+                "size": 5958
               },
               {
                 "uri": "skill://codesign/resize/editions.md",
-                "digest": "sha256:2e66b4c0a8c749aac973aa9abbc985b93241cec5a44d362283e11e1c2f1fb21f",
-                "size": 2629
+                "digest": "sha256:24ef1071f3c4727b6a3679d2130b140a1b2516c500f16075200a810f318cc3b8",
+                "size": 2738
               },
               {
                 "uri": "skill://codesign/resize/workflow.md",
-                "digest": "sha256:db220855605d9fc180c1cddd66e5b38ad723e8099f6c9299447e8ebd6a7d68ab",
-                "size": 20919
+                "digest": "sha256:605666ece17e479ca60509b7821992a9a13758437936be7ed2ccb09052931a0f",
+                "size": 20950
               }
             ]
           },
@@ -2454,8 +2454,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/templates/SKILL.md",
-                "digest": "sha256:76668489a126d76f3a0a6b1092f2b75d5d119db150ae36308b2b2b964df0afdf",
-                "size": 12364
+                "digest": "sha256:7e1f35240065a2186e2df74de4a070e49c5835c8854a0a79d69c7e60984e40b3",
+                "size": 12377
               }
             ]
           },
