@@ -2,7 +2,7 @@ import { linkedVersion, runtimePaths } from "../paths.mjs";
 import { withFileLock } from "../lock.mjs";
 import { CHANNEL } from "../release-build.generated.mjs";
 import { ENGINE_PACKAGES, chooseEnginePacks, linkEntry, linkSharedAssets } from "./engine-packs.mjs";
-import { logRollback, probeVersion } from "./rollback.mjs";
+import { logInstallLine, logRollback, probeVersion } from "./rollback.mjs";
 import { compareVersions, isVersion } from "./version.mjs";
 import { warmUp } from "./warmup.mjs";
 import { spawn } from "node:child_process";
@@ -201,7 +201,7 @@ async function installRelease(opts) {
 	async function installLocked() {
 		const engineBefore = readUpdateState(paths).engine;
 		const versionDir = paths.version(opts.manifest.runtime);
-		if (!existsSync(join(versionDir, "manifest.json"))) {
+		if (!versionComplete(versionDir)) {
 			progress(`downloading CoDesign ${opts.manifest.runtime} (${megabytes(core)})`);
 			const staged = await unpackArtifact(core, paths.versions, progress, opts.fetch, `unpacking CoDesign ${opts.manifest.runtime}`);
 			try {
@@ -227,7 +227,33 @@ async function installRelease(opts) {
 					throw err;
 				}
 				linkEnginePack(staged, versionDir, packDir, choice.kind);
-				renameSync(staged, versionDir);
+				const broken = `${staged}.broken`;
+				if (existsSync(versionDir)) try {
+					renameSync(versionDir, broken);
+				} catch (err) {
+					if (opts.activate !== false) throw err;
+					try {
+						rmSync(staged, {
+							recursive: true,
+							force: true
+						});
+					} catch {}
+					return opts.manifest.runtime;
+				}
+				try {
+					renameSync(staged, versionDir);
+				} catch (err) {
+					try {
+						if (existsSync(broken)) renameSync(broken, versionDir);
+					} catch {}
+					throw err;
+				}
+				try {
+					rmSync(broken, {
+						recursive: true,
+						force: true
+					});
+				} catch {}
 				writeUpdateState(paths, {
 					...readUpdateState(paths),
 					engine: {
@@ -251,13 +277,21 @@ async function installRelease(opts) {
 			await warmUp(paths.version(version), paths.installLog);
 			if (before !== version) {
 				progress(`checking that CoDesign ${version} starts`);
-				await checkActivated(paths, version, before, engineBefore, opts.probeTimeoutMs);
+				await checkActivated(paths, version, before, engineBefore, opts.probeTimeoutMs, opts.keepIfNoPrevious ?? true);
 			}
 		}
 		return version;
 	}
 	progress(`CoDesign ${version} is installed`);
 	return version;
+}
+/** A version folder holds its manifest and what its `cdsn` starts; on Windows that is its Node and app (versionCommand), which an antivirus may have taken. */
+function versionComplete(dir, platform = process.platform) {
+	return ["manifest.json", ...platform === "win32" ? [
+		join("bin", "cdsn.cmd"),
+		join("node", "node.exe"),
+		join("app", "dist", "runtime", "cli", "main.js")
+	] : [join("bin", "cdsn")]].every((f) => existsSync(join(dir, f)));
 }
 function megabytes(artifact) {
 	return artifact.size < 1e6 ? `${Math.max(1, Math.round(artifact.size / 1e3))} KB` : `${(artifact.size / 1e6).toFixed(0)} MB`;
@@ -282,8 +316,9 @@ function linkEnginePack(staged, versionDir, packDir, kind, platform = process.pl
 		linkEntry(target, link, relative(finalScope, target), platform);
 	}
 }
-/** Roll back to `previous` when the activated `version` fails its probe; with no `previous`, keep it and record why. */
-async function checkActivated(paths, version, previous, previousEngine, timeoutMs) {
+/** Roll back to `previous` when the activated `version` fails its probe; with no `previous`, keep it (or remove it, for a
+*  caller with a build of its own: `keepIfNoPrevious` false) and record why. */
+async function checkActivated(paths, version, previous, previousEngine, timeoutMs, keepIfNoPrevious = true) {
 	const why = await probeVersion(paths, version, timeoutMs);
 	if (why === void 0) return;
 	const state = readUpdateState(paths);
@@ -293,15 +328,29 @@ async function checkActivated(paths, version, previous, previousEngine, timeoutM
 		at: Date.now()
 	};
 	if (previous === void 0) {
+		if (!keepIfNoPrevious) {
+			rmSync(paths.current, { force: true });
+			rmSync(join(paths.bin, process.platform === "win32" ? "cdsn.cmd" : "cdsn"), { force: true });
+		}
 		writeUpdateState(paths, {
 			...state,
 			lastRollback: {
 				...lastRollback,
-				reason: "probe-failed-no-previous"
+				reason: keepIfNoPrevious ? "probe-failed-no-previous" : "probe-failed-removed"
 			}
 		});
-		logRollback(paths, `CoDesign ${version} did not start (${why}); no version to go back to, keeping it`);
-		return;
+		logRollback(paths, `CoDesign ${version} did not start (${why}); no version to go back to, ${keepIfNoPrevious ? "keeping" : "removed"} it`);
+		if (keepIfNoPrevious) return;
+		try {
+			rmSync(join(paths.version(version), "manifest.json"), { force: true });
+			rmSync(paths.version(version), {
+				recursive: true,
+				force: true,
+				maxRetries: 10,
+				retryDelay: 50
+			});
+		} catch {}
+		throw new InstallError("rolled-back", `CoDesign ${version} did not start (${why}); see ${paths.installLog}`);
 	}
 	pointAt(paths.current, previous);
 	writeUpdateState(paths, {
@@ -532,6 +581,23 @@ let afterCollect;
 function onCollect(hook) {
 	afterCollect = hook;
 }
+/** Delete `dir`; one that cannot go yet (a file still held, e.g. on Windows) is logged and left for the next collect. A
+*  version folder also loses its manifest, so it never counts as complete (versionComplete); packs have no such check. */
+function removeOrSkip(paths, dir, name) {
+	try {
+		rmSync(dir, {
+			recursive: true,
+			force: true
+		});
+		return true;
+	} catch (err) {
+		try {
+			rmSync(join(dir, "manifest.json"), { force: true });
+		} catch {}
+		logInstallLine(paths, "collect", `kept ${name} for now: ${err.code ?? String(err)}`);
+		return false;
+	}
+}
 function collectLocked(paths, inUse) {
 	const removed = [];
 	const current = currentVersion(paths);
@@ -552,10 +618,7 @@ function collectLocked(paths, inUse) {
 			} catch {}
 			continue;
 		}
-		rmSync(dir, {
-			recursive: true,
-			force: true
-		});
+		if (!removeOrSkip(paths, dir, `versions/${v}`)) continue;
 		removed.push(`versions/${v}`);
 	}
 	if (existsSync(paths.engines)) {
@@ -566,10 +629,7 @@ function collectLocked(paths, inUse) {
 		]));
 		for (const pack of readdirSync(paths.engines)) {
 			if (needed.has(pack) || inUse.has(pack)) continue;
-			rmSync(paths.engine(pack), {
-				recursive: true,
-				force: true
-			});
+			if (!removeOrSkip(paths, paths.engine(pack), `engines/${pack}`)) continue;
 			removed.push(`engines/${pack}`);
 		}
 	}
@@ -584,4 +644,4 @@ function writeAtomic(file, text) {
 }
 
 //#endregion
-export { CHANNELS, InstallError, RUNTIME_PUBLIC_KEYS, WORKSPACE_FORMAT_FLOOR, activate, alive, assertAcceptable, collect, currentPlatform, currentVersion, fetchManifest, installRelease, keyIdOf, linkEnginePack, onCollect, readUpdateState, recordAccepted, releaseBase, tarCommand, unpackArtifact, untar, verifyManifest, withInstallLock, writeUpdateState };
+export { CHANNELS, InstallError, RUNTIME_PUBLIC_KEYS, WORKSPACE_FORMAT_FLOOR, activate, alive, assertAcceptable, collect, currentPlatform, currentVersion, fetchManifest, installRelease, keyIdOf, linkEnginePack, onCollect, readUpdateState, recordAccepted, releaseBase, tarCommand, unpackArtifact, untar, verifyManifest, versionComplete, withInstallLock, writeUpdateState };

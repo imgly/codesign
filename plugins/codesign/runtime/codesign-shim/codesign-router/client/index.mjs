@@ -1,4 +1,4 @@
-import { runtimeHome, runtimePaths } from "../paths.mjs";
+import { runtimeHome, runtimePaths, withDevCli } from "../paths.mjs";
 import { ProtocolError, socketAnswers } from "../peer/ndjson.mjs";
 import { PROTOCOL_RANGE } from "../protocol/version.mjs";
 import { Peer } from "../peer/peer.mjs";
@@ -7,14 +7,18 @@ import { connectUnix } from "../peer/transports/unix.mjs";
 import "../design-schemes.mjs";
 import { clientConfigFromEnv } from "../config/unit-config.mjs";
 import { spawn } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 
 //#region ../codesign-router/dist/client/index.js
 /** Run `server start --detach` and wait for the socket, beside the event loop; a failed start rejects with its stderr. */
-async function startServer(socket, command, env, timeoutMs) {
+async function startServer(paths, command, env, timeoutMs) {
 	const [bin, ...args] = command;
+	mkdirSync(paths.home, {
+		recursive: true,
+		mode: 448
+	});
 	const child = spawn(bin, [
 		...args,
 		"server",
@@ -22,7 +26,8 @@ async function startServer(socket, command, env, timeoutMs) {
 		"--detach"
 	], {
 		windowsHide: true,
-		env,
+		cwd: paths.home,
+		env: withDevCli(env),
 		stdio: [
 			"ignore",
 			"ignore",
@@ -38,7 +43,7 @@ async function startServer(socket, command, env, timeoutMs) {
 	const until = Date.now() + timeoutMs;
 	let code;
 	exited.then((c) => code = c);
-	while (!await socketAnswers(socket)) {
+	while (!await socketAnswers(paths.daemonSock)) {
 		if (code !== void 0 && code !== 0 || Date.now() > until) {
 			child.kill();
 			throw new Error(`the CoDesign server did not start: ${stderr.trim() || code || `no answer within ${timeoutMs} ms`}`);

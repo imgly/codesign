@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { runtimeHome, runtimePaths } from "./codesign-shim/codesign-router/paths.mjs";
+import { devCli, runtimeHome, runtimePaths } from "./codesign-shim/codesign-router/paths.mjs";
 import { socketAnswers } from "./codesign-shim/codesign-router/peer/ndjson.mjs";
 import { PROTOCOL_RANGE } from "./codesign-shim/codesign-router/protocol/version.mjs";
 import { Peer } from "./codesign-shim/codesign-router/peer/peer.mjs";
@@ -10,9 +10,10 @@ import { versionCommand } from "./codesign-shim/codesign-router/units/lifecycle.
 import { answersOnceStarted } from "./codesign-shim/codesign-router/router/handoff.mjs";
 import { startServer } from "./codesign-shim/codesign-router/client/index.mjs";
 import { checkDue, checkWhenDue, createUpdater } from "./codesign-shim/codesign-router/install/updater.mjs";
+import { renderAnswers } from "./codesign-shim/codesign-mcp/runtime/shim/answers.mjs";
 import { routerChannel, runAdapter } from "./codesign-shim/codesign-mcp/adapter/main.mjs";
 import { spawn } from "node:child_process";
-import { appendFileSync, closeSync, createReadStream, existsSync, fstatSync, mkdirSync, openSync, readFileSync, realpathSync, statSync } from "node:fs";
+import { appendFileSync, closeSync, createReadStream, existsSync, fstatSync, mkdirSync, openSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { Readable } from "node:stream";
 import { fileURLToPath } from "node:url";
@@ -33,7 +34,8 @@ function progressEveryMs(env = process.env, releaseBuild = true) {
 const cdsnFile = () => process.platform === "win32" ? "cdsn.cmd" : "cdsn";
 /** `cdsn` of this install: a dev build (IMGLY_CODESIGN_CLI), the core beside this file, else `current`. */
 function cliCommand(paths, env = process.env) {
-	if (env.IMGLY_CODESIGN_CLI) return [process.execPath, env.IMGLY_CODESIGN_CLI];
+	const cli = devCli(env);
+	if (cli) return [process.execPath, cli];
 	const here = dirname(fileURLToPath(import.meta.url));
 	const core = (dir) => {
 		if (!existsSync(join(dir, "bin", cdsnFile()))) return void 0;
@@ -48,7 +50,7 @@ function cliCommand(paths, env = process.env) {
 /** Start the router unless it answers, waiting while server.lock is held (at most 5 min); the server answers meanwhile. */
 async function ensureDaemon(paths, command, timeoutMs = 3e4) {
 	if (await answersOnceStarted(paths)) return;
-	await startServer(paths.daemonSock, command, {
+	await startServer(paths, command, {
 		...process.env,
 		IMGLY_CODESIGN_HOME: paths.home
 	}, timeoutMs);
@@ -440,6 +442,10 @@ function sameFile(fd, path) {
 	const named = statSync(path, { throwIfNoEntry: false });
 	return named !== void 0 && open.dev === named.dev && open.ino === named.ino;
 }
+async function writeAnswers(snapshotFile, out) {
+	const snapshot = JSON.parse(readFileSync(snapshotFile, "utf8"));
+	writeFileSync(out, `${JSON.stringify(await renderAnswers(snapshot), null, 2)}\n`);
+}
 /** What to tell a host that starts the shim on a Node older than 18 (Node 14 and older cannot even parse it). */
 function nodeTooOld(version) {
 	if (Number(version.split(".")[0]) >= 18) return void 0;
@@ -452,7 +458,7 @@ if (process.argv[1] !== void 0 && realpathSync(fileURLToPath(import.meta.url)) =
 		process.stderr.write(`${tooOld}\n`);
 		process.exit(1);
 	}
-	(command === "mcp" ? runMcp() : command === "bootstrap" ? runBootstrap(rest) : Promise.reject(/* @__PURE__ */ new Error(`usage: codesign-shim.mjs mcp | bootstrap ensure [--core <dir> | --seed <dir> --channel <${CHANNELS.join("|")}>] | bootstrap check`))).catch((err) => {
+	(command === "mcp" ? runMcp() : command === "bootstrap" ? runBootstrap(rest) : command === "answers" && rest.length === 2 ? writeAnswers(rest[0], rest[1]) : Promise.reject(/* @__PURE__ */ new Error(`usage: codesign-shim.mjs mcp | bootstrap ensure [--core <dir> | --seed <dir> --channel <${CHANNELS.join("|")}>] | bootstrap check | answers <snapshot.json> <answers.json>`))).catch((err) => {
 		process.stderr.write(`codesign: ${err instanceof Error ? err.message : String(err)}\n`);
 		process.exit(1);
 	});

@@ -5,7 +5,7 @@
 
 **The design layer for the agent era.**
 
-> **Prerelease channel.** This `canary` branch installs `@imgly/codesign-mcp@0.6.1-canary.20261112214248.g4c41705` —
+> **Prerelease channel.** This `canary` branch installs `@imgly/codesign-mcp@0.9.1-canary.20261201134148.g34d6c46` —
 > unreleased builds, published on every merge to IMG.LY's development branch, on the newest CE.SDK engine nightly.
 > For the stable release, use the [`main` branch](https://github.com/imgly/codesign/tree/main).
 
@@ -31,7 +31,8 @@ CoDesign ships as an MCP server (plus a plugin for Claude Code, Codex, Copilot
 CLI, Antigravity and Cursor) that hands your agent IMG.LY's CE.SDK CreativeEngine — the
 same production engine behind IMG.LY's commercial SDKs. The plugin runs the launcher it carries ([what it runs](#what-the-plugin-runs)); every direct recipe below spawns the published npm package
 `@imgly/codesign-mcp` over stdio; no separate install step — `npx` fetches it on first
-use.
+use. Once the CoDesign runtime is installed (CoDesign checks for it at most every
+six hours, also after a failed try), the design server runs on its own Node.
 
 ## Use cases
 
@@ -47,11 +48,11 @@ use.
 
 ## Formats
 
-- **Import:** InDesign (.idml), Photoshop (.psd), PowerPoint (.pptx), PDF,
-  images (PNG, JPEG, GIF, WebP, SVG) and CoDesign (.imgly) files.
+- **Import:** InDesign (.idml), Photoshop (.psd), PowerPoint (.pptx), Figma
+  (.fig), PDF, images (PNG, JPEG, GIF, WebP, SVG) and CoDesign (.imgly) files.
 - **Export:** PDF and print-ready PDF/X, PNG, JPEG, WebP, SVG, HTML, InDesign
-  (.idml), Photoshop (.psd), MP4 video, WAV and M4A audio, and CoDesign
-  (.imgly). Video and audio export need the native engine; Windows runs the
+  (.idml), Photoshop (.psd), Figma (.fig), MP4 video, WAV and M4A audio, and
+  CoDesign (.imgly). Video and audio export need the native engine; Windows runs the
   WASM engine, which has no video.
 
 ## What you can make
@@ -117,8 +118,9 @@ print, video, and social:
   browser or config.
 - **Native performance** — a purpose-built engine that stays fast at scale and
   under heavy assets.
-- **Full compatibility** — imports InDesign, PSD, PowerPoint (PPTX) and PDF;
-  exports print-ready PDF, image, video, InDesign, PSD and HTML.
+- **Full compatibility** — imports InDesign, PSD, PowerPoint (PPTX), Figma
+  and PDF; exports print-ready PDF, image, video, InDesign, PSD, Figma and
+  HTML.
 
 ## What the plugin runs
 
@@ -126,23 +128,51 @@ print, video, and social:
   Codex, Copilot CLI, Antigravity and Cursor (untested) start `node runtime/codesign-shim.mjs mcp`
   in the plugin folder. Both run over stdio. IMG.LY's CE.SDK engine imports, renders and exports on your machine,
   from your files, and designs are saved in a local workspace.
-- **A launcher, and the runtime it installs.** The plugin carries only the
-  launcher: `runtime/codesign` (`codesign.cmd` on Windows), readable
-  JavaScript modules in `runtime/codesign-shim/` that run on your Node.js, and
-  `runtime/snapshot.json`, the tool list it answers with until the runtime is
-  installed. The runtime (CoDesign with its own Node.js, a CE.SDK engine and its
+- **A launcher, and the runtime it installs.** The plugin carries only
+  launchers: `runtime/codesign`, a `sh` script; `runtime/codesign.exe`, the
+  native launcher on Windows, and the native launcher of macOS and Linux in
+  `runtime/launcher/`, which answer from `runtime/answers.json` until the
+  runtime is installed; and readable JavaScript modules in
+  `runtime/codesign-shim/` that run on your Node.js, for the other hosts, which
+  answer from `runtime/snapshot.json`. The runtime (CoDesign with its own Node.js, a CE.SDK engine and its
   assets) is downloaded into `~/.codesign` from IMG.LY's release server,
   `https://get.codesign.co/runtime/<channel>/`, and checks there for an update
   every 6 hours. Every download is listed in a release manifest signed with
   IMG.LY's Ed25519 key, which the launcher carries, and must match the SHA-256
   and size the manifest gives; a manifest older than the last one accepted is
   refused.
+- **The native launcher (macOS, Linux and Windows).** On macOS and Linux
+  `runtime/codesign` starts `runtime/launcher/<platform>/codesign`; on Windows
+  Claude Code starts `runtime/codesign.exe`, signed by IMG.LY. Both are programs
+  IMG.LY compiles from Go (its standard library, Mozilla's root certificates from
+  `golang.org/x/crypto` for a system that has none, and on Windows
+  `golang.org/x/sys`). Until the runtime is
+  installed it answers from `runtime/answers.json` and downloads the runtime
+  from the same release server. Before it runs anything it downloaded, it checks
+  the release manifest's Ed25519 signature with IMG.LY's key, which it carries,
+  and the SHA-256 the manifest gives. It never runs the Node.js on your `PATH`.
+  When an install fails, it sends IMG.LY one error report to Sentry
+  (`sentry.io`): the step that failed, an error code, the operating system and
+  the versions, never a path, a user name or the contents of a file. To turn it
+  off, set `DO_NOT_TRACK=1`, `IMGLY_TELEMETRY=off` or
+  `IMGLY_ERROR_REPORTING=off` in the `env` of CoDesign's entry in your MCP
+  client's config; once CoDesign is installed, `cdsn telemetry off` turns it
+  off too.
+- **Where the signed launchers come from.** IMG.LY's release workflow builds
+  them from the launcher's source, signs them (on macOS with IMG.LY's Developer ID, notarized by Apple; on Windows with Azure Artifact Signing) and stores each
+  once on IMG.LY's release server. The files in this plugin are those bytes; to
+  check one, download it and compare its SHA-256:
+  - `runtime/launcher/darwin-arm64/codesign`: <https://get.codesign.co/launcher/4aed6f552de0/darwin-arm64/codesign>, SHA-256 `da4757b305ceccd3152ed008e150eff82886be25fc7928dbc96264ae9f37f9da`
+  - `runtime/launcher/darwin-x64/codesign`: <https://get.codesign.co/launcher/4aed6f552de0/darwin-x64/codesign>, SHA-256 `6d8d980ba1116466dc3d67cbf7e1f52e5af50b5f2129e76d3d995e128796ee4d`
+  - `runtime/codesign.exe`: <https://get.codesign.co/launcher/4aed6f552de0/win32-x64/codesign.exe>, SHA-256 `5317ddf7943215b9175d9f66fe08504b0fdc610257bc8a6c67966f93ceaf4ac6`
 - **No hooks.** The plugin runs nothing at session start. When the runtime
-  is missing, the server answers from `runtime/snapshot.json` and installs it
+  is missing, the server answers from `runtime/answers.json` (the native launcher) or
+  `runtime/snapshot.json` (the shim) and installs it
   in the background on its first start.
 - **What your agent reads from it.** The MCP instructions, tool descriptions,
   skills and prompts ship inside the signed runtime release (until it is
-  installed, in the plugin's `runtime/snapshot.json`); nothing fetches them
+  installed, in the plugin's `runtime/answers.json` and
+  `runtime/snapshot.json`); nothing fetches them
   from anywhere else.
 - **Where it connects:**
   - `get.codesign.co`: runtime downloads and update checks.
@@ -152,40 +182,42 @@ print, video, and social:
     with the `login` tool.
   - `gateway.img.ly`: only for AI generation.
   - `api.img.ly`: usage data, and Sentry (`sentry.io`): error reports.
-    In Claude Code, turn them off in the plugin's settings (Send usage data
-    to IMG.LY, Send error reports to IMG.LY); on any host, set
-    `DO_NOT_TRACK=1` or `IMGLY_TELEMETRY=off`.
+    To turn them off for every client on this computer, run
+    `~/.codesign/bin/cdsn telemetry off` (on Windows,
+    `%USERPROFILE%\.codesign\bin\cdsn.cmd telemetry off`); or set
+    `DO_NOT_TRACK=1` or `IMGLY_TELEMETRY=off` in your MCP client's
+    environment.
   - Addresses a design, you or your agent name, such as an image or font URL:
     fetched and copied into your workspace.
   - IMG.LY's CE.SDK engine, which renders and exports, itself checks its
     licence with IMG.LY (`api.img.ly`) and reports its own usage there when
-    it starts; neither the plugin's two settings nor `DO_NOT_TRACK` turn that
+    it starts; neither `cdsn telemetry off` nor `DO_NOT_TRACK` turns that
     off.
 
 ## Requirements & known limitations
 
 > **Read this first — the failure modes below are silent.**
 
-- **Node.js is required and is _not_ provided.** The plugin needs Node.js ≥ 18
-  on `PATH`: Claude Code until the runtime is installed, Codex, Copilot CLI,
-  Antigravity and Cursor (untested) on every start. On an older Node the server says what to
-  install. With no Node at all the host cannot start it and reports the server
-  as failed with no useful reason — typically `spawn node ENOENT`, `local: 0`
-  or `MCP error -32000`. The direct recipes need Node.js ≥ 22.15. Install
-  Node first: <https://nodejs.org>, or see <https://codesign.co/install>.
-- **The plugin updates itself.** It installs the runtime of its channel and
-  checks for an update every 6 hours; no plugin update is needed to move
-  forward.
-- **Pin `@0.6.1-canary.20261112214248.g4c41705` — every direct recipe names that exact version.** Each release
+- **Claude Code needs no Node.js.** On macOS, Linux and Windows it starts
+  the native launcher the plugin carries, which installs and starts the runtime
+  without Node. musl Linux (Alpine) is not supported. Codex, Copilot CLI,
+  Antigravity and Cursor (untested) need Node.js ≥ 18 on `PATH` on every start.
+  On an older Node the server says what to install. With no Node at all those
+  hosts cannot start it and report the server as failed with no useful reason —
+  typically `spawn node ENOENT`, `local: 0` or `MCP error -32000`. The direct
+  recipes need Node.js ≥ 22.15. Install Node first: <https://nodejs.org>, or see
+  <https://codesign.co/install>.
+- **The runtime updates itself.** It checks its channel for an update every 6
+  hours, with no plugin update. The launcher changes only with a plugin update.
+- **Pin `@0.9.1-canary.20261201134148.g34d6c46` — every direct recipe names that exact version.** Each release
   republishes this repo with a new pin — update your recipe to
   move forward.
 - **Windows: the direct recipes need WSL.** Hosts that spawn `npx` directly
   hit `spawn npx ENOENT`
   ([anthropics/claude-code#58510](https://github.com/anthropics/claude-code/issues/58510)).
-  The plugin runs no `npx` and needs no Git. Claude Code, Codex and Copilot CLI
+  The plugin runs no `npx` and needs no Git to run; Claude Code needs `git` to add the plugin from a GitHub marketplace. Claude Code, Codex and Copilot CLI
   start it natively on Windows; Antigravity and Cursor on Windows are untested.
-  Without Node, Claude Code can use the plugin if you first run
-  `irm https://get.codesign.co/runtime/canary/install.ps1 | iex`.
+  Windows on ARM is untested: the plugin ships the native launcher for x64 only.
 
 ## Install
 
@@ -201,7 +233,7 @@ claude plugin install codesign@imgly-codesign-canary
 Or add the MCP server directly, without the plugin:
 
 ```bash
-claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.6.1-canary.20261112214248.g4c41705 stdio
+claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.9.1-canary.20261201134148.g34d6c46 stdio
 ```
 
 ### Codex
@@ -216,7 +248,7 @@ codex plugin add codesign@imgly-codesign-canary
 Or add the MCP server directly, without the plugin:
 
 ```bash
-codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.6.1-canary.20261112214248.g4c41705 stdio
+codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-canary.20261201134148.g34d6c46 stdio
 ```
 
 ### Antigravity CLI
@@ -231,7 +263,7 @@ agy plugin install ./codesign/plugins/codesign
 Or add the MCP server directly, without the plugin:
 
 ```bash
-agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.6.1-canary.20261112214248.g4c41705 stdio
+agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-canary.20261201134148.g34d6c46 stdio
 ```
 
 ### GitHub Copilot CLI
@@ -246,7 +278,7 @@ copilot plugin install codesign@imgly-codesign-canary
 Or add the MCP server directly, without the plugin:
 
 ```bash
-copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.6.1-canary.20261112214248.g4c41705 stdio
+copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-canary.20261201134148.g34d6c46 stdio
 ```
 
 ### Cursor
@@ -273,7 +305,7 @@ Or add the MCP server directly, without the plugin, in `.cursor/mcp.json`:
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.6.1-canary.20261112214248.g4c41705",
+        "@imgly/codesign-mcp@0.9.1-canary.20261201134148.g34d6c46",
         "stdio"
       ]
     }
@@ -293,7 +325,7 @@ the top-level key differ. Add this block to the host’s MCP config:
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.6.1-canary.20261112214248.g4c41705",
+        "@imgly/codesign-mcp@0.9.1-canary.20261201134148.g34d6c46",
         "stdio"
       ]
     }
@@ -316,7 +348,7 @@ VS Code (`servers` key):
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.6.1-canary.20261112214248.g4c41705",
+        "@imgly/codesign-mcp@0.9.1-canary.20261201134148.g34d6c46",
         "stdio"
       ]
     }
@@ -334,7 +366,7 @@ Zed (`context_servers`):
         "path": "npx",
         "args": [
           "-y",
-          "@imgly/codesign-mcp@0.6.1-canary.20261112214248.g4c41705",
+          "@imgly/codesign-mcp@0.9.1-canary.20261201134148.g34d6c46",
           "stdio"
         ]
       }

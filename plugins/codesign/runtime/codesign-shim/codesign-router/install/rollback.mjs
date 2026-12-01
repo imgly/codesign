@@ -25,6 +25,7 @@ function probeVersion(paths, version, timeoutMs = PROBE_TIMEOUT_MS, platform = p
 				"ignore",
 				"pipe"
 			],
+			cwd: paths.home,
 			env: {
 				...process.env,
 				IMGLY_CODESIGN_HOME: paths.home,
@@ -83,14 +84,18 @@ function killTree(pid, platform = process.platform) {
 	} catch {}
 }
 function logRollback(paths, line) {
+	logInstallLine(paths, "rollback", line);
+}
+/** One `<time> <kind>: <line>` record in install.log; it never fails the step that writes it. */
+function logInstallLine(paths, kind, line) {
 	try {
 		mkdirSync(dirname(paths.installLog), {
 			recursive: true,
 			mode: 448
 		});
-		appendFileSync(paths.installLog, `${(/* @__PURE__ */ new Date()).toISOString()} rollback: ${line}\n`);
+		appendFileSync(paths.installLog, `${(/* @__PURE__ */ new Date()).toISOString()} ${kind}: ${line}\n`);
 	} catch {}
 }
 
 //#endregion
-export { PROBE_TIMEOUT_MS, killTree, logRollback, probeVersion };
+export { PROBE_TIMEOUT_MS, killTree, logInstallLine, logRollback, probeVersion };
