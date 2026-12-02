@@ -3,9 +3,8 @@
   "mcpServers": {
     "codesign": {
       "type": "stdio",
-      "command": "node",
+      "command": "./runtime/codesign",
       "args": [
-        "runtime/codesign-shim.mjs",
         "mcp"
       ],
       "env": {
