@@ -6,13 +6,13 @@
     "url": "https://github.com/imgly/codesign",
     "source": "github"
   },
-  "version": "0.9.1-canary.20261201182329.g8c4bf4a",
+  "version": "0.9.1-canary.20261202145008.g95aafaf",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@imgly/codesign-mcp",
-      "version": "0.9.1-canary.20261201182329.g8c4bf4a",
+      "version": "0.9.1-canary.20261202145008.g95aafaf",
       "transport": {
         "type": "stdio"
       },
