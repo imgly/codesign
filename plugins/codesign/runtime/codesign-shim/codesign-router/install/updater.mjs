@@ -39,7 +39,7 @@ function createUpdater(home, opts = {}) {
 	const paths = runtimePaths(home);
 	const env = opts.env ?? process.env;
 	let found;
-	const check = async () => {
+	const check = async (signal) => {
 		const state = readUpdateState(paths);
 		const current = currentVersion(paths) ?? "none";
 		if (state.managed === true) return {
@@ -50,10 +50,12 @@ function createUpdater(home, opts = {}) {
 		try {
 			found = await fetchManifest(state.channel, {
 				env,
-				...opts.fetch ? { fetch: opts.fetch } : {}
+				...opts.fetch ? { fetch: opts.fetch } : {},
+				...signal !== void 0 ? { signal } : {}
 			});
 			assertAcceptable(paths, found);
 		} catch (err) {
+			if (err instanceof InstallError && err.kind === "stopped") throw err;
 			const failed = {
 				...rest,
 				lastCheck: Date.now(),
@@ -77,9 +79,9 @@ function createUpdater(home, opts = {}) {
 		channel: () => readUpdateState(paths).channel,
 		managed: () => readUpdateState(paths).managed === true,
 		current: () => currentVersion(paths) ?? "none",
-		check,
-		async apply() {
-			const checked = await check();
+		check: () => check(),
+		async apply({ signal } = {}) {
+			const checked = await check(signal);
 			if (found === void 0 || checked.reason !== void 0) return checked;
 			if (readUpdateState(paths).managed === true) throw new InstallError("managed", "this install is managed by a package manager");
 			const progress = opts.onProgress ?? (() => void 0);
@@ -88,17 +90,22 @@ function createUpdater(home, opts = {}) {
 				manifest: found,
 				onProgress: progress,
 				...opts.fetch ? { fetch: opts.fetch } : {},
+				...signal !== void 0 ? { signal } : {},
 				...opts.keepIfNoPrevious !== void 0 ? { keepIfNoPrevious: opts.keepIfNoPrevious } : {}
 			});
 			recordAccepted(paths, found);
-			for (const agent of agentPacksToUpdate(paths, installed)) try {
-				await installAgentPack(paths, agent, progress, {
-					manifest: found,
-					version: installed,
-					...opts.fetch ? { fetch: opts.fetch } : {}
-				});
-			} catch (err) {
-				progress(`the ${agent} agent was not updated: ${err instanceof Error ? err.message : String(err)}`);
+			for (const agent of agentPacksToUpdate(paths, installed)) {
+				if (signal?.aborted) break;
+				try {
+					await installAgentPack(paths, agent, progress, {
+						manifest: found,
+						version: installed,
+						...opts.fetch ? { fetch: opts.fetch } : {},
+						...signal !== void 0 ? { signal } : {}
+					});
+				} catch (err) {
+					progress(`the ${agent} agent was not updated: ${err instanceof Error ? err.message : String(err)}`);
+				}
 			}
 			return {
 				current: installed,

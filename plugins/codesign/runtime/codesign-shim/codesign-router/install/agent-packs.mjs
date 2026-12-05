@@ -57,7 +57,7 @@ async function installAgentPack(paths, name, onProgress, opts = {}) {
 			mode: 448
 		});
 		onProgress(`downloading the ${name} agent ${artifact.version} (${(artifact.size / 1e6).toFixed(0)} MB)`);
-		const staged = await unpackArtifact(artifact, paths.agents.packs, onProgress, opts.fetch);
+		const staged = await unpackArtifact(artifact, paths.agents.packs, onProgress, opts.fetch, void 0, opts.signal);
 		rmSync(dir, {
 			recursive: true,
 			force: true
@@ -73,7 +73,7 @@ async function installAgentPack(paths, name, onProgress, opts = {}) {
 		writeFileSync(join(dir, PACK_RECORD), JSON.stringify(record));
 		onProgress(`the ${name} agent ${artifact.version} is installed`);
 		return dir;
-	});
+	}, { signal: opts.signal });
 }
 /** The command that runs npm: this Node with the npm-cli.js beside it, else beside the npm on PATH (a link to it, or
 *  a wrapper like mise's), else that npm itself by its name there (a shim); Windows runs no npm.cmd without a shell. */
