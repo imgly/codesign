@@ -113,11 +113,15 @@ async function fetchManifest(channel, opts = {}) {
 	const env = opts.env ?? process.env;
 	const releaseBuild = opts.releaseBuild ?? true;
 	const url = `${releaseBase(channel, env, releaseBuild)}/latest-${channel}.json`;
-	const response = await (opts.fetch ?? globalThis.fetch)(url).catch((err) => {
+	const response = await (opts.fetch ?? globalThis.fetch)(url, opts.signal !== void 0 ? { signal: opts.signal } : void 0).catch((err) => {
+		if (opts.signal?.aborted) throw stopped();
 		throw new InstallError("download", `${url}: ${err instanceof Error ? err.message : String(err)}`);
 	});
 	if (!response.ok) throw new InstallError("download", `${url}: HTTP ${response.status}`);
-	return verifyManifest(await response.json().catch(() => ({})), opts.publicKeys ?? (!releaseBuild && env.IMGLY_CODESIGN_PUBLIC_KEY !== void 0 ? [env.IMGLY_CODESIGN_PUBLIC_KEY] : RUNTIME_PUBLIC_KEYS), channel);
+	return verifyManifest(await response.json().catch(() => {
+		if (opts.signal?.aborted) throw stopped();
+		return {};
+	}), opts.publicKeys ?? (!releaseBuild && env.IMGLY_CODESIGN_PUBLIC_KEY !== void 0 ? [env.IMGLY_CODESIGN_PUBLIC_KEY] : RUNTIME_PUBLIC_KEYS), channel);
 }
 function readUpdateState(paths) {
 	try {
@@ -161,7 +165,7 @@ async function installRelease(opts) {
 	const installPack = async (dir, artifact, what, added, prepare) => {
 		if (existsSync(dir)) return;
 		progress(`downloading ${what} (${megabytes(artifact)})`);
-		const unpacked = await unpackArtifact(artifact, paths.engines, progress, opts.fetch, `unpacking ${what}`);
+		const unpacked = await unpackArtifact(artifact, paths.engines, progress, opts.fetch, `unpacking ${what}`, opts.signal);
 		try {
 			prepare?.(unpacked);
 			renameSync(unpacked, dir);
@@ -188,7 +192,7 @@ async function installRelease(opts) {
 			return installed;
 		} catch (err) {
 			const kind = err instanceof InstallError ? err.kind : "other";
-			if (noted) await noteOutcome(paths, {
+			if (noted && kind !== "stopped") await noteOutcome(paths, {
 				...before !== void 0 ? { from: before } : {},
 				to: opts.manifest.runtime,
 				outcome: kind === "rolled-back" ? "rolled-back" : "failed",
@@ -197,13 +201,13 @@ async function installRelease(opts) {
 			});
 			throw err;
 		}
-	});
+	}, { signal: opts.signal });
 	async function installLocked() {
 		const engineBefore = readUpdateState(paths).engine;
 		const versionDir = paths.version(opts.manifest.runtime);
 		if (!versionComplete(versionDir)) {
 			progress(`downloading CoDesign ${opts.manifest.runtime} (${megabytes(core)})`);
-			const staged = await unpackArtifact(core, paths.versions, progress, opts.fetch, `unpacking CoDesign ${opts.manifest.runtime}`);
+			const staged = await unpackArtifact(core, paths.versions, progress, opts.fetch, `unpacking CoDesign ${opts.manifest.runtime}`, opts.signal);
 			try {
 				const coreManifest = JSON.parse(readFileSync(join(staged, "manifest.json"), "utf8"));
 				if (coreManifest.runtime !== opts.manifest.runtime) throw new InstallError("manifest", `the core is ${coreManifest.runtime}, the release ${opts.manifest.runtime}`);
@@ -406,15 +410,16 @@ function activate(paths, version, platform = process.platform) {
 	}
 }
 /** Download, check and unpack into a fresh temporary directory under `parent`; returns it. Nothing is left on failure. */
-async function unpackArtifact(artifact, parent, progress, fetchImpl = globalThis.fetch, unpacking) {
+async function unpackArtifact(artifact, parent, progress, fetchImpl = globalThis.fetch, unpacking, signal) {
+	if (signal?.aborted) throw stopped();
 	const dir = join(parent, `.staging-${process.pid}-${Math.random().toString(36).slice(2, 8)}`);
 	const archive = `${dir}.tar.gz`;
 	try {
-		const sum = await downloadWithRetry(artifact, archive, progress, fetchImpl);
+		const sum = await downloadWithRetry(artifact, archive, progress, fetchImpl, signal);
 		if (sum !== artifact.sha256) throw new InstallError("checksum", `${artifact.url}: sha256 ${sum}, expected ${artifact.sha256}`);
 		if (unpacking !== void 0) progress(unpacking);
 		mkdirSync(dir, { recursive: true });
-		await untar(archive, dir);
+		await untar(archive, dir, signal);
 		return dir;
 	} catch (err) {
 		rmSync(dir, {
@@ -429,11 +434,12 @@ async function unpackArtifact(artifact, parent, progress, fetchImpl = globalThis
 /** A pause before the one retry of a download that failed on the network. */
 const RETRY_PAUSE_MS = 1e3;
 /** Stream `artifact` into `file`, once more after a network error (never after an HTTP status or a wrong size); returns its sha256. */
-async function downloadWithRetry(artifact, file, progress, fetchImpl) {
+async function downloadWithRetry(artifact, file, progress, fetchImpl, signal) {
 	const { url } = artifact;
 	for (let attempt = 1;; attempt++) try {
-		return await download(artifact, file, fetchImpl);
+		return await download(artifact, file, fetchImpl, signal);
 	} catch (err) {
+		if (signal?.aborted) throw stopped();
 		if (err instanceof InstallError) throw err;
 		const reason = err instanceof Error ? err.message : String(err);
 		if (attempt > 1) throw new InstallError("download", `${url}: ${reason}`);
@@ -442,9 +448,9 @@ async function downloadWithRetry(artifact, file, progress, fetchImpl) {
 	}
 }
 /** Never more than the `size` the signed manifest names reaches `file`. */
-async function download({ url, size }, file, fetchImpl) {
+async function download({ url, size }, file, fetchImpl, signal) {
 	const abort = new AbortController();
-	const response = await fetchImpl(url, { signal: abort.signal });
+	const response = await fetchImpl(url, { signal: signal === void 0 ? abort.signal : AbortSignal.any([abort.signal, signal]) });
 	if (!response.ok || response.body === null) throw new InstallError("download", `${url}: HTTP ${response.status}`);
 	const hash = createHash("sha256");
 	let received = 0;
@@ -470,8 +476,10 @@ async function download({ url, size }, file, fetchImpl) {
 function tarCommand(platform = process.platform, systemRoot = process.env.SystemRoot) {
 	return platform === "win32" ? `${systemRoot ?? "C:\\Windows"}\\System32\\tar.exe` : "tar";
 }
-function untar(archive, dir) {
+/** Unpack `archive` into `dir`; `signal` kills tar, and the promise settles once tar has exited. */
+function untar(archive, dir, signal) {
 	return new Promise((resolve, reject) => {
+		if (signal?.aborted) return reject(stopped());
 		const tar = spawn(tarCommand(), [
 			"-xzf",
 			archive,
@@ -485,21 +493,29 @@ function untar(archive, dir) {
 				"pipe"
 			]
 		});
+		const kill = () => tar.kill();
+		signal?.addEventListener("abort", kill, { once: true });
 		let stderr = "";
 		tar.stderr.on("data", (d) => stderr += d.toString());
 		tar.once("error", (err) => reject(new InstallError("unpack", `tar failed: ${err.message}`)));
 		tar.once("close", (status) => {
-			if (status === 0) resolve();
+			signal?.removeEventListener("abort", kill);
+			if (signal?.aborted) reject(stopped());
+			else if (status === 0) resolve();
 			else reject(new InstallError("unpack", `tar failed: ${stderr || status}`));
 		});
 	});
 }
+function stopped() {
+	return new InstallError("stopped", "the install was stopped");
+}
 /** How long an installer waits for another one before it gives up. */
 const LOCK_WAIT_MS = 36e5;
 /** One installer at a time per home; a lock whose process is gone is taken over. */
-async function withInstallLock(paths, fn, { waitMs = LOCK_WAIT_MS } = {}) {
+async function withInstallLock(paths, fn, { waitMs = LOCK_WAIT_MS, signal } = {}) {
 	const until = Date.now() + waitMs;
 	for (;;) {
+		if (signal?.aborted) throw stopped();
 		const holder = tryInstallLock(paths);
 		if (holder === void 0) break;
 		if (Date.now() > until) throw new InstallError("locked", `another install (${holder > 0 ? `pid ${holder}` : "an unknown process"}) holds ${paths.installLock}; delete it if no install runs`);
