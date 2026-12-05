@@ -5,7 +5,7 @@
 
 **The design layer for the agent era.**
 
-> **Prerelease channel.** This `canary` branch installs `@imgly/codesign-mcp@0.9.1-canary.20261205152025.g8a275e2` —
+> **Prerelease channel.** This `canary` branch installs `@imgly/codesign-mcp@0.9.1-canary.20261205170808.g09d0ba5` —
 > unreleased builds, published on every merge to IMG.LY's development branch, on the newest CE.SDK engine nightly.
 > For the stable release, use the [`main` branch](https://github.com/imgly/codesign/tree/main).
 
@@ -209,7 +209,7 @@ print, video, and social:
   the plugin need Node.js ≥ 22.15: <https://nodejs.org>.
 - **The runtime updates itself.** It checks its channel for an update every 6
   hours, with no plugin update. The launcher changes only with a plugin update.
-- **Pin `@0.9.1-canary.20261205152025.g8a275e2` — every direct recipe names that exact version.** Each release
+- **Pin `@0.9.1-canary.20261205170808.g09d0ba5` — every direct recipe names that exact version.** Each release
   republishes this repo with a new pin — update your recipe to
   move forward.
 - **Windows: the direct recipes need WSL.** Hosts that spawn `npx` directly
@@ -231,6 +231,8 @@ claude plugin install codesign@imgly-codesign-canary
 ```
 
 ### Codex
+
+The plugin needs Codex 0.147.0 or newer: older versions do not start CoDesign.
 
 Install the plugin from the marketplace:
 
@@ -280,25 +282,25 @@ Every host can also start the npm package `@imgly/codesign-mcp` itself, with
 Claude Code:
 
 ```bash
-claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.9.1-canary.20261205152025.g8a275e2 stdio
+claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.9.1-canary.20261205170808.g09d0ba5 stdio
 ```
 
 Codex:
 
 ```bash
-codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-canary.20261205152025.g8a275e2 stdio
+codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-canary.20261205170808.g09d0ba5 stdio
 ```
 
 Antigravity CLI:
 
 ```bash
-agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-canary.20261205152025.g8a275e2 stdio
+agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-canary.20261205170808.g09d0ba5 stdio
 ```
 
 GitHub Copilot CLI:
 
 ```bash
-copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-canary.20261205152025.g8a275e2 stdio
+copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-canary.20261205170808.g09d0ba5 stdio
 ```
 
 Cursor, in `.cursor/mcp.json`:
@@ -310,7 +312,7 @@ Cursor, in `.cursor/mcp.json`:
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.9.1-canary.20261205152025.g8a275e2",
+        "@imgly/codesign-mcp@0.9.1-canary.20261205170808.g09d0ba5",
         "stdio"
       ]
     }
@@ -330,7 +332,7 @@ the top-level key differ. Add this block to the host’s MCP config:
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.9.1-canary.20261205152025.g8a275e2",
+        "@imgly/codesign-mcp@0.9.1-canary.20261205170808.g09d0ba5",
         "stdio"
       ]
     }
@@ -353,7 +355,7 @@ VS Code (`servers` key):
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.9.1-canary.20261205152025.g8a275e2",
+        "@imgly/codesign-mcp@0.9.1-canary.20261205170808.g09d0ba5",
         "stdio"
       ]
     }
@@ -371,7 +373,7 @@ Zed (`context_servers`):
         "path": "npx",
         "args": [
           "-y",
-          "@imgly/codesign-mcp@0.9.1-canary.20261205152025.g8a275e2",
+          "@imgly/codesign-mcp@0.9.1-canary.20261205170808.g09d0ba5",
           "stdio"
         ]
       }
