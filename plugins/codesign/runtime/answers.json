@@ -1,5 +1,5 @@
 {
-  "runtime": "0.9.1-canary.20261205185757.g261076b",
+  "runtime": "0.9.1-canary.20261206145227.gbca7a01",
   "protocolVersions": [
     "2025-11-25",
     "2025-06-18",
@@ -25,7 +25,7 @@
     },
     "serverInfo": {
       "name": "codesign",
-      "version": "0.9.1-canary.20261205185757.g261076b",
+      "version": "0.9.1-canary.20261206145227.gbca7a01",
       "websiteUrl": "https://codesign.co",
       "icons": [
         {
@@ -722,7 +722,7 @@
             "name": "api",
             "description": "Authoritative TypeScript signatures for `engine.design`, the only API edit\ncode uses. Use this skill whenever you need the exact signature, prop path,\nor return type — especially before calling a member you haven't used yet.\nGenerated from the running engine's own `.d.ts`: THE source of truth.\n\nIts entry document carries the whole edit-code API inline, in one read.\n\nThe sub-file \"signatures.d.ts\" adds the upstream CE.SDK core as reference\nonly (edit code never calls it), every vocabulary type flattened to its\nliteral union.\n",
             "mimeType": "text/markdown",
-            "size": 49939
+            "size": 50405
           },
           {
             "uri": "skill://codesign/animate/SKILL.md",
@@ -836,8 +836,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/api/SKILL.md",
-                "digest": "sha256:b5821a9eda53db357dcbdc5bd529f29c0a671da9bb1200d8568f42f0a0ea3bec",
-                "size": 49939
+                "digest": "sha256:71b27467044aa60642ca29c9b960b5269ad5d6a1d0ed4284f3a4a44286c084ec",
+                "size": 50405
               },
               {
                 "uri": "skill://codesign/api/animation.md",
@@ -856,13 +856,13 @@
               },
               {
                 "uri": "skill://codesign/api/signatures-extended.d.ts",
-                "digest": "sha256:07c6932dbce2459cc019f33d0eaad7665faa0dda711c959f7ce64e39ea2150ba",
-                "size": 59255
+                "digest": "sha256:12b85bea8edf886d320441a657780856d8660bd694093087c0d76c830d4dd7be",
+                "size": 59304
               },
               {
                 "uri": "skill://codesign/api/signatures.d.ts",
-                "digest": "sha256:0e0d2935d29fc5803c873e507a79cb84330de070135e6ee49ad1f3d814860d16",
-                "size": 271854
+                "digest": "sha256:cb99f9de58015ad659e556693a7f30eae9a358f4aae7dbfcc52b82605d564c2e",
+                "size": 272802
               },
               {
                 "uri": "skill://codesign/api/video.md",
@@ -1934,7 +1934,7 @@
             "name": "api",
             "description": "Authoritative TypeScript signatures for `engine.design`, the only API edit\ncode uses. Use this skill whenever you need the exact signature, prop path,\nor return type — especially before calling a member you haven't used yet.\nGenerated from the running engine's own `.d.ts`: THE source of truth.\n\nIts entry document carries the whole edit-code API inline, in one read.\n\nThe sub-file \"signatures.d.ts\" adds the upstream CE.SDK core as reference\nonly (edit code never calls it), every vocabulary type flattened to its\nliteral union.\n",
             "mimeType": "text/markdown",
-            "size": 49939
+            "size": 50405
           },
           {
             "uri": "skill://codesign/animate/SKILL.md",
@@ -2048,8 +2048,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/api/SKILL.md",
-                "digest": "sha256:b5821a9eda53db357dcbdc5bd529f29c0a671da9bb1200d8568f42f0a0ea3bec",
-                "size": 49939
+                "digest": "sha256:71b27467044aa60642ca29c9b960b5269ad5d6a1d0ed4284f3a4a44286c084ec",
+                "size": 50405
               },
               {
                 "uri": "skill://codesign/api/animation.md",
@@ -2068,13 +2068,13 @@
               },
               {
                 "uri": "skill://codesign/api/signatures-extended.d.ts",
-                "digest": "sha256:07c6932dbce2459cc019f33d0eaad7665faa0dda711c959f7ce64e39ea2150ba",
-                "size": 59255
+                "digest": "sha256:12b85bea8edf886d320441a657780856d8660bd694093087c0d76c830d4dd7be",
+                "size": 59304
               },
               {
                 "uri": "skill://codesign/api/signatures.d.ts",
-                "digest": "sha256:0e0d2935d29fc5803c873e507a79cb84330de070135e6ee49ad1f3d814860d16",
-                "size": 271854
+                "digest": "sha256:cb99f9de58015ad659e556693a7f30eae9a358f4aae7dbfcc52b82605d564c2e",
+                "size": 272802
               },
               {
                 "uri": "skill://codesign/api/video.md",

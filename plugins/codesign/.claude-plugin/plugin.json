@@ -3,7 +3,7 @@
   "name": "codesign",
   "displayName": "CoDesign",
   "description": "Generate designs and videos, then resize, rebrand or translate them. Open them in a visual editor and export to .pdf, .psd, .idml, .mp4 & more",
-  "version": "0.9.1-canary.20261205185757.g261076b",
+  "version": "0.9.1-canary.20261206145227.gbca7a01",
   "author": {
     "name": "IMG.LY GmbH",
     "url": "https://img.ly"
