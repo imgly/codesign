@@ -11,6 +11,7 @@ import { answersOnceStarted } from "./codesign-shim/codesign-router/router/hando
 import { startServer } from "./codesign-shim/codesign-router/client/index.mjs";
 import { checkDue, checkWhenDue, createUpdater } from "./codesign-shim/codesign-router/install/updater.mjs";
 import { renderAnswers } from "./codesign-shim/codesign-mcp/runtime/shim/answers.mjs";
+import { fallbackFacts, fallbackReason, reportFallback } from "./codesign-shim/codesign-mcp/runtime/shim/fallback-report.mjs";
 import { routerChannel, runAdapter } from "./codesign-shim/codesign-mcp/adapter/main.mjs";
 import { spawn } from "node:child_process";
 import { appendFileSync, closeSync, createReadStream, existsSync, fstatSync, mkdirSync, openSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
@@ -171,6 +172,9 @@ function snapshotChannel(snapshot, client, opts) {
 async function runMcp(env = process.env) {
 	const paths = runtimePaths(runtimeHome(env));
 	const snapshot = readSnapshot();
+	const reason = fallbackReason(env);
+	delete env.IMGLY_CODESIGN_FALLBACK;
+	if (reason !== void 0) reportFallback(env, paths, { facts: fallbackFacts(reason, env, snapshot?.runtime) });
 	const progressMs = progressEveryMs(env);
 	const installed = () => cliCommand(paths, env) !== void 0;
 	const retryMs = installRetryMs(env);

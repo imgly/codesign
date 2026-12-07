@@ -5,7 +5,7 @@
 
 **The design layer for the agent era.**
 
-> **Prerelease channel.** This `develop` branch installs `@imgly/codesign-mcp@0.9.1-next.20261207115109.g257e7ef` —
+> **Prerelease channel.** This `develop` branch installs `@imgly/codesign-mcp@0.9.1-next.20261207141753.g4f879bb` —
 > unreleased builds, published on every merge to IMG.LY's development branch.
 > For the stable release, use the [`main` branch](https://github.com/imgly/codesign/tree/main).
 
@@ -154,18 +154,21 @@ print, video, and social:
   and the SHA-256 the manifest gives. It never runs the Node.js on your `PATH`.
   When an install fails, it sends IMG.LY one error report to Sentry
   (`sentry.io`): the step that failed, an error code, the operating system and
-  the versions, never a path, a user name or the contents of a file. To turn it
-  off, set `DO_NOT_TRACK=1`, `IMGLY_TELEMETRY=off` or
-  `IMGLY_ERROR_REPORTING=off` in the `env` of CoDesign's entry in your MCP
-  client's config; once CoDesign is installed, `cdsn telemetry off` turns it
-  off too.
+  the versions, never a path, a user name or the contents of a file. When no
+  native launcher can start and `runtime/codesign` starts CoDesign on your
+  Node.js instead, it sends one report saying why (an unknown CPU or OS, a
+  missing launcher, macOS older than 12 or a copy macOS holds in quarantine),
+  with the operating system, the CPU and the versions. To turn both off, set
+  `DO_NOT_TRACK=1`, `IMGLY_TELEMETRY=off` or `IMGLY_ERROR_REPORTING=off` in the `env` of CoDesign's entry in your MCP
+  client's config; once CoDesign is installed, `cdsn telemetry off` turns
+  them off too.
 - **Where the signed launchers come from.** IMG.LY's release workflow builds
   them from the launcher's source, signs them (on macOS with IMG.LY's Developer ID, notarized by Apple; on Windows with Azure Artifact Signing) and stores each
   once on IMG.LY's release server. The files in this plugin are those bytes; to
   check one, download it and compare its SHA-256:
-  - `runtime/launcher/darwin-arm64/codesign`: <https://get.codesign.co/launcher/3972ffeef50c/darwin-arm64/codesign>, SHA-256 `f0d2102aff76da4ddf6a849539ac1145ca302ea162425ac3b005d729a8a77ec4`
-  - `runtime/launcher/darwin-x64/codesign`: <https://get.codesign.co/launcher/3972ffeef50c/darwin-x64/codesign>, SHA-256 `c4dd262c3fe6c4678611ae164f3f287c4ae18732a270ccd307c2ed687b32089c`
-  - `runtime/codesign.exe`: <https://get.codesign.co/launcher/3972ffeef50c/win32-x64/codesign.exe>, SHA-256 `4ff1c4c7dc90c24b7f38531b3bcb3dc8e87f39fd26acede9a805fef4c129cd5c`
+  - `runtime/launcher/darwin-arm64/codesign`: <https://get.codesign.co/launcher/6eb4b113563a/darwin-arm64/codesign>, SHA-256 `7b7e0e910c8e910e5170c0bfad82c0384039dd85135e4c2143b21802ce4c1922`
+  - `runtime/launcher/darwin-x64/codesign`: <https://get.codesign.co/launcher/6eb4b113563a/darwin-x64/codesign>, SHA-256 `722e3d41c1b06cb864ec065d005ac07c4277e121575f98fe883c6de51aad133f`
+  - `runtime/codesign.exe`: <https://get.codesign.co/launcher/6eb4b113563a/win32-x64/codesign.exe>, SHA-256 `3e41cde6e59e01ac3ad2753cedf07adfbba8135c71c39ffda179d26d4772e84c`
 - **No hooks.** The plugin runs nothing at session start. When the runtime
   is missing, the server answers from `runtime/answers.json` (the native launcher) or
   `runtime/snapshot.json` (the shim) and installs it
@@ -184,7 +187,8 @@ print, video, and social:
   - `gateway.img.ly`: only for AI generation.
   - `api.img.ly`: usage data, and Sentry (`sentry.io`): error reports.
     To turn them off for every client on this computer, run
-    `~/.codesign/bin/cdsn telemetry off` (on Windows,
+    `~/.codesign/bin/cdsn telemetry off` (on Windows, in PowerShell:
+    `& "$HOME\.codesign\bin\cdsn.cmd" telemetry off`; in Command Prompt:
     `%USERPROFILE%\.codesign\bin\cdsn.cmd telemetry off`); or set
     `DO_NOT_TRACK=1` or `IMGLY_TELEMETRY=off` in your MCP client's
     environment.
@@ -209,7 +213,7 @@ print, video, and social:
   the plugin need Node.js ≥ 22.15: <https://nodejs.org>.
 - **The runtime updates itself.** It checks its channel for an update every 6
   hours, with no plugin update. The launcher changes only with a plugin update.
-- **Pin `@0.9.1-next.20261207115109.g257e7ef` — every direct recipe names that exact version.** Each release
+- **Pin `@0.9.1-next.20261207141753.g4f879bb` — every direct recipe names that exact version.** Each release
   republishes this repo with a new pin — update your recipe to
   move forward.
 - **Windows: the direct recipes start natively** in Claude Code and Codex, with
@@ -277,29 +281,34 @@ rm -rf "$d"
 
 Every host can also start the npm package `@imgly/codesign-mcp` itself, with
 `npx`, without the plugin. This needs Node.js ≥ 22.15 on `PATH`.
+Run `npx -y @imgly/codesign-mcp@0.9.1-next.20261207141753.g4f879bb --help` once in a terminal first: the first install can take a minute or more, longer than some hosts wait for a server to start.
 
 Claude Code:
 
 ```bash
-claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207115109.g257e7ef stdio
+npx -y @imgly/codesign-mcp@0.9.1-next.20261207141753.g4f879bb --help
+claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207141753.g4f879bb stdio
 ```
 
 Codex:
 
 ```bash
-codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207115109.g257e7ef stdio
+npx -y @imgly/codesign-mcp@0.9.1-next.20261207141753.g4f879bb --help
+codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207141753.g4f879bb stdio
 ```
 
 Antigravity CLI:
 
 ```bash
-agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207115109.g257e7ef stdio
+npx -y @imgly/codesign-mcp@0.9.1-next.20261207141753.g4f879bb --help
+agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207141753.g4f879bb stdio
 ```
 
 GitHub Copilot CLI:
 
 ```bash
-copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207115109.g257e7ef stdio
+npx -y @imgly/codesign-mcp@0.9.1-next.20261207141753.g4f879bb --help
+copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207141753.g4f879bb stdio
 ```
 
 Cursor, in `.cursor/mcp.json`:
@@ -311,7 +320,7 @@ Cursor, in `.cursor/mcp.json`:
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.9.1-next.20261207115109.g257e7ef",
+        "@imgly/codesign-mcp@0.9.1-next.20261207141753.g4f879bb",
         "stdio"
       ]
     }
@@ -322,7 +331,7 @@ Cursor, in `.cursor/mcp.json`:
 Other MCP hosts:
 
 Every other host spawns the same stdio server — only the config file and
-the top-level key differ. Add this block to the host’s MCP config:
+the top-level key differ. Add this block to the host’s MCP config.
 
 ```json
 {
@@ -331,7 +340,7 @@ the top-level key differ. Add this block to the host’s MCP config:
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.9.1-next.20261207115109.g257e7ef",
+        "@imgly/codesign-mcp@0.9.1-next.20261207141753.g4f879bb",
         "stdio"
       ]
     }
@@ -354,7 +363,7 @@ VS Code (`servers` key):
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.9.1-next.20261207115109.g257e7ef",
+        "@imgly/codesign-mcp@0.9.1-next.20261207141753.g4f879bb",
         "stdio"
       ]
     }
@@ -372,7 +381,7 @@ Zed (`context_servers`):
         "path": "npx",
         "args": [
           "-y",
-          "@imgly/codesign-mcp@0.9.1-next.20261207115109.g257e7ef",
+          "@imgly/codesign-mcp@0.9.1-next.20261207141753.g4f879bb",
           "stdio"
         ]
       }

@@ -2,6 +2,7 @@
 # The plugin's MCP server: the native launcher for this OS, else the installed runtime, else the shim on Node 18+.
 # Never on musl. Shell builtins, uname and xattr only, so it runs with nothing else on PATH.
 # musl when no glibc loader is there too (a glibc system may carry the musl package), or when gcompat fakes one.
+unset IMGLY_CODESIGN_FALLBACK
 lib=/lib
 musl=
 for loader in $lib/ld-musl-*; do [ -e "$loader" ] && musl=1; done
@@ -26,6 +27,12 @@ case $machine in
 esac
 home=${IMGLY_CODESIGN_HOME:-$HOME/.codesign}
 launcher=$here/launcher/$native/codesign
+# Why a plugin that carries native launchers starts the shim: the shim reports it (spec §15.9).
+fallback=
+if [ -d "$here/launcher" ]; then
+  fallback=no-launcher
+  [ "$native" = none ] && fallback=unknown-platform
+fi
 if [ -x "$launcher" ]; then
   # Gatekeeper blocks a quarantined, unnotarized binary without a word; a notarized one starts once it is installed.
   case $native in
@@ -37,7 +44,7 @@ if [ -x "$launcher" ]; then
         '' | *[!0-9]*) darwin=99 ;;
       esac
       if [ "$darwin" -lt 21 ]; then
-        :
+        fallback=macos-too-old
       elif ! /usr/bin/xattr -p com.apple.quarantine "$launcher" >/dev/null 2>&1; then
         exec "$launcher" mcp
       elif [ -x "$home/bin/cdsn" ]; then
@@ -45,6 +52,7 @@ if [ -x "$launcher" ]; then
       elif [ -e "${launcher%/*}/notarized" ]; then
         exec "$launcher" mcp
       else
+        fallback=quarantined
         echo "CoDesign: macOS holds $launcher in quarantine (a downloaded copy), so it starts without it" >&2
       fi
       ;;
@@ -60,7 +68,10 @@ major=${major%%.*}
 case $major in
   '' | *[!0-9]*) major=0 ;;
 esac
-[ "$major" -ge 18 ] && exec node "$here/codesign-shim.mjs" mcp
+if [ "$major" -ge 18 ]; then
+  [ -n "$fallback" ] && IMGLY_CODESIGN_FALLBACK=$fallback && export IMGLY_CODESIGN_FALLBACK
+  exec node "$here/codesign-shim.mjs" mcp
+fi
 
 echo "CoDesign needs Node 18 or newer once, to install itself. Install Node from https://nodejs.org, or see https://codesign.co/install" >&2
 exit 1

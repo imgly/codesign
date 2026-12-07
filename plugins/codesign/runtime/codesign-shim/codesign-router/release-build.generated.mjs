@@ -1,5 +1,6 @@
 //#region ../codesign-router/dist/release-build.generated.js
 const CHANNEL = "next";
+const SENTRY_DSN = "https://10cdfd2ee884954aab53abe5a2878b75@o497090.ingest.us.sentry.io/4512209592909824";
 
 //#endregion
-export { CHANNEL };
+export { CHANNEL, SENTRY_DSN };
