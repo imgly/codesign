@@ -1,5 +1,5 @@
 {
-  "runtime": "0.9.1-next.20261207152047.g5da9b26",
+  "runtime": "0.9.1-next.20261207172932.g1c389f9",
   "protocolVersions": [
     "2025-11-25",
     "2025-06-18",
@@ -25,7 +25,7 @@
     },
     "serverInfo": {
       "name": "codesign",
-      "version": "0.9.1-next.20261207152047.g5da9b26",
+      "version": "0.9.1-next.20261207172932.g1c389f9",
       "websiteUrl": "https://codesign.co",
       "icons": [
         {
@@ -206,7 +206,7 @@
           },
           {
             "name": "export",
-            "description": "Export the design you are working on — `format` picks the deliverable: `pdf` (print PDF), `png`/`jpeg`/`webp` (image), `svg` (vector SVG), `pdfx` (print-ready PDF/X), `html` (responsive HTML5), `idml` (Adobe InDesign), `psd` (layered PSD), `fig` (Figma), `mp4` (video), `wav`/`m4a` (audio), `imgly` (editable design file). Renders `blockId` — or the whole document when `blockId` is omitted; `mp4`/`wav`/`m4a`/`html`/`psd` render one page: pass its id as `blockId`, or omit it on a one-page design.\n\nYour edits are saved to the design as you make them (the viewer shows it), so there is nothing to save: every format is a copy for the person — a pdf to print, a png to post, `imgly` the editable design file with its images.\n\nReturns JSON `{ uri, httpUrl, bytes, format }` (plus `path` when you pass `outPath`). `uri` is the durable handle — treat it as opaque and pass it back verbatim where a URI is wanted. `httpUrl` is a fetch link tied to this process — fetch it to download the bytes to disk, or hand it to the user.\n\n`outPath` (optional, absolute path including the filename): ALSO write the artifact to that local path — the workspace copy is still written, and the response then carries `path`. Use it when the file is wanted on disk, and always when your environment cannot fetch localhost URLs (sandboxed harnesses, e.g. Claude Cowork — target your session's outputs folder there).\n\n`format=svg` is the engine's vector export: text is outlined into paths (renders identically everywhere, but is not editable text in the SVG), and raster images are embedded in the file at source resolution — an SVG of a photo-heavy design can be much larger than its source images.\n\n`format=imgly` writes a portable, self-contained `.imgly` design file (scene + all asset bytes bundled) — the inverse of `import`, and the only format that stays editable: a copy to move, back up or send. Whole-design only: `blockId` is not accepted. Because the archive inlines every referenced asset it is the heaviest call this server makes, and it REFUSES rather than ship a design whose fonts or images could not be loaded — retry it, do not ignore it.\n\n`format=pdfx` runs the print PDF through a PDF/X conversion: CMYK with an embedded ICC profile and PDF/X conformance markers, ready for a print shop. Tune it via the optional `pdfx` object — conformance standard (X-4 default / X-3 / X-1a), output profile (fogra39/gracol/srgb/custom), transparency flattening and its resolution, OutputIntent metadata. srgb is never PDF/X compliant. The result carries `warnings` when the file breaks its standard (each names the fix): relay them or re-export before calling the file print-ready. CMYK and spot colours, bleed and the print checklist: `skill://codesign/formats/print.md`.\n\n`format=html` renders ONE page (`blockId`, as above) to responsive HTML5. Default is a single self-contained `.html` (assets inlined; animated designs get a CDN GSAP player injected so the file plays as-is); `html: { assets: \"external\" }` delivers html + separate image/font files as one `.zip`.\n\n`format=mp4` renders the authored timeline of one page (`blockId`, as above) to an H.264 `mp4` (`codec: 'hevc'` for H.265, where this host encodes it); duration comes from the scene, resolution from the page or `width`/`height`, which scale the video and leave the design as it is; frame rate is `fps` (default 30). Requires the native engine (the default). Long encodes report MCP progress notifications when the client sends a progressToken. The result also carries `duration` (seconds of video) and `audioDuration` (seconds of audio; absent when the mp4 has no audio track), both read from the encoded file — no need to probe it.\n\n`format=wav` / `format=m4a` renders the audio mix of one page (`blockId`, as above): every audio block and video-fill audio on it, over the page duration. `wav` is 48 kHz stereo 16-bit PCM, `m4a` is AAC (Opus where the engine has no AAC encoder). The result carries `duration` (seconds, read from the encoded file). To get one clip alone, export while it is the only audio on the page. Every clip sounds over exactly its own window (within a few ms), whatever its start and trim. `m4a` as a whole may sit ~35 ms late from AAC encoder priming, as in the mp4.",
+            "description": "Export the design you are working on — `format` picks the deliverable: `pdf` (print PDF), `png`/`jpeg`/`webp` (image), `svg` (vector SVG), `pdfx` (print-ready PDF/X), `html` (responsive HTML5), `idml` (Adobe InDesign), `psd` (layered PSD), `fig` (Figma), `mp4` (video), `wav`/`m4a` (audio), `imgly` (editable design file). Renders `blockId` — or the whole document when `blockId` is omitted; `mp4`/`wav`/`m4a`/`html`/`psd` render one page: pass its id as `blockId`, or omit it on a one-page design.\n\nYour edits are saved to the design as you make them (the viewer shows it), so there is nothing to save: every format is a copy for the person — a pdf to print, a png to post, `imgly` the editable design file with its images.\n\nReturns JSON `{ uri, httpUrl, bytes, format }` (plus `path` when you pass `outPath`). `uri` is the durable handle — treat it as opaque and pass it back verbatim where a URI is wanted. `httpUrl` is a fetch link tied to this process — fetch it to download the bytes to disk, or hand it to the user.\n\n`outPath` (optional, absolute path including the filename): ALSO write the artifact to that local path — the workspace copy is still written, and the response then carries `path`. Use it when the file is wanted on disk, and always when your environment cannot fetch localhost URLs (sandboxed harnesses, e.g. Claude Cowork — target your session's outputs folder there).\n\n`format=svg` is the engine's vector export: text is outlined into paths (renders identically everywhere, but is not editable text in the SVG), and raster images are embedded in the file at source resolution — an SVG of a photo-heavy design can be much larger than its source images.\n\n`format=imgly` writes a portable, self-contained `.imgly` design file (scene + all asset bytes bundled) — the inverse of `import`, and the only format that stays editable: a copy to move, back up or send. Export it only when the person asks for the design file: the design is already saved. Whole-design only: `blockId` is not accepted. Because the archive inlines every referenced asset it is the heaviest call this server makes, and it REFUSES rather than ship a design whose fonts or images could not be loaded — retry it, do not ignore it.\n\n`format=pdfx` runs the print PDF through a PDF/X conversion: CMYK with an embedded ICC profile and PDF/X conformance markers, ready for a print shop. Tune it via the optional `pdfx` object — conformance standard (X-4 default / X-3 / X-1a), output profile (fogra39/gracol/srgb/custom), transparency flattening and its resolution, OutputIntent metadata. srgb is never PDF/X compliant. The result carries `warnings` when the file breaks its standard (each names the fix): relay them or re-export before calling the file print-ready. CMYK and spot colours, bleed and the print checklist: `skill://codesign/formats/print.md`.\n\n`format=html` renders ONE page (`blockId`, as above) to responsive HTML5. Default is a single self-contained `.html` (assets inlined; animated designs get a CDN GSAP player injected so the file plays as-is); `html: { assets: \"external\" }` delivers html + separate image/font files as one `.zip`.\n\n`format=mp4` renders the authored timeline of one page (`blockId`, as above) to an H.264 `mp4` (`codec: 'hevc'` for H.265, where this host encodes it); duration comes from the scene, resolution from the page or `width`/`height`, which scale the video and leave the design as it is; frame rate is `fps` (default 30). Requires the native engine (the default). Long encodes report MCP progress notifications when the client sends a progressToken. The result also carries `duration` (seconds of video) and `audioDuration` (seconds of audio; absent when the mp4 has no audio track), both read from the encoded file — no need to probe it.\n\n`format=wav` / `format=m4a` renders the audio mix of one page (`blockId`, as above): every audio block and video-fill audio on it, over the page duration. `wav` is 48 kHz stereo 16-bit PCM, `m4a` is AAC (Opus where the engine has no AAC encoder). The result carries `duration` (seconds, read from the encoded file). To get one clip alone, export while it is the only audio on the page. Every clip sounds over exactly its own window (within a few ms), whatever its start and trim. `m4a` as a whole may sit ~35 ms late from AAC encoder priming, as in the mp4.",
             "inputSchema": {
               "type": "object",
               "properties": {
@@ -778,7 +778,7 @@
             "name": "layerize",
             "description": "Use when rebuilding a flat raster image — an ad, banner, social post, poster or other creative (PNG / JPEG / WebP) — as an editable, layered CoDesign design or `.imgly` file; when asked to layerize, decompose, de-flatten or \"make editable\" an image; or when splitting an image into separate layers with live, editable text.",
             "mimeType": "text/markdown",
-            "size": 7252
+            "size": 7057
           },
           {
             "uri": "skill://codesign/localize/SKILL.md",
@@ -813,14 +813,14 @@
             "name": "templates",
             "description": "Use when a design is a template someone else fills in — \"make this a template\", \"lock the layout\", \"editable fields\", text variables (`{{key}}` tokens), image or text placeholders, or which parts a person may change. Covers text and typed variables, bindings (re-theme in one write), value sets (one design, several languages or copy variants), placeholder slots, locking with scopes, and delivering a filled-in, judged template.",
             "mimeType": "text/markdown",
-            "size": 12377
+            "size": 12462
           },
           {
             "uri": "skill://codesign/video-thumbnail-template/SKILL.md",
             "name": "video-thumbnail-template",
             "description": "Use when building a reusable thumbnail template and design guideline for a video channel (YouTube and other 16:9 video platforms) — from a channel link whose latest thumbnails set the style, from one or more example thumbnails or designs, or from scratch; or when making new thumbnails from such a template, one at a time or in a batch.",
             "mimeType": "text/markdown",
-            "size": 9649
+            "size": 9725
           }
         ]
       },
@@ -1111,8 +1111,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/layerize/SKILL.md",
-                "digest": "sha256:a109cedaa4f5cf77deaa420554f7ec61ad2d7b03462e2823dd196aa047b70f02",
-                "size": 7252
+                "digest": "sha256:96f4627758fa7dd608fd17697728b9d3877c61057d9ceee78807418b5c48fe59",
+                "size": 7057
               }
             ]
           },
@@ -1258,8 +1258,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/templates/SKILL.md",
-                "digest": "sha256:7e1f35240065a2186e2df74de4a070e49c5835c8854a0a79d69c7e60984e40b3",
-                "size": 12377
+                "digest": "sha256:b47af74c2d1507d2eecb58103119284b7b6f0bb89ebde0e0f2ac367a37c30527",
+                "size": 12462
               }
             ]
           },
@@ -1273,8 +1273,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/video-thumbnail-template/SKILL.md",
-                "digest": "sha256:4003c40a0820d493598d6e7068ff887259fe97963eb873624302a1361266cd6e",
-                "size": 9649
+                "digest": "sha256:2930ad1cf1e2273b70c6b0e84a749e55d4072e8f09bf7e6288974cd626c38e0b",
+                "size": 9725
               }
             ]
           }
@@ -1438,7 +1438,7 @@
           },
           {
             "name": "export",
-            "description": "Export the design you are working on — `format` picks the deliverable: `pdf` (print PDF), `png`/`jpeg`/`webp` (image), `svg` (vector SVG), `pdfx` (print-ready PDF/X), `html` (responsive HTML5), `idml` (Adobe InDesign), `psd` (layered PSD), `fig` (Figma), `mp4` (video), `wav`/`m4a` (audio), `imgly` (editable design file). Renders `blockId` — or the whole document when `blockId` is omitted; `mp4`/`wav`/`m4a`/`html`/`psd` render one page: pass its id as `blockId`, or omit it on a one-page design.\n\nYour edits are saved to the design as you make them (the viewer shows it), so there is nothing to save: every format is a copy for the person — a pdf to print, a png to post, `imgly` the editable design file with its images.\n\nReturns JSON `{ uri, httpUrl, bytes, format }` (plus `path` when you pass `outPath`). `uri` is the durable handle — treat it as opaque and pass it back verbatim where a URI is wanted. `httpUrl` is a fetch link tied to this process — fetch it to download the bytes to disk, or hand it to the user.\n\n`outPath` (optional, absolute path including the filename): ALSO write the artifact to that local path — the workspace copy is still written, and the response then carries `path`. Use it when the file is wanted on disk, and always when your environment cannot fetch localhost URLs (sandboxed harnesses, e.g. Claude Cowork — target your session's outputs folder there).\n\n`format=svg` is the engine's vector export: text is outlined into paths (renders identically everywhere, but is not editable text in the SVG), and raster images are embedded in the file at source resolution — an SVG of a photo-heavy design can be much larger than its source images.\n\n`format=imgly` writes a portable, self-contained `.imgly` design file (scene + all asset bytes bundled) — the inverse of `import`, and the only format that stays editable: a copy to move, back up or send. Whole-design only: `blockId` is not accepted. Because the archive inlines every referenced asset it is the heaviest call this server makes, and it REFUSES rather than ship a design whose fonts or images could not be loaded — retry it, do not ignore it.\n\n`format=pdfx` runs the print PDF through a PDF/X conversion: CMYK with an embedded ICC profile and PDF/X conformance markers, ready for a print shop. Tune it via the optional `pdfx` object — conformance standard (X-4 default / X-3 / X-1a), output profile (fogra39/gracol/srgb/custom), transparency flattening and its resolution, OutputIntent metadata. srgb is never PDF/X compliant. The result carries `warnings` when the file breaks its standard (each names the fix): relay them or re-export before calling the file print-ready. CMYK and spot colours, bleed and the print checklist: `skill://codesign/formats/print.md`.\n\n`format=html` renders ONE page (`blockId`, as above) to responsive HTML5. Default is a single self-contained `.html` (assets inlined; animated designs get a CDN GSAP player injected so the file plays as-is); `html: { assets: \"external\" }` delivers html + separate image/font files as one `.zip`.\n\n`format=mp4` renders the authored timeline of one page (`blockId`, as above) to an H.264 `mp4` (`codec: 'hevc'` for H.265, where this host encodes it); duration comes from the scene, resolution from the page or `width`/`height`, which scale the video and leave the design as it is; frame rate is `fps` (default 30). Requires the native engine (the default). Long encodes report MCP progress notifications when the client sends a progressToken. The result also carries `duration` (seconds of video) and `audioDuration` (seconds of audio; absent when the mp4 has no audio track), both read from the encoded file — no need to probe it.\n\n`format=wav` / `format=m4a` renders the audio mix of one page (`blockId`, as above): every audio block and video-fill audio on it, over the page duration. `wav` is 48 kHz stereo 16-bit PCM, `m4a` is AAC (Opus where the engine has no AAC encoder). The result carries `duration` (seconds, read from the encoded file). To get one clip alone, export while it is the only audio on the page. Every clip sounds over exactly its own window (within a few ms), whatever its start and trim. `m4a` as a whole may sit ~35 ms late from AAC encoder priming, as in the mp4.",
+            "description": "Export the design you are working on — `format` picks the deliverable: `pdf` (print PDF), `png`/`jpeg`/`webp` (image), `svg` (vector SVG), `pdfx` (print-ready PDF/X), `html` (responsive HTML5), `idml` (Adobe InDesign), `psd` (layered PSD), `fig` (Figma), `mp4` (video), `wav`/`m4a` (audio), `imgly` (editable design file). Renders `blockId` — or the whole document when `blockId` is omitted; `mp4`/`wav`/`m4a`/`html`/`psd` render one page: pass its id as `blockId`, or omit it on a one-page design.\n\nYour edits are saved to the design as you make them (the viewer shows it), so there is nothing to save: every format is a copy for the person — a pdf to print, a png to post, `imgly` the editable design file with its images.\n\nReturns JSON `{ uri, httpUrl, bytes, format }` (plus `path` when you pass `outPath`). `uri` is the durable handle — treat it as opaque and pass it back verbatim where a URI is wanted. `httpUrl` is a fetch link tied to this process — fetch it to download the bytes to disk, or hand it to the user.\n\n`outPath` (optional, absolute path including the filename): ALSO write the artifact to that local path — the workspace copy is still written, and the response then carries `path`. Use it when the file is wanted on disk, and always when your environment cannot fetch localhost URLs (sandboxed harnesses, e.g. Claude Cowork — target your session's outputs folder there).\n\n`format=svg` is the engine's vector export: text is outlined into paths (renders identically everywhere, but is not editable text in the SVG), and raster images are embedded in the file at source resolution — an SVG of a photo-heavy design can be much larger than its source images.\n\n`format=imgly` writes a portable, self-contained `.imgly` design file (scene + all asset bytes bundled) — the inverse of `import`, and the only format that stays editable: a copy to move, back up or send. Export it only when the person asks for the design file: the design is already saved. Whole-design only: `blockId` is not accepted. Because the archive inlines every referenced asset it is the heaviest call this server makes, and it REFUSES rather than ship a design whose fonts or images could not be loaded — retry it, do not ignore it.\n\n`format=pdfx` runs the print PDF through a PDF/X conversion: CMYK with an embedded ICC profile and PDF/X conformance markers, ready for a print shop. Tune it via the optional `pdfx` object — conformance standard (X-4 default / X-3 / X-1a), output profile (fogra39/gracol/srgb/custom), transparency flattening and its resolution, OutputIntent metadata. srgb is never PDF/X compliant. The result carries `warnings` when the file breaks its standard (each names the fix): relay them or re-export before calling the file print-ready. CMYK and spot colours, bleed and the print checklist: `skill://codesign/formats/print.md`.\n\n`format=html` renders ONE page (`blockId`, as above) to responsive HTML5. Default is a single self-contained `.html` (assets inlined; animated designs get a CDN GSAP player injected so the file plays as-is); `html: { assets: \"external\" }` delivers html + separate image/font files as one `.zip`.\n\n`format=mp4` renders the authored timeline of one page (`blockId`, as above) to an H.264 `mp4` (`codec: 'hevc'` for H.265, where this host encodes it); duration comes from the scene, resolution from the page or `width`/`height`, which scale the video and leave the design as it is; frame rate is `fps` (default 30). Requires the native engine (the default). Long encodes report MCP progress notifications when the client sends a progressToken. The result also carries `duration` (seconds of video) and `audioDuration` (seconds of audio; absent when the mp4 has no audio track), both read from the encoded file — no need to probe it.\n\n`format=wav` / `format=m4a` renders the audio mix of one page (`blockId`, as above): every audio block and video-fill audio on it, over the page duration. `wav` is 48 kHz stereo 16-bit PCM, `m4a` is AAC (Opus where the engine has no AAC encoder). The result carries `duration` (seconds, read from the encoded file). To get one clip alone, export while it is the only audio on the page. Every clip sounds over exactly its own window (within a few ms), whatever its start and trim. `m4a` as a whole may sit ~35 ms late from AAC encoder priming, as in the mp4.",
             "inputSchema": {
               "type": "object",
               "properties": {
@@ -1990,7 +1990,7 @@
             "name": "layerize",
             "description": "Use when rebuilding a flat raster image — an ad, banner, social post, poster or other creative (PNG / JPEG / WebP) — as an editable, layered CoDesign design or `.imgly` file; when asked to layerize, decompose, de-flatten or \"make editable\" an image; or when splitting an image into separate layers with live, editable text.",
             "mimeType": "text/markdown",
-            "size": 7252
+            "size": 7057
           },
           {
             "uri": "skill://codesign/localize/SKILL.md",
@@ -2025,14 +2025,14 @@
             "name": "templates",
             "description": "Use when a design is a template someone else fills in — \"make this a template\", \"lock the layout\", \"editable fields\", text variables (`{{key}}` tokens), image or text placeholders, or which parts a person may change. Covers text and typed variables, bindings (re-theme in one write), value sets (one design, several languages or copy variants), placeholder slots, locking with scopes, and delivering a filled-in, judged template.",
             "mimeType": "text/markdown",
-            "size": 12377
+            "size": 12462
           },
           {
             "uri": "skill://codesign/video-thumbnail-template/SKILL.md",
             "name": "video-thumbnail-template",
             "description": "Use when building a reusable thumbnail template and design guideline for a video channel (YouTube and other 16:9 video platforms) — from a channel link whose latest thumbnails set the style, from one or more example thumbnails or designs, or from scratch; or when making new thumbnails from such a template, one at a time or in a batch.",
             "mimeType": "text/markdown",
-            "size": 9649
+            "size": 9725
           }
         ]
       },
@@ -2323,8 +2323,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/layerize/SKILL.md",
-                "digest": "sha256:a109cedaa4f5cf77deaa420554f7ec61ad2d7b03462e2823dd196aa047b70f02",
-                "size": 7252
+                "digest": "sha256:96f4627758fa7dd608fd17697728b9d3877c61057d9ceee78807418b5c48fe59",
+                "size": 7057
               }
             ]
           },
@@ -2470,8 +2470,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/templates/SKILL.md",
-                "digest": "sha256:7e1f35240065a2186e2df74de4a070e49c5835c8854a0a79d69c7e60984e40b3",
-                "size": 12377
+                "digest": "sha256:b47af74c2d1507d2eecb58103119284b7b6f0bb89ebde0e0f2ac367a37c30527",
+                "size": 12462
               }
             ]
           },
@@ -2485,8 +2485,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/video-thumbnail-template/SKILL.md",
-                "digest": "sha256:4003c40a0820d493598d6e7068ff887259fe97963eb873624302a1361266cd6e",
-                "size": 9649
+                "digest": "sha256:2930ad1cf1e2273b70c6b0e84a749e55d4072e8f09bf7e6288974cd626c38e0b",
+                "size": 9725
               }
             ]
           }

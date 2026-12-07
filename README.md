@@ -5,7 +5,7 @@
 
 **The design layer for the agent era.**
 
-> **Prerelease channel.** This `develop` branch installs `@imgly/codesign-mcp@0.9.1-next.20261207152047.g5da9b26` —
+> **Prerelease channel.** This `develop` branch installs `@imgly/codesign-mcp@0.9.1-next.20261207172932.g1c389f9` —
 > unreleased builds, published on every merge to IMG.LY's development branch.
 > For the stable release, use the [`main` branch](https://github.com/imgly/codesign/tree/main).
 
@@ -198,7 +198,7 @@ print, video, and social:
     without `IMGLY_CODESIGN_HOME` set. To have usage data and error reports
     off from the first start, add CoDesign to Codex yourself instead of the
     plugin (needs Node.js ≥ 22.15):
-    `codex mcp add codesign --env DO_NOT_TRACK=1 -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207152047.g5da9b26 stdio`.
+    `codex mcp add codesign --env DO_NOT_TRACK=1 -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207172932.g1c389f9 stdio`.
   - Addresses a design, you or your agent name, such as an image or font URL:
     fetched and copied into your workspace.
   - IMG.LY's CE.SDK engine, which renders and exports, itself checks its
@@ -220,7 +220,7 @@ print, video, and social:
   the plugin need Node.js ≥ 22.15: <https://nodejs.org>.
 - **The runtime updates itself.** It checks its channel for an update every 6
   hours, with no plugin update. The launcher changes only with a plugin update.
-- **Pin `@0.9.1-next.20261207152047.g5da9b26` — every direct recipe names that exact version.** Each release
+- **Pin `@0.9.1-next.20261207172932.g1c389f9` — every direct recipe names that exact version.** Each release
   republishes this repo with a new pin — update your recipe to
   move forward.
 - **Windows: the direct recipes start natively** in Claude Code and Codex, with
@@ -288,34 +288,34 @@ rm -rf "$d"
 
 Every host can also start the npm package `@imgly/codesign-mcp` itself, with
 `npx`, without the plugin. This needs Node.js ≥ 22.15 on `PATH`.
-Run `npx -y @imgly/codesign-mcp@0.9.1-next.20261207152047.g5da9b26 --help` once in a terminal first: the first install can take a minute or more, longer than some hosts wait for a server to start.
+Run `npx -y @imgly/codesign-mcp@0.9.1-next.20261207172932.g1c389f9 --help` once in a terminal first: the first install can take a minute or more, longer than some hosts wait for a server to start.
 
 Claude Code:
 
 ```bash
-npx -y @imgly/codesign-mcp@0.9.1-next.20261207152047.g5da9b26 --help
-claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207152047.g5da9b26 stdio
+npx -y @imgly/codesign-mcp@0.9.1-next.20261207172932.g1c389f9 --help
+claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207172932.g1c389f9 stdio
 ```
 
 Codex:
 
 ```bash
-npx -y @imgly/codesign-mcp@0.9.1-next.20261207152047.g5da9b26 --help
-codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207152047.g5da9b26 stdio
+npx -y @imgly/codesign-mcp@0.9.1-next.20261207172932.g1c389f9 --help
+codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207172932.g1c389f9 stdio
 ```
 
 Antigravity CLI:
 
 ```bash
-npx -y @imgly/codesign-mcp@0.9.1-next.20261207152047.g5da9b26 --help
-agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207152047.g5da9b26 stdio
+npx -y @imgly/codesign-mcp@0.9.1-next.20261207172932.g1c389f9 --help
+agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207172932.g1c389f9 stdio
 ```
 
 GitHub Copilot CLI:
 
 ```bash
-npx -y @imgly/codesign-mcp@0.9.1-next.20261207152047.g5da9b26 --help
-copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207152047.g5da9b26 stdio
+npx -y @imgly/codesign-mcp@0.9.1-next.20261207172932.g1c389f9 --help
+copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207172932.g1c389f9 stdio
 ```
 
 Cursor, in `.cursor/mcp.json`:
@@ -327,7 +327,7 @@ Cursor, in `.cursor/mcp.json`:
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.9.1-next.20261207152047.g5da9b26",
+        "@imgly/codesign-mcp@0.9.1-next.20261207172932.g1c389f9",
         "stdio"
       ]
     }
@@ -347,7 +347,7 @@ the top-level key differ. Add this block to the host’s MCP config.
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.9.1-next.20261207152047.g5da9b26",
+        "@imgly/codesign-mcp@0.9.1-next.20261207172932.g1c389f9",
         "stdio"
       ]
     }
@@ -370,7 +370,7 @@ VS Code (`servers` key):
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.9.1-next.20261207152047.g5da9b26",
+        "@imgly/codesign-mcp@0.9.1-next.20261207172932.g1c389f9",
         "stdio"
       ]
     }
@@ -388,7 +388,7 @@ Zed (`context_servers`):
         "path": "npx",
         "args": [
           "-y",
-          "@imgly/codesign-mcp@0.9.1-next.20261207152047.g5da9b26",
+          "@imgly/codesign-mcp@0.9.1-next.20261207172932.g1c389f9",
           "stdio"
         ]
       }
