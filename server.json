@@ -6,13 +6,13 @@
     "url": "https://github.com/imgly/codesign",
     "source": "github"
   },
-  "version": "0.9.1-next.20261207145304.ge62cb11",
+  "version": "0.9.1-next.20261207152047.g5da9b26",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@imgly/codesign-mcp",
-      "version": "0.9.1-next.20261207145304.ge62cb11",
+      "version": "0.9.1-next.20261207152047.g5da9b26",
       "transport": {
         "type": "stdio"
       },
