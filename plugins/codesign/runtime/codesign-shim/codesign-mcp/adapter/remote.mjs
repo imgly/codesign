@@ -64,11 +64,13 @@ async function connectRemote(opts) {
 		...opts.oneShot === true ? { oneShot: true } : {},
 		...rejoin !== void 0 ? { session: rejoin } : opts.attach !== void 0 ? { attach: opts.attach } : {}
 	}, { timeoutMs: CHANNEL_OPEN_MS });
-	const connect = async () => {
+	const connect = async (retry = false) => {
 		const next = new Peer(await reachRouter(opts, () => closed), {
 			role: "client",
 			remote: "router"
 		});
+		let handedOff = false;
+		next.on("server.handoff", () => handedOff = true);
 		let opened;
 		try {
 			routerVersion = (await next.request("hello", {
@@ -91,7 +93,8 @@ async function connectRemote(opts) {
 			if (closed) throw new Error("the link was closed");
 		} catch (err) {
 			next.close();
-			throw err;
+			if (retry || closed || !handedOff) throw err;
+			return connect(true);
 		}
 		peer = next;
 		channel = opened.channel;
