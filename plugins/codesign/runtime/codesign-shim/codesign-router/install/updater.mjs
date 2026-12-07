@@ -1,5 +1,6 @@
 import { runtimePaths } from "../paths.mjs";
 import { withFileLock } from "../lock.mjs";
+import { olderBuild } from "./version.mjs";
 import { InstallError, assertAcceptable, collect, currentVersion, fetchManifest, installRelease, readUpdateState, recordAccepted, writeUpdateState } from "./install.mjs";
 import { versionsInUse } from "../units/leases.mjs";
 import { agentPacksToUpdate, installAgentPack } from "./agent-packs.mjs";
@@ -35,6 +36,10 @@ async function checkWhenDue(paths, run, everyMs = CHECK_EVERY_MS) {
 		throw err;
 	}
 }
+/** Why a build a package manager may replace (npx) does not install `runtime`, or undefined when it may. */
+function olderThanOwn(runtime, ownVersion) {
+	return ownVersion !== void 0 && olderBuild(runtime, ownVersion) ? `${runtime} is older than this CoDesign (${ownVersion}); waiting for a newer release` : void 0;
+}
 function createUpdater(home, opts = {}) {
 	const paths = runtimePaths(home);
 	const env = opts.env ?? process.env;
@@ -69,10 +74,11 @@ function createUpdater(home, opts = {}) {
 			lastCheck: Date.now()
 		});
 		const removed = opts.keepIfNoPrevious === false && state.lastRollback?.reason === "probe-failed-removed" && state.lastRollback.version === found.runtime && Date.now() - state.lastRollback.at < 864e5;
+		const older = olderThanOwn(found.runtime, opts.ownVersion);
 		return {
 			current,
 			latest: found.runtime,
-			...found.runtime === current ? { reason: "up to date" } : removed ? { reason: `${found.runtime} did not start here; waiting for a newer release` } : {}
+			...found.runtime === current ? { reason: "up to date" } : removed ? { reason: `${found.runtime} did not start here; waiting for a newer release` } : older !== void 0 ? { reason: older } : {}
 		};
 	};
 	return {
@@ -148,4 +154,4 @@ function createUpdater(home, opts = {}) {
 }
 
 //#endregion
-export { CHECK_EVERY_MS, CHECK_LOCK, REMOVED_WAIT_MS, checkDue, checkWhenDue, createUpdater };
+export { CHECK_EVERY_MS, CHECK_LOCK, REMOVED_WAIT_MS, checkDue, checkWhenDue, createUpdater, olderThanOwn };

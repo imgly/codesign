@@ -325,7 +325,7 @@ function lastInstallFailure(paths, from) {
 	} catch {
 		return;
 	}
-	return added.split("\n").map((line) => /install failed: (.*)$/.exec(line)?.[1]).filter((reason) => reason !== void 0).at(-1);
+	return added.split("\n").map((line) => /install failed: (?:network: )?(.*)$/.exec(line)?.[1]).filter((reason) => reason !== void 0).at(-1);
 }
 /** `bootstrap ensure` (or `check`) in a detached process that writes to logs/install.log. */
 function spawnInstaller(paths, env, verb = "ensure") {
@@ -379,7 +379,7 @@ async function runBootstrap(args, env = process.env) {
 	try {
 		version = await ensureInstalled(paths, env, say, core);
 	} catch (err) {
-		logInstall(paths, `install failed: ${err instanceof Error ? err.message : String(err)}`);
+		logInstall(paths, `install failed: ${err instanceof InstallError && err.network ? "network: " : ""}${err instanceof Error ? err.message : String(err)}`);
 		if (!toLog) throw err;
 		process.exitCode = 1;
 		return;

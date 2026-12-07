@@ -5,7 +5,7 @@
 
 **The design layer for the agent era.**
 
-> **Prerelease channel.** This `develop` branch installs `@imgly/codesign-mcp@0.9.1-next.20261206145227.gbca7a01` —
+> **Prerelease channel.** This `develop` branch installs `@imgly/codesign-mcp@0.9.1-next.20261207115109.g257e7ef` —
 > unreleased builds, published on every merge to IMG.LY's development branch.
 > For the stable release, use the [`main` branch](https://github.com/imgly/codesign/tree/main).
 
@@ -52,8 +52,8 @@ six hours, also after a failed try), the design server runs on its own Node.
   (.fig), PDF, images (PNG, JPEG, GIF, WebP, SVG) and CoDesign (.imgly) files.
 - **Export:** PDF and print-ready PDF/X, PNG, JPEG, WebP, SVG, HTML, InDesign
   (.idml), Photoshop (.psd), Figma (.fig), MP4 video, WAV and M4A audio, and
-  CoDesign (.imgly). Video and audio export need the native engine; Windows runs the
-  WASM engine, which has no video.
+  CoDesign (.imgly). Video and audio export need the native engine; CoDesign runs it
+  on Windows too (tested on Windows 11 x64).
 
 ## What you can make
 
@@ -163,9 +163,9 @@ print, video, and social:
   them from the launcher's source, signs them (on macOS with IMG.LY's Developer ID, notarized by Apple; on Windows with Azure Artifact Signing) and stores each
   once on IMG.LY's release server. The files in this plugin are those bytes; to
   check one, download it and compare its SHA-256:
-  - `runtime/launcher/darwin-arm64/codesign`: <https://get.codesign.co/launcher/91490cc8ada4/darwin-arm64/codesign>, SHA-256 `9cf6adae59e06d16c7678834937f862ad39b2caaf9b60402e00943b29fe809a5`
-  - `runtime/launcher/darwin-x64/codesign`: <https://get.codesign.co/launcher/91490cc8ada4/darwin-x64/codesign>, SHA-256 `eb980f7ed4904a3ea9593e96e01c5eae8fbbba7b815a9d91d6ac9fa313f2e607`
-  - `runtime/codesign.exe`: <https://get.codesign.co/launcher/91490cc8ada4/win32-x64/codesign.exe>, SHA-256 `e2363ae29895906c1f6afc8f4450c1c3c7d0c43bda9b5ac2a11b99bb28566a65`
+  - `runtime/launcher/darwin-arm64/codesign`: <https://get.codesign.co/launcher/3972ffeef50c/darwin-arm64/codesign>, SHA-256 `f0d2102aff76da4ddf6a849539ac1145ca302ea162425ac3b005d729a8a77ec4`
+  - `runtime/launcher/darwin-x64/codesign`: <https://get.codesign.co/launcher/3972ffeef50c/darwin-x64/codesign>, SHA-256 `c4dd262c3fe6c4678611ae164f3f287c4ae18732a270ccd307c2ed687b32089c`
+  - `runtime/codesign.exe`: <https://get.codesign.co/launcher/3972ffeef50c/win32-x64/codesign.exe>, SHA-256 `4ff1c4c7dc90c24b7f38531b3bcb3dc8e87f39fd26acede9a805fef4c129cd5c`
 - **No hooks.** The plugin runs nothing at session start. When the runtime
   is missing, the server answers from `runtime/answers.json` (the native launcher) or
   `runtime/snapshot.json` (the shim) and installs it
@@ -209,12 +209,11 @@ print, video, and social:
   the plugin need Node.js ≥ 22.15: <https://nodejs.org>.
 - **The runtime updates itself.** It checks its channel for an update every 6
   hours, with no plugin update. The launcher changes only with a plugin update.
-- **Pin `@0.9.1-next.20261206145227.gbca7a01` — every direct recipe names that exact version.** Each release
+- **Pin `@0.9.1-next.20261207115109.g257e7ef` — every direct recipe names that exact version.** Each release
   republishes this repo with a new pin — update your recipe to
   move forward.
-- **Windows: the direct recipes need WSL.** Hosts that spawn `npx` directly
-  hit `spawn npx ENOENT`
-  ([anthropics/claude-code#58510](https://github.com/anthropics/claude-code/issues/58510)).
+- **Windows: the direct recipes start natively** in Claude Code and Codex, with
+  no WSL. Other hosts' direct recipes are untested on Windows.
   The plugin runs no `npx` and needs no Git to run; Claude Code needs `git` to add the plugin from a GitHub marketplace. Claude Code, Codex, Copilot CLI and Antigravity
   start it natively on Windows; Cursor on Windows is untested.
   Windows on ARM is untested: the plugin ships the native launcher for x64 only.
@@ -282,25 +281,25 @@ Every host can also start the npm package `@imgly/codesign-mcp` itself, with
 Claude Code:
 
 ```bash
-claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261206145227.gbca7a01 stdio
+claude mcp add --scope user codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207115109.g257e7ef stdio
 ```
 
 Codex:
 
 ```bash
-codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261206145227.gbca7a01 stdio
+codex mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207115109.g257e7ef stdio
 ```
 
 Antigravity CLI:
 
 ```bash
-agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261206145227.gbca7a01 stdio
+agy mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207115109.g257e7ef stdio
 ```
 
 GitHub Copilot CLI:
 
 ```bash
-copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261206145227.gbca7a01 stdio
+copilot mcp add codesign -- npx -y @imgly/codesign-mcp@0.9.1-next.20261207115109.g257e7ef stdio
 ```
 
 Cursor, in `.cursor/mcp.json`:
@@ -312,7 +311,7 @@ Cursor, in `.cursor/mcp.json`:
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.9.1-next.20261206145227.gbca7a01",
+        "@imgly/codesign-mcp@0.9.1-next.20261207115109.g257e7ef",
         "stdio"
       ]
     }
@@ -332,7 +331,7 @@ the top-level key differ. Add this block to the host’s MCP config:
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.9.1-next.20261206145227.gbca7a01",
+        "@imgly/codesign-mcp@0.9.1-next.20261207115109.g257e7ef",
         "stdio"
       ]
     }
@@ -355,7 +354,7 @@ VS Code (`servers` key):
       "command": "npx",
       "args": [
         "-y",
-        "@imgly/codesign-mcp@0.9.1-next.20261206145227.gbca7a01",
+        "@imgly/codesign-mcp@0.9.1-next.20261207115109.g257e7ef",
         "stdio"
       ]
     }
@@ -373,7 +372,7 @@ Zed (`context_servers`):
         "path": "npx",
         "args": [
           "-y",
-          "@imgly/codesign-mcp@0.9.1-next.20261206145227.gbca7a01",
+          "@imgly/codesign-mcp@0.9.1-next.20261207115109.g257e7ef",
           "stdio"
         ]
       }

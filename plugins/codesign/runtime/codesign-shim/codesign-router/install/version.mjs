@@ -41,6 +41,19 @@ function compareNumeric(x, y) {
 	if (a.length !== b.length) return a.length - b.length;
 	return a < b ? -1 : a > b ? 1 : 0;
 }
+/** The commit time a `-next.`/`-canary.` version names (scripts/release/channel-version.mjs), or undefined. */
+function builtAt(version) {
+	const time = /-(?:next|canary)\.(\d+)\.g[0-9a-f]+$/.exec(version)?.[1];
+	return time === void 0 ? void 0 : Number(time);
+}
+/** Whether `a` is a build older than `b`: next and canary builds by the commit time they name, whatever their channel,
+*  else by semver precedence; never for what is not a version. */
+function olderBuild(a, b) {
+	if (!isVersion(a) || !isVersion(b)) return false;
+	const [x, y] = [builtAt(a), builtAt(b)];
+	if (x !== void 0 && y !== void 0) return x < y;
+	return compareVersions(a, b) < 0;
+}
 /** The one line a client or unit shows when the router serving it is older than itself; undefined otherwise. */
 function olderRouterWarning(router, own) {
 	if (!isVersion(router) || !isVersion(own)) return void 0;
@@ -49,4 +62,4 @@ function olderRouterWarning(router, own) {
 }
 
 //#endregion
-export { compareVersions, isVersion, olderRouterWarning };
+export { compareVersions, isVersion, olderBuild, olderRouterWarning };
