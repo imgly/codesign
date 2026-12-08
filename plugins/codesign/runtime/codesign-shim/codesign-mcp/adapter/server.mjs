@@ -11,7 +11,8 @@ const mcpTool = (t) => ({
 	...t.title !== void 0 ? { title: t.title } : {},
 	...t.description !== "" ? { description: t.description } : {},
 	inputSchema: t.inputSchema,
-	...t.annotations !== void 0 ? { annotations: t.annotations } : {}
+	...t.annotations !== void 0 ? { annotations: t.annotations } : {},
+	...t._meta !== void 0 ? { _meta: t._meta } : {}
 });
 const mcpContent = (part) => part.type === "resource" ? {
 	type: "resource",
