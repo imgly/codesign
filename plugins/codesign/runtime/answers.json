@@ -1,5 +1,5 @@
 {
-  "runtime": "0.9.1-next.20261210094631.g9a57890",
+  "runtime": "0.9.1-next.20261214141623.g28b0952",
   "protocolVersions": [
     "2025-11-25",
     "2025-06-18",
@@ -25,7 +25,7 @@
     },
     "serverInfo": {
       "name": "codesign",
-      "version": "0.9.1-next.20261210094631.g9a57890",
+      "version": "0.9.1-next.20261214141623.g28b0952",
       "websiteUrl": "https://codesign.co",
       "icons": [
         {
@@ -46,7 +46,7 @@
         }
       ]
     },
-    "instructions": "**IMG.LY CoDesign** MCP server: design with a CE.SDK engine. Tool names here are bare (`edit`): call the prefixed name in your tool list (e.g. `mcp__codesign__edit`); `Edit` is your host's file editor. Skills: the installed skill of that name, else its `skill://codesign/<name>/SKILL.md` resource.\n\n**Before your first `edit`**, read in ONE message, in parallel: `skill://codesign/api/SKILL.md`, `skill://codesign/judge/SKILL.md` and `skill://codesign/judge/design-rules.md`; for a new design also `skill://codesign/create/SKILL.md`. Never guess an engine method or prop.\n\n**The loop, for every canvas change:**\n1. **Brief.** Derive what the request answers. If two or more of topic, audience, visual direction, brand and format are open (a supplied brand kit, reference or earlier design counts as stated), ask ONE round of options plus `Decide automatically` before the first `edit`, also when told to work through without stopping. Never invent the user's values (brand colours, fonts, a locale's wording): `skill://codesign/create/intake.md`.\n   Register the brief's acceptance items with `checklist({ items })` first.\n2. **Build one complete page per `edit`**, page 1 first; name blocks and find them with `findByName`. A new design is scene first: `create({ type: 'scene', children: [page] })`; a later scene replaces the design and every block built before it.\n3. **Look** at the render each changing `edit` returns (`preview` for more). Edit again only for an objective bug (overflow, overlap, missing glyphs); polish waits for the judge.\n4. **Judge** with the `judge` loop; fix each axis below 8 in place, never by rebuilding. Never report an unjudged design as done; record the pass with `scorecard({ verdict: 'pass' })` (a later `edit`, `import` or `open` clears it).\n5. **Reply.** Every change is saved to the design as you make it; there is nothing to save. Report its `uri` and `export` a file when the brief asks.\n   A new design starts with `import({ title })`; every change revises the design you are on, so `import` a copy for another edition (a locale, a format).\n\nAny design can become a video: add timed content to the scene you have, never rebuild it; read `skill://codesign/api/video.md` first.\n\n**Design must-haves:**\n- Use the brief's copy verbatim; where it gives none, write copy that is generic but true. Never invent a name, price, date, place, product or claim.\n- Fill the format: margins 8–12 % of the shortest side, no dead bands.\n- Legible sizes. Screen: body ≥ 16 px and ≥ 1.5 % of the page height, captions ≥ 12 px, nothing below 11 px. Print: body 9–12 pt, captions ≥ 7 pt, nothing below 5 pt.\n- No widows or orphans in headings and short blocks.\n- Text padded inside its container; nothing crowds, overlaps or leaves the page.\n- One alignment grid; repeated items built identically.\n- Text contrast ≥ 4.5:1 on its actual background.\n- Template slots stay editable (`editor/select` plus `text/edit` or `fill/change`).\n\n**Speak the user's language** in everything they read. The design's own text follows the brief, else that language (say so); changing it is the `localize` skill, on request. Never translate ids, tool names, typed values or URLs, and translate a chip's label, never its value.\n\nSkills: `api` and `judge` first (above); as the brief needs, `create` `animate` `brand` `resize` `auto-layout` `localize` `layerize` `formats` `templates` `onboard` `video-thumbnail-template` `launch-video`. Read `models` before any `asset_generate` call."
+    "instructions": "**IMG.LY CoDesign** MCP server: design with a CE.SDK engine. Tool names here are bare (`edit`): call the prefixed name in your tool list (e.g. `mcp__codesign__edit`); `Edit` is your host's file editor. Skills: the installed skill of that name, else its `skill://codesign/<name>/SKILL.md` resource.\n\n**Before your first `edit`**, read in ONE message, in parallel: `skill://codesign/api/SKILL.md`, `skill://codesign/judge/SKILL.md` and `skill://codesign/judge/design-rules.md`; for a new design also `skill://codesign/create/SKILL.md`. Never guess an engine method or prop.\n\n**The loop, for every canvas change:**\n1. **Brief.** Derive what the request answers. If two or more of topic, audience, visual direction, brand and format are open (a supplied brand kit, reference or earlier design counts as stated), ask ONE round of options plus `Decide automatically` before the first `edit`, also when told to work through without stopping. Never invent the user's values (brand colours, fonts, a locale's wording): `skill://codesign/create/intake.md`.\n   Register the brief's acceptance items with `checklist({ items })` first.\n2. **Build one complete page per `edit`**, page 1 first; name blocks and find them with `findByName`. A new design is scene first: `create({ type: 'scene', children: [page] })`; a later scene replaces the design and every block built before it. Change an existing design, a copy included, in place: resize its pages and move, restyle or rewrite their blocks; never delete its pages to build them again.\n3. **Look** at the render each changing `edit` returns (`preview` for more). Edit again only for an objective bug (overflow, overlap, missing glyphs); polish waits for the judge.\n4. **Judge** with the `judge` loop; fix each axis below 8 in place, never by rebuilding. Never report an unjudged design as done; record the pass with `scorecard({ verdict: 'pass' })` (a later `edit`, `import` or `open` clears it).\n5. **Reply.** Every change is saved to the design as you make it; there is nothing to save. Report its `uri` and `export` a file when the brief asks.\n   A new design starts with `import({ title })`; every change revises the design you are on, so `import` a copy for another edition (a locale, a format).\n\nAny design can become a video: add timed content to the scene you have, never rebuild it; read `skill://codesign/api/video.md` first.\n\n**Design must-haves:**\n- Use the brief's copy verbatim; where it gives none, write copy that is generic but true. Never invent a name, price, date, place, product or claim.\n- Fill the format: margins 8–12 % of the shortest side, no dead bands.\n- Legible sizes. Screen: body ≥ 16 px and ≥ 1.5 % of the page height, captions ≥ 12 px, nothing below 11 px. Print: body 9–12 pt, captions ≥ 7 pt, nothing below 5 pt.\n- No widows or orphans in headings and short blocks.\n- Text padded inside its container; nothing crowds, overlaps or leaves the page.\n- One alignment grid; repeated items built identically.\n- Text contrast ≥ 4.5:1 on its actual background.\n- Template slots stay editable (`editor/select` plus `text/edit` or `fill/change`).\n\n**Speak the user's language** in everything they read. The design's own text follows the brief, else that language (say so); changing it is the `localize` skill, on request. Never translate ids, tool names, typed values or URLs, and translate a chip's label, never its value.\n\nSkills: `api` and `judge` first (above); as the brief needs, `create` `animate` `brand` `resize` `auto-layout` `localize` `layerize` `formats` `templates` `onboard` `video-thumbnail-template` `launch-video`. Read `models` before any `asset_generate` call."
   },
   "lists": {
     "": {
@@ -54,7 +54,7 @@
         "tools": [
           {
             "name": "edit",
-            "description": "Edit the CE.SDK canvas by running JavaScript against the live CreativeEngine. The result becomes the session’s current state.\n\n⚠ BEFORE your first `edit`, read `skill://codesign/api/SKILL.md`, `skill://codesign/judge/SKILL.md` and `skill://codesign/judge/design-rules.md` in one message: the edit-code API and the rules a design is built to. Worked examples, and the lookup for a cryptic error (\"Known engine defects\"), are `skill://codesign/api/recipes.md`.\n\nThere is no `parent` and no revision id: `edit` always continues the design in front of you.\n\nEvery successful edit is kept — the product stores the design after each one, so there is nothing to save.\n\nReturns: the first content part is JSON `{ names?, unlistedNames? }` — the named blocks in the scene, which are exactly the strings `engine.design.findByName(name)` resolves in your NEXT edit. Name what you build and re-find it instead of matching copy. A scene with more names than one result holds lists the first ones the engine finds and counts the rest in `unlistedNames`: read the names you need in your code, e.g. from `getProps(root, { children: true, props: ['name'] })`, and return only those. When the edit changed the scene, the result also ends with a render of the first page it changed — for a still page the same render a `preview` of it gives, including its note on what is too small to read and the call that zooms it — so verify and judge it from this render instead of spending a `preview` call. Use `preview` for the other pages, video frames and another design; set `render: false` to skip the image on read-only/diagnostic edits.\n\n`code` return contract (STRICT): return `undefined` (no message back), `{ type: \"text\", text }`, `{ type: \"image\", data: \"<base64>\", mimeType }`, or an array of those. Anything else (raw strings, Blobs, plain objects) is rejected.\n\nDIALECT (enforced): edit code uses `engine.design` only — scene, pages, props, text, variables, spot colours, transitions. Code that reaches engine.block/scene/variable/editor/asset/event is rejected before execution with the equivalent calls.\n\n`code` scope: `engine.design`, plus `await findText(copy)` / `await findAllText(copy)` (async like every `engine.design` member) for reaching a block by its text. Use them instead of comparing text strings with `===` — the copy on the page routinely carries a trailing space or an NBSP (before a `€`/`%`), which is what makes hand-rolled lookups throw. Matching folds those space variants and trims; a miss lists the copy actually on the page.\n\nDirty-on-throw: if your `code` throws, nothing is checkpointed and the next `edit` reloads the session from its last good state. Do not catch-and-swallow errors that should propagate — let them throw so this safety contract kicks in.",
+            "description": "Edit the CE.SDK canvas by running JavaScript against the live CreativeEngine. The result becomes the session’s current state.\n\n⚠ BEFORE your first `edit`, read `skill://codesign/api/SKILL.md`, `skill://codesign/judge/SKILL.md` and `skill://codesign/judge/design-rules.md` in one message: the edit-code API and the rules a design is built to. Worked examples, and the lookup for a cryptic error (\"Known engine defects\"), are `skill://codesign/api/recipes.md`.\n\nThere is no `parent` and no revision id: `edit` always continues the design in front of you.\n\nEvery successful edit is kept — the product stores the design after each one, so there is nothing to save.\n\nReturns: the first content part is JSON `{ names?, unlistedNames? }` — the named blocks in the scene, which are exactly the strings `engine.design.findByName(name)` resolves in your NEXT edit. Name what you build and re-find it instead of matching copy. A scene with more names than one result holds lists the first ones the engine finds and counts the rest in `unlistedNames`: read the names you need in your code, e.g. from `getProps(root, { children: true, props: ['name'] })`, and return only those. When the edit changed the scene, the result also ends with a render of the first page it changed — for a still page the same render a `preview` of it gives, including its note on what is too small to read and the call that zooms it — so verify and judge it from this render instead of spending a `preview` call. Use `preview` for the other pages, video frames and another design; set `render: false` to leave the image out of an edit that changes the scene (an edit that changes nothing gets none).\n\n`code` return value: `undefined` or `null` (no message back), `{ type: \"text\", text }`, `{ type: \"image\", data: \"<base64>\", mimeType }`, or an array of those; a string or any other JSON value comes back as its text. A value JSON cannot hold (bytes such as a Blob or a buffer, functions, Map, Set, Promise, also inside an object or array) is not shown: a note says so, and the edit is kept.\n\nEdit code runs with `engine.design`: scene, pages, props, text, variables, spot colours, transitions. An unmarked call written as engine.block/scene/variable/editor/asset/event stops the edit before it runs, with nothing applied, and the result says what to use instead.\n\n`code` scope: `engine.design`, plus `await findText(copy)` / `await findAllText(copy)` (async like every `engine.design` member) for reaching a block by its text. Use them instead of comparing text strings with `===` — the copy on the page routinely carries a trailing space or an NBSP (before a `€`/`%`), which is what makes hand-rolled lookups throw. Matching folds those space variants and trims; a miss lists the copy actually on the page.\n\nDirty-on-throw: if your `code` throws, nothing is checkpointed and the next `edit` reloads the session from its last good state. Do not catch-and-swallow errors that should propagate — let them throw so this safety contract kicks in.",
             "inputSchema": {
               "type": "object",
               "properties": {
@@ -64,7 +64,7 @@
                 },
                 "code": {
                   "type": "string",
-                  "description": "Async JS body using `engine.design` — the whole edit API; EVERY member returns a Promise (await it): create({ type, name?, props?, children? }, { parent? }), setProps(id, props), getProps(id, select?) — see the api skill; its recipes.md shows the return contract."
+                  "description": "Async JS body using `engine.design` — the whole edit API; EVERY member returns a Promise (await it): create({ type, name?, props?, children? }, { parent? }), setProps(id, props), getProps(id, select?) — see the api skill; its recipes.md has worked examples."
                 },
                 "note": {
                   "type": "string",
@@ -72,7 +72,7 @@
                 },
                 "render": {
                   "type": "boolean",
-                  "description": "Default true: a mutating edit's result ends with a render of the page it changed. Set false to skip the image on read-only or diagnostic edits where seeing it adds nothing."
+                  "description": "Default true: a mutating edit's result ends with a render of the page it changed. Set false to leave it out when seeing it adds nothing; an edit that changes nothing gets none."
                 },
                 "skills": {
                   "type": "string",
@@ -750,7 +750,7 @@
             "name": "create",
             "description": "Use when the user asks to create / generate / make a NEW design from a prompt — a deck or slides, poster, flyer, social post, business card, a video (animated post, reel, clip with music or voiceover), or a custom-size canvas. Runs the guided intake: derive every brief parameter the prompt already answers (class, format, audience, vibe, brand, content), ask ONLY the missing questions — one round, chip-style options, \"Decide automatically\" defaults — then echo the design brief and hand off to the design loop. A brief given to the /codesign prompt lands here as the stated input.",
             "mimeType": "text/markdown",
-            "size": 10941
+            "size": 12239
           },
           {
             "uri": "skill://codesign/formats/SKILL.md",
@@ -953,8 +953,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/create/SKILL.md",
-                "digest": "sha256:69282e80b60afc2f6b08f6d356d0fcbd23a431aa0405b82740004f6c671dd364",
-                "size": 10941
+                "digest": "sha256:3020d0d7ab2f3409bd2f057a8d2d7e9f09d65205f61c9310cc9b61b58f43bc50",
+                "size": 12239
               },
               {
                 "uri": "skill://codesign/create/choice-copy.md",
@@ -963,8 +963,8 @@
               },
               {
                 "uri": "skill://codesign/create/classes.md",
-                "digest": "sha256:7c73b94b2e2d4a1278d3ea2ca69499af2864a31ffb13a5e120cf9c4fe855fa45",
-                "size": 5773
+                "digest": "sha256:3a8c7c3b9828c5769a955a00599de7d08c4272c91ce7e98d2dfffc16f05b32da",
+                "size": 5914
               },
               {
                 "uri": "skill://codesign/create/intake.md",
@@ -1286,7 +1286,7 @@
         "tools": [
           {
             "name": "edit",
-            "description": "Edit the CE.SDK canvas by running JavaScript against the live CreativeEngine. The result becomes the session’s current state.\n\n⚠ BEFORE your first `edit`, read `skill://codesign/api/SKILL.md`, `skill://codesign/judge/SKILL.md` and `skill://codesign/judge/design-rules.md` in one message: the edit-code API and the rules a design is built to. Worked examples, and the lookup for a cryptic error (\"Known engine defects\"), are `skill://codesign/api/recipes.md`.\n\nThere is no `parent` and no revision id: `edit` always continues the design in front of you.\n\nEvery successful edit is kept — the product stores the design after each one, so there is nothing to save.\n\nReturns: the first content part is JSON `{ names?, unlistedNames? }` — the named blocks in the scene, which are exactly the strings `engine.design.findByName(name)` resolves in your NEXT edit. Name what you build and re-find it instead of matching copy. A scene with more names than one result holds lists the first ones the engine finds and counts the rest in `unlistedNames`: read the names you need in your code, e.g. from `getProps(root, { children: true, props: ['name'] })`, and return only those. When the edit changed the scene, the result also ends with a render of the first page it changed — for a still page the same render a `preview` of it gives, including its note on what is too small to read and the call that zooms it — so verify and judge it from this render instead of spending a `preview` call. Use `preview` for the other pages, video frames and another design; set `render: false` to skip the image on read-only/diagnostic edits.\n\n`code` return contract (STRICT): return `undefined` (no message back), `{ type: \"text\", text }`, `{ type: \"image\", data: \"<base64>\", mimeType }`, or an array of those. Anything else (raw strings, Blobs, plain objects) is rejected.\n\nDIALECT (enforced): edit code uses `engine.design` only — scene, pages, props, text, variables, spot colours, transitions. Code that reaches engine.block/scene/variable/editor/asset/event is rejected before execution with the equivalent calls.\n\n`code` scope: `engine.design`, plus `await findText(copy)` / `await findAllText(copy)` (async like every `engine.design` member) for reaching a block by its text. Use them instead of comparing text strings with `===` — the copy on the page routinely carries a trailing space or an NBSP (before a `€`/`%`), which is what makes hand-rolled lookups throw. Matching folds those space variants and trims; a miss lists the copy actually on the page.\n\nDirty-on-throw: if your `code` throws, nothing is checkpointed and the next `edit` reloads the session from its last good state. Do not catch-and-swallow errors that should propagate — let them throw so this safety contract kicks in.",
+            "description": "Edit the CE.SDK canvas by running JavaScript against the live CreativeEngine. The result becomes the session’s current state.\n\n⚠ BEFORE your first `edit`, read `skill://codesign/api/SKILL.md`, `skill://codesign/judge/SKILL.md` and `skill://codesign/judge/design-rules.md` in one message: the edit-code API and the rules a design is built to. Worked examples, and the lookup for a cryptic error (\"Known engine defects\"), are `skill://codesign/api/recipes.md`.\n\nThere is no `parent` and no revision id: `edit` always continues the design in front of you.\n\nEvery successful edit is kept — the product stores the design after each one, so there is nothing to save.\n\nReturns: the first content part is JSON `{ names?, unlistedNames? }` — the named blocks in the scene, which are exactly the strings `engine.design.findByName(name)` resolves in your NEXT edit. Name what you build and re-find it instead of matching copy. A scene with more names than one result holds lists the first ones the engine finds and counts the rest in `unlistedNames`: read the names you need in your code, e.g. from `getProps(root, { children: true, props: ['name'] })`, and return only those. When the edit changed the scene, the result also ends with a render of the first page it changed — for a still page the same render a `preview` of it gives, including its note on what is too small to read and the call that zooms it — so verify and judge it from this render instead of spending a `preview` call. Use `preview` for the other pages, video frames and another design; set `render: false` to leave the image out of an edit that changes the scene (an edit that changes nothing gets none).\n\n`code` return value: `undefined` or `null` (no message back), `{ type: \"text\", text }`, `{ type: \"image\", data: \"<base64>\", mimeType }`, or an array of those; a string or any other JSON value comes back as its text. A value JSON cannot hold (bytes such as a Blob or a buffer, functions, Map, Set, Promise, also inside an object or array) is not shown: a note says so, and the edit is kept.\n\nEdit code runs with `engine.design`: scene, pages, props, text, variables, spot colours, transitions. An unmarked call written as engine.block/scene/variable/editor/asset/event stops the edit before it runs, with nothing applied, and the result says what to use instead.\n\n`code` scope: `engine.design`, plus `await findText(copy)` / `await findAllText(copy)` (async like every `engine.design` member) for reaching a block by its text. Use them instead of comparing text strings with `===` — the copy on the page routinely carries a trailing space or an NBSP (before a `€`/`%`), which is what makes hand-rolled lookups throw. Matching folds those space variants and trims; a miss lists the copy actually on the page.\n\nDirty-on-throw: if your `code` throws, nothing is checkpointed and the next `edit` reloads the session from its last good state. Do not catch-and-swallow errors that should propagate — let them throw so this safety contract kicks in.",
             "inputSchema": {
               "type": "object",
               "properties": {
@@ -1296,7 +1296,7 @@
                 },
                 "code": {
                   "type": "string",
-                  "description": "Async JS body using `engine.design` — the whole edit API; EVERY member returns a Promise (await it): create({ type, name?, props?, children? }, { parent? }), setProps(id, props), getProps(id, select?) — see the api skill; its recipes.md shows the return contract."
+                  "description": "Async JS body using `engine.design` — the whole edit API; EVERY member returns a Promise (await it): create({ type, name?, props?, children? }, { parent? }), setProps(id, props), getProps(id, select?) — see the api skill; its recipes.md has worked examples."
                 },
                 "note": {
                   "type": "string",
@@ -1304,7 +1304,7 @@
                 },
                 "render": {
                   "type": "boolean",
-                  "description": "Default true: a mutating edit's result ends with a render of the page it changed. Set false to skip the image on read-only or diagnostic edits where seeing it adds nothing."
+                  "description": "Default true: a mutating edit's result ends with a render of the page it changed. Set false to leave it out when seeing it adds nothing; an edit that changes nothing gets none."
                 },
                 "skills": {
                   "type": "string",
@@ -1962,7 +1962,7 @@
             "name": "create",
             "description": "Use when the user asks to create / generate / make a NEW design from a prompt — a deck or slides, poster, flyer, social post, business card, a video (animated post, reel, clip with music or voiceover), or a custom-size canvas. Runs the guided intake: derive every brief parameter the prompt already answers (class, format, audience, vibe, brand, content), ask ONLY the missing questions — one round, chip-style options, \"Decide automatically\" defaults — then echo the design brief and hand off to the design loop. A brief given to the /codesign prompt lands here as the stated input.",
             "mimeType": "text/markdown",
-            "size": 10941
+            "size": 12239
           },
           {
             "uri": "skill://codesign/formats/SKILL.md",
@@ -2165,8 +2165,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/create/SKILL.md",
-                "digest": "sha256:69282e80b60afc2f6b08f6d356d0fcbd23a431aa0405b82740004f6c671dd364",
-                "size": 10941
+                "digest": "sha256:3020d0d7ab2f3409bd2f057a8d2d7e9f09d65205f61c9310cc9b61b58f43bc50",
+                "size": 12239
               },
               {
                 "uri": "skill://codesign/create/choice-copy.md",
@@ -2175,8 +2175,8 @@
               },
               {
                 "uri": "skill://codesign/create/classes.md",
-                "digest": "sha256:7c73b94b2e2d4a1278d3ea2ca69499af2864a31ffb13a5e120cf9c4fe855fa45",
-                "size": 5773
+                "digest": "sha256:3a8c7c3b9828c5769a955a00599de7d08c4272c91ce7e98d2dfffc16f05b32da",
+                "size": 5914
               },
               {
                 "uri": "skill://codesign/create/intake.md",
