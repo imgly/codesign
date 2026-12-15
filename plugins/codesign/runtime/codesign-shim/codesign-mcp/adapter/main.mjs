@@ -18,6 +18,7 @@ function routerChannel(opts) {
 			client,
 			config: clientConfigFromEnv(opts.env),
 			harness: harnessFromEnv(opts.env),
+			designPerCall: true,
 			...attach !== void 0 ? { attach } : {}
 		});
 		const link = await connectRemote({
@@ -26,6 +27,7 @@ function routerChannel(opts) {
 			client,
 			config: clientConfigFromEnv(opts.env),
 			harness: harnessFromEnv(opts.env),
+			...opts.conversation === void 0 ? { designPerCall: true } : {},
 			...opts.conversation !== void 0 ? { conversation: opts.conversation } : {},
 			...opts.chatClientKind !== void 0 ? { chatClientKind: opts.chatClientKind } : {},
 			...opts.chatHarness !== void 0 ? { chatHarness: opts.chatHarness } : {}

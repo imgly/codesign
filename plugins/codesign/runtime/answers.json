@@ -1,5 +1,5 @@
 {
-  "runtime": "0.9.1-next.20261215150811.g0ca36b3",
+  "runtime": "0.9.1-next.20261215185409.g111ae15",
   "protocolVersions": [
     "2025-11-25",
     "2025-06-18",
@@ -25,7 +25,7 @@
     },
     "serverInfo": {
       "name": "codesign",
-      "version": "0.9.1-next.20261215150811.g0ca36b3",
+      "version": "0.9.1-next.20261215185409.g111ae15",
       "websiteUrl": "https://codesign.co",
       "icons": [
         {
@@ -46,7 +46,7 @@
         }
       ]
     },
-    "instructions": "**IMG.LY CoDesign** MCP server: design with a CE.SDK engine. Tool names here are bare (`edit`): call the prefixed name in your tool list (e.g. `mcp__codesign__edit`); `Edit` is your host's file editor. Skills: the installed skill of that name, else its `skill://codesign/<name>/SKILL.md` resource.\n\n**Before your first `edit`**, read in ONE message, in parallel: `skill://codesign/api/SKILL.md`, `skill://codesign/judge/SKILL.md` and `skill://codesign/judge/design-rules.md`; for a new design also `skill://codesign/create/SKILL.md`. Never guess an engine method or prop.\n\n**The loop, for every canvas change:**\n1. **Brief.** Derive what the request answers. If two or more of topic, audience, visual direction, brand and format are open (a supplied brand kit, reference or earlier design counts as stated), ask ONE round of options plus `Decide automatically` before the first `edit`, also when told to work through without stopping. Never invent the user's values (brand colours, fonts, a locale's wording): `skill://codesign/create/intake.md`.\n   Register the brief's acceptance items with `checklist({ items })` first.\n2. **Build one complete page per `edit`**, page 1 first; name blocks and find them with `findByName`. A new design is scene first: `create({ type: 'scene', children: [page] })`; a later scene replaces the design and every block built before it. Change an existing design, a copy included, in place: resize its pages and move, restyle or rewrite their blocks; never delete its pages to build them again.\n3. **Look** at the render each changing `edit` returns (`preview` for more). Edit again only for an objective bug (overflow, overlap, missing glyphs); polish waits for the judge.\n4. **Judge** with the `judge` loop; fix each axis below 8 in place, never by rebuilding. Never report an unjudged design as done; record the pass with `scorecard({ verdict: 'pass' })` (a later `edit`, `import` or `open` clears it).\n5. **Reply.** Every change is saved to the design as you make it; there is nothing to save. Report its `uri` and `export` a file when the brief asks.\n   A new design starts with `import({ title })`; every change revises the design you are on, so `import` a copy for another edition (a locale, a format).\n\nAny design can become a video: add timed content to the scene you have, never rebuild it; read `skill://codesign/api/video.md` first.\n\n**Design must-haves:**\n- Use the brief's copy verbatim; where it gives none, write copy that is generic but true. Never invent a name, price, date, place, product or claim.\n- Fill the format: margins 8–12 % of the shortest side, no dead bands.\n- Legible sizes. Screen: body ≥ 16 px and ≥ 1.5 % of the page height, captions ≥ 12 px, nothing below 11 px. Print: body 9–12 pt, captions ≥ 7 pt, nothing below 5 pt.\n- No widows or orphans in headings and short blocks.\n- Text padded inside its container; nothing crowds, overlaps or leaves the page.\n- One alignment grid; repeated items built identically.\n- Text contrast ≥ 4.5:1 on its actual background.\n- Template slots stay editable (`editor/select` plus `text/edit` or `fill/change`).\n\n**Speak the user's language** in everything they read. The design's own text follows the brief, else that language (say so); changing it is the `localize` skill, on request. Never translate ids, tool names, typed values or URLs, and translate a chip's label, never its value.\n\nSkills: `api` and `judge` first (above); as the brief needs, `create` `animate` `brand` `resize` `auto-layout` `localize` `layerize` `formats` `templates` `onboard` `video-thumbnail-template` `launch-video`. Read `models` before any `asset_generate` call."
+    "instructions": "**IMG.LY CoDesign** MCP server: design with a CE.SDK engine. Tool names here are bare (`edit`): call the prefixed name in your tool list (e.g. `mcp__codesign__edit`); `Edit` is your host's file editor. Skills: the installed skill of that name, else its `skill://codesign/<name>/SKILL.md` resource.\n\n**Before your first `edit`**, read in ONE message, in parallel: `skill://codesign/api/SKILL.md`, `skill://codesign/judge/SKILL.md` and `skill://codesign/judge/design-rules.md`; for a new design also `skill://codesign/create/SKILL.md`. Never guess an engine method or prop.\n\n**The loop, for every canvas change:**\n1. **Brief.** Derive what the request answers. If two or more of topic, audience, visual direction, brand and format are open (a supplied brand kit, reference or earlier design counts as stated), ask ONE round of options plus `Decide automatically` before the first `edit`, also when told to work through without stopping. Never invent the user's values (brand colours, fonts, a locale's wording): `skill://codesign/create/intake.md`.\n   Register the brief's acceptance items with `checklist({ items })` first.\n2. **Build one complete page per `edit`**, page 1 first; name blocks and find them with `findByName`. A new design is scene first: `create({ type: 'scene', children: [page] })`; a later scene replaces the design and every block built before it. Change an existing design, a copy included, in place: resize its pages and move, restyle or rewrite their blocks; never delete its pages to build them again.\n3. **Look** at the render each changing `edit` returns (`preview` for more). Edit again only for an objective bug (overflow, overlap, missing glyphs); polish waits for the judge.\n4. **Judge** with the `judge` loop; fix each axis below 8 in place, never by rebuilding. Never report an unjudged design as done; record the pass with `scorecard({ verdict: 'pass' })` (a later `edit` or `import` clears it).\n5. **Reply.** Every change is saved to the design as you make it; there is nothing to save. Report its `uri` and `export` a file when the brief asks.\n   `import({ title })` starts a design and returns its `uri`: pass it as `design` on every call about it; `import` a copy for another edition (a locale, a format).\n\nAny design can become a video: add timed content to the scene you have, never rebuild it; read `skill://codesign/api/video.md` first.\n\n**Design must-haves:**\n- Use the brief's copy verbatim; where it gives none, write copy that is generic but true. Never invent a name, price, date, place, product or claim.\n- Fill the format: margins 8–12 % of the shortest side, no dead bands.\n- Legible sizes. Screen: body ≥ 16 px and ≥ 1.5 % of the page height, captions ≥ 12 px, nothing below 11 px. Print: body 9–12 pt, captions ≥ 7 pt, nothing below 5 pt.\n- No widows or orphans in headings and short blocks.\n- Text padded inside its container; nothing crowds, overlaps or leaves the page.\n- One alignment grid; repeated items built identically.\n- Text contrast ≥ 4.5:1 on its actual background.\n- Template slots stay editable (`editor/select` plus `text/edit` or `fill/change`).\n\n**Speak the user's language** in everything they read. The design's own text follows the brief, else that language (say so); changing it is the `localize` skill, on request. Never translate ids, tool names, typed values or URLs, and translate a chip's label, never its value.\n\nSkills: `api` and `judge` first (above); as the brief needs, `create` `animate` `brand` `resize` `auto-layout` `localize` `layerize` `formats` `templates` `onboard` `video-thumbnail-template` `launch-video`. Read `models` before any `asset_generate` call."
   },
   "lists": {
     "": {
@@ -54,13 +54,13 @@
         "tools": [
           {
             "name": "edit",
-            "description": "Edit the CE.SDK canvas by running JavaScript against the live CreativeEngine. The result becomes the session’s current state.\n\n⚠ BEFORE your first `edit`, read `skill://codesign/api/SKILL.md`, `skill://codesign/judge/SKILL.md` and `skill://codesign/judge/design-rules.md` in one message: the edit-code API and the rules a design is built to. Worked examples, and the lookup for a cryptic error (\"Known engine defects\"), are `skill://codesign/api/recipes.md`.\n\nThere is no `parent` and no revision id: `edit` always continues the design in front of you.\n\nEvery successful edit is kept — the product stores the design after each one, so there is nothing to save.\n\nReturns: the first content part is JSON `{ names?, unlistedNames? }` — the named blocks in the scene, which are exactly the strings `engine.design.findByName(name)` resolves in your NEXT edit. Name what you build and re-find it instead of matching copy. A scene with more names than one result holds lists the first ones the engine finds and counts the rest in `unlistedNames`: read the names you need in your code, e.g. from `getProps(root, { children: true, props: ['name'] })`, and return only those. When the edit changed the scene, the result also ends with a render of the first page it changed — for a still page the same render a `preview` of it gives, including its note on what is too small to read and the call that zooms it — so verify and judge it from this render instead of spending a `preview` call. Use `preview` for the other pages, video frames and another design; set `render: false` to leave the image out of an edit that changes the scene (an edit that changes nothing gets none).\n\n`code` return value: `undefined` or `null` (no message back), `{ type: \"text\", text }`, `{ type: \"image\", data: \"<base64>\", mimeType }`, or an array of those; a string or any other JSON value comes back as its text. A value JSON cannot hold (bytes such as a Blob or a buffer, functions, Map, Set, Promise, also inside an object or array) is not shown: a note says so, and the edit is kept.\n\nEdit code runs with `engine.design`: scene, pages, props, text, variables, spot colours, transitions. An unmarked call written as engine.block/scene/variable/editor/asset/event stops the edit before it runs, with nothing applied, and the result says what to use instead.\n\n`code` scope: `engine.design`, plus `await findText(copy)` / `await findAllText(copy)` (async like every `engine.design` member) for reaching a block by its text. Use them instead of comparing text strings with `===` — the copy on the page routinely carries a trailing space or an NBSP (before a `€`/`%`), which is what makes hand-rolled lookups throw. Matching folds those space variants and trims; a miss lists the copy actually on the page.\n\nDirty-on-throw: if your `code` throws, nothing is checkpointed and the next `edit` reloads the session from its last good state. Do not catch-and-swallow errors that should propagate — let them throw so this safety contract kicks in.",
+            "description": "Edit the CE.SDK canvas by running JavaScript against the live CreativeEngine. The result becomes the design’s current state.\n\n⚠ BEFORE your first `edit`, read `skill://codesign/api/SKILL.md`, `skill://codesign/judge/SKILL.md` and `skill://codesign/judge/design-rules.md` in one message: the edit-code API and the rules a design is built to. Worked examples, and the lookup for a cryptic error (\"Known engine defects\"), are `skill://codesign/api/recipes.md`.\n\nThere is no `parent` and no revision id: `edit` always continues from the current state of `design`.\n\nEvery successful edit is kept — the product stores the design after each one, so there is nothing to save.\n\nReturns: the first content part is JSON `{ names?, unlistedNames? }` — the named blocks in the scene, which are exactly the strings `engine.design.findByName(name)` resolves in your NEXT edit. Name what you build and re-find it instead of matching copy. A scene with more names than one result holds lists the first ones the engine finds and counts the rest in `unlistedNames`: read the names you need in your code, e.g. from `getProps(root, { children: true, props: ['name'] })`, and return only those. When the edit changed the scene, the result also ends with a render of the first page it changed — for a still page the same render a `preview` of it gives, including its note on what is too small to read and the call that zooms it — so verify and judge it from this render instead of spending a `preview` call. Use `preview` for the other pages, video frames and another design; set `render: false` to leave the image out of an edit that changes the scene (an edit that changes nothing gets none).\n\n`code` return value: `undefined` or `null` (no message back), `{ type: \"text\", text }`, `{ type: \"image\", data: \"<base64>\", mimeType }`, or an array of those; a string or any other JSON value comes back as its text. A value JSON cannot hold (bytes such as a Blob or a buffer, functions, Map, Set, Promise, also inside an object or array) is not shown: a note says so, and the edit is kept.\n\nEdit code runs with `engine.design`: scene, pages, props, text, variables, spot colours, transitions. An unmarked call written as engine.block/scene/variable/editor/asset/event stops the edit before it runs, with nothing applied, and the result says what to use instead.\n\n`code` scope: `engine.design`, plus `await findText(copy)` / `await findAllText(copy)` (async like every `engine.design` member) for reaching a block by its text. Use them instead of comparing text strings with `===` — the copy on the page routinely carries a trailing space or an NBSP (before a `€`/`%`), which is what makes hand-rolled lookups throw. Matching folds those space variants and trims; a miss lists the copy actually on the page.\n\nDirty-on-throw: if your `code` throws, nothing is checkpointed and the next `edit` reloads the session from its last good state. Do not catch-and-swallow errors that should propagate — let them throw so this safety contract kicks in.",
             "inputSchema": {
               "type": "object",
               "properties": {
                 "design": {
                   "type": "string",
-                  "description": "The design this call is about: its `uri`, verbatim as `import`, `open` or `designs` gave it. Omitted ⇒ the design you are on. When other agents (subagents) share this connection, always pass it."
+                  "description": "The design this call is about: its `uri`, verbatim as `import` or `designs` gave it."
                 },
                 "code": {
                   "type": "string",
@@ -80,6 +80,7 @@
                 }
               },
               "required": [
+                "design",
                 "code"
               ],
               "additionalProperties": false
@@ -87,13 +88,13 @@
           },
           {
             "name": "preview",
-            "description": "Render blocks (almost always pages) to inline images so you can see the result.\n\n`blockIds` is a LIST, rendered in the order you give it: `[pageId]` for one page, `[a, b]` for a subset, or OMIT it entirely to preview every page of the design in document order.\n\nThere is nothing to address: this always renders the design you are working on. Its last state is loaded before rendering, so the ids always resolve against the right scene — never against a different design another agent may have loaded on a shared server.\n\nPreview several blocks at once when REVIEWING or capturing a finished design — a whole deck in one call, or just the pages a fix touched. While BUILDING a multi-page design, keep previewing each page right after you build it: batching there does not avoid the bugs, it only delays finding them.\n\nAnimated or video designs (any scene mode): pass `time` (seconds along the timeline of what is rendered — the page, since a block is previewed in place on it; 0 = first frame) to render any frame as a still — use `export format=mp4` for motion. `time` applies to every block in the call, and each timed preview (and every preview of a Video-mode scene) returns `{blockId, time, duration}` JSON alongside its image; `duration` is the scrubbable range.\n\nOutput is always PNG (lossless — thin lines render exactly). EACH block gets the full 0.25 megapixel budget, adjusted to its own aspect ratio — a square page renders 512×512, a 1:4 page 256×1024. There are no size or format knobs, and at most 10 blocks render per call.\n\nTo SEE SMALL TYPE as it is actually set — legal copy, a caption, a label — the simplest zoom is to pass THAT BLOCK'S id: `blockIds: [<textId>]` renders it on its page, framed, with context around it. No coordinates needed.\n\nFor a tighter or arbitrary crop, pass `region`: a rectangle `{x, y, width, height}` with ONE id in `blockIds`. It is measured from the top-left corner of that block's PAGE, in the design's units (the page's own width and height bound it) — the same numbers on page 1 and page 5, and NOT pixels of a preview image you already have. `globalBoundingBox` is in scene coordinates: for a block, subtract its page's `globalBoundingBox` x and y, or pass back the `region` a `preview({ blockIds: [<blockId>] })` reported. A rectangle that runs off the page is trimmed to it, one that misses it is moved onto it, and the result says `clampedToPage`. Every partial render reports the `region` it shows in these coordinates, ready to pass back. The crop is rendered into the same budget, so a smaller rectangle means bigger pixels, and it is never enlarged past the design's own resolution.\n\nPreviewing a block that is NOT a page renders it IN PLACE on its page — background and neighbours included — so you score what is actually on the page. `export` still produces the block alone when you need it with an alpha channel. For native-resolution certainty, `export` the page and open its `httpUrl`.\n\nTo look at an ASSET rather than the design — an image you just generated, one the customer uploaded, or one an asset search returned — pass `uri` instead: the `uri` (or `meta.thumbUri`) an earlier tool result in this session gave you, never one you assembled or found on the web. An image an asset source lists shows as its thumbnail; a stored one too large to show comes back downscaled when this deployment can shrink its format. Nothing is rendered and no design is touched; you simply see the picture.",
+            "description": "Render blocks (almost always pages) to inline images so you can see the result.\n\n`blockIds` is a LIST, rendered in the order you give it: `[pageId]` for one page, `[a, b]` for a subset, or OMIT it entirely to preview every page of the design in document order.\n\n`design` names the design to render. Its last state is loaded before rendering, so the ids always resolve against that design's scene.\n\nPreview several blocks at once when REVIEWING or capturing a finished design — a whole deck in one call, or just the pages a fix touched. While BUILDING a multi-page design, keep previewing each page right after you build it: batching there does not avoid the bugs, it only delays finding them.\n\nAnimated or video designs (any scene mode): pass `time` (seconds along the timeline of what is rendered — the page, since a block is previewed in place on it; 0 = first frame) to render any frame as a still — use `export format=mp4` for motion. `time` applies to every block in the call, and each timed preview (and every preview of a Video-mode scene) returns `{blockId, time, duration}` JSON alongside its image; `duration` is the scrubbable range.\n\nOutput is always PNG (lossless — thin lines render exactly). EACH block gets the full 0.25 megapixel budget, adjusted to its own aspect ratio — a square page renders 512×512, a 1:4 page 256×1024. There are no size or format knobs, and at most 10 blocks render per call.\n\nTo SEE SMALL TYPE as it is actually set — legal copy, a caption, a label — the simplest zoom is to pass THAT BLOCK'S id: `blockIds: [<textId>]` renders it on its page, framed, with context around it. No coordinates needed.\n\nFor a tighter or arbitrary crop, pass `region`: a rectangle `{x, y, width, height}` with ONE id in `blockIds`. It is measured from the top-left corner of that block's PAGE, in the design's units (the page's own width and height bound it) — the same numbers on page 1 and page 5, and NOT pixels of a preview image you already have. `globalBoundingBox` is in scene coordinates: for a block, subtract its page's `globalBoundingBox` x and y, or pass back the `region` a `preview({ blockIds: [<blockId>] })` reported. A rectangle that runs off the page is trimmed to it, one that misses it is moved onto it, and the result says `clampedToPage`. Every partial render reports the `region` it shows in these coordinates, ready to pass back. The crop is rendered into the same budget, so a smaller rectangle means bigger pixels, and it is never enlarged past the design's own resolution.\n\nPreviewing a block that is NOT a page renders it IN PLACE on its page — background and neighbours included — so you score what is actually on the page. `export` still produces the block alone when you need it with an alpha channel. For native-resolution certainty, `export` the page and open its `httpUrl`.\n\nTo look at an ASSET rather than the design — an image you just generated, one the customer uploaded, or one an asset search returned — pass `uri` instead: the `uri` (or `meta.thumbUri`) an earlier tool result in this session gave you, never one you assembled or found on the web. An image an asset source lists shows as its thumbnail; a stored one too large to show comes back downscaled when this deployment can shrink its format. Nothing is rendered and no design is touched; you simply see the picture.",
             "inputSchema": {
               "type": "object",
               "properties": {
                 "design": {
                   "type": "string",
-                  "description": "The design this call is about: its `uri`, verbatim as `import`, `open` or `designs` gave it. Omitted ⇒ the design you are on. When other agents (subagents) share this connection, always pass it."
+                  "description": "The design this call is about: its `uri`, verbatim as `import` or `designs` gave it."
                 },
                 "uri": {
                   "type": "string",
@@ -148,7 +149,7 @@
           },
           {
             "name": "import",
-            "description": "Import a design FILE as a NEW design — a CE.SDK `.imgly` design file; a Photoshop (`.psd`/`.psb`), InDesign (`.idml`), PowerPoint (`.pptx`) or PDF file; a Lottie animation (`.json`/`.lottie`), which becomes a one-page video design with editable, keyframed layers; a Figma file (`.fig`), whose first canvas becomes the design, a page for each top-level frame and one more for what lies outside the frames (the warnings name any other canvases); or a plain image or SVG, which becomes a one-page design sized to the image. To make a media file (image/font/video/audio) available for use INSIDE a design instead of becoming one: Use `asset_add` to bring it into the workspace, then apply it inside `edit`.\n\nSource: `{ url }` (http/https), `{ uri }` (a saved design — you get a copy of it — or a file you were given, or a template `asset_search` lists from an installed pack: the new design starts as that template), `{ demo }` (a design bundled with this server — ids: `\"cybernews\"`) or `{ path }` (absolute local file path).\n\nEvery import starts a NEW design, and you work on it from then on: the design you were on is left as it is. To keep working on a saved design itself rather than a copy, use `open` with its `uri`. With only a `title` and no `source` (`import({ title: 'Poster' })`), it starts an empty design: do that for every new design, before you name it or build it.\n\nReturns JSON `{ uri, title, format }` — the new design, saved after every change; to continue it later, `open` this `uri`. Foreign-format imports may add `warnings` (what did not survive — substituted fonts, unsupported features): treat them as your touch-up list — `preview` the pages, then repair with `edit`.",
+            "description": "Import a design FILE as a NEW design — a CE.SDK `.imgly` design file; a Photoshop (`.psd`/`.psb`), InDesign (`.idml`), PowerPoint (`.pptx`) or PDF file; a Lottie animation (`.json`/`.lottie`), which becomes a one-page video design with editable, keyframed layers; a Figma file (`.fig`), whose first canvas becomes the design, a page for each top-level frame and one more for what lies outside the frames (the warnings name any other canvases); or a plain image or SVG, which becomes a one-page design sized to the image. To make a media file (image/font/video/audio) available for use INSIDE a design instead of becoming one: Use `asset_add` to bring it into the workspace, then apply it inside `edit`.\n\nSource: `{ url }` (http/https), `{ uri }` (a saved design — you get a copy of it — or a file you were given, or a template `asset_search` lists from an installed pack: the new design starts as that template), `{ demo }` (a design bundled with this server — ids: `\"cybernews\"`) or `{ path }` (absolute local file path).\n\nEvery import starts a NEW design; every other design is left as it is. To work on a saved design itself rather than a copy, pass its `uri` as `design`. With only a `title` and no `source` (`import({ title: 'Poster' })`), it starts an empty design: do that for every new design, before you name it or build it.\n\nReturns JSON `{ uri, title, format }` — the new design, saved after every change. Pass this `uri` as `design` to every call about it. Foreign-format imports may add `warnings` (what did not survive — substituted fonts, unsupported features): treat them as your touch-up list — `preview` the pages, then repair with `edit`.",
             "inputSchema": {
               "type": "object",
               "properties": {
@@ -188,31 +189,14 @@
             }
           },
           {
-            "name": "open",
-            "description": "Work on a saved design itself: every later edit is saved into it. Pass the `uri` an `import` or `designs` gave you, verbatim. To start from a copy instead, `import` its `uri`. Returns `{ uri, title }`.",
-            "inputSchema": {
-              "type": "object",
-              "properties": {
-                "uri": {
-                  "type": "string",
-                  "description": "The design to work on."
-                }
-              },
-              "required": [
-                "uri"
-              ],
-              "additionalProperties": false
-            }
-          },
-          {
             "name": "export",
-            "description": "Export the design you are working on — `format` picks the deliverable: `pdf` (print PDF), `png`/`jpeg`/`webp` (image), `svg` (vector SVG), `pdfx` (print-ready PDF/X), `html` (responsive HTML5), `idml` (Adobe InDesign), `psd` (layered PSD), `fig` (Figma), `mp4` (video), `wav`/`m4a` (audio), `imgly` (editable design file). Renders `blockId` — or the whole document when `blockId` is omitted; `mp4`/`wav`/`m4a`/`html`/`psd` render one page: pass its id as `blockId`, or omit it on a one-page design.\n\nYour edits are saved to the design as you make them (the viewer shows it), so there is nothing to save: every format is a copy for the person — a pdf to print, a png to post, `imgly` the editable design file with its images.\n\nReturns JSON `{ uri, httpUrl, bytes, format }` (plus `path` when you pass `outPath`). `uri` is the durable handle — treat it as opaque and pass it back verbatim where a URI is wanted. `httpUrl` is a fetch link tied to this process — fetch it to download the bytes to disk, or hand it to the user.\n\n`outPath` (optional, absolute path including the filename): ALSO write the artifact to that local path — the workspace copy is still written, and the response then carries `path`. Use it when the file is wanted on disk, and always when your environment cannot fetch localhost URLs (sandboxed harnesses, e.g. Claude Cowork — target your session's outputs folder there).\n\n`format=svg` is the engine's vector export: text is outlined into paths (renders identically everywhere, but is not editable text in the SVG), and raster images are embedded in the file at source resolution — an SVG of a photo-heavy design can be much larger than its source images.\n\n`format=imgly` writes a portable, self-contained `.imgly` design file (scene + all asset bytes bundled) — the inverse of `import`, and the only format that stays editable: a copy to move, back up or send. Export it only when the person asks for the design file: the design is already saved. Whole-design only: `blockId` is not accepted. Because the archive inlines every referenced asset it is the heaviest call this server makes, and it REFUSES rather than ship a design whose fonts or images could not be loaded — retry it, do not ignore it.\n\n`format=pdfx` runs the print PDF through a PDF/X conversion: CMYK with an embedded ICC profile and PDF/X conformance markers, ready for a print shop. Tune it via the optional `pdfx` object — conformance standard (X-4 default / X-3 / X-1a), output profile (fogra39/gracol/srgb/custom), transparency flattening and its resolution, OutputIntent metadata. srgb is never PDF/X compliant. The result carries `warnings` when the file breaks its standard (each names the fix): relay them or re-export before calling the file print-ready. CMYK and spot colours, bleed and the print checklist: `skill://codesign/formats/print.md`.\n\n`format=html` renders ONE page (`blockId`, as above) to responsive HTML5. Default is a single self-contained `.html` (assets inlined; animated designs get a CDN GSAP player injected so the file plays as-is); `html: { assets: \"external\" }` delivers html + separate image/font files as one `.zip`.\n\n`format=mp4` renders the authored timeline of one page (`blockId`, as above) to an H.264 `mp4` (`codec: 'hevc'` for H.265, where this host encodes it); duration comes from the scene, resolution from the page or `width`/`height`, which scale the video and leave the design as it is; frame rate is `fps` (default 30). Requires the native engine (the default). Long encodes report MCP progress notifications when the client sends a progressToken. The result also carries `duration` (seconds of video) and `audioDuration` (seconds of audio; absent when the mp4 has no audio track), both read from the encoded file — no need to probe it.\n\n`format=wav` / `format=m4a` renders the audio mix of one page (`blockId`, as above): every audio block and video-fill audio on it, over the page duration. `wav` is 48 kHz stereo 16-bit PCM, `m4a` is AAC (Opus where the engine has no AAC encoder). The result carries `duration` (seconds, read from the encoded file). To get one clip alone, export while it is the only audio on the page. Every clip sounds over exactly its own window (within a few ms), whatever its start and trim. `m4a` as a whole may sit ~35 ms late from AAC encoder priming, as in the mp4.",
+            "description": "Export `design` — `format` picks the deliverable: `pdf` (print PDF), `png`/`jpeg`/`webp` (image), `svg` (vector SVG), `pdfx` (print-ready PDF/X), `html` (responsive HTML5), `idml` (Adobe InDesign), `psd` (layered PSD), `fig` (Figma), `mp4` (video), `wav`/`m4a` (audio), `imgly` (editable design file). Renders `blockId` — or the whole document when `blockId` is omitted; `mp4`/`wav`/`m4a`/`html`/`psd` render one page: pass its id as `blockId`, or omit it on a one-page design.\n\nYour edits are saved to the design as you make them (the viewer shows it), so there is nothing to save: every format is a copy for the person — a pdf to print, a png to post, `imgly` the editable design file with its images.\n\nReturns JSON `{ uri, httpUrl, bytes, format }` (plus `path` when you pass `outPath`). `uri` is the durable handle — treat it as opaque and pass it back verbatim where a URI is wanted. `httpUrl` is a fetch link tied to this process — fetch it to download the bytes to disk, or hand it to the user.\n\n`outPath` (optional, absolute path including the filename): ALSO write the artifact to that local path — the workspace copy is still written, and the response then carries `path`. Use it when the file is wanted on disk, and always when your environment cannot fetch localhost URLs (sandboxed harnesses, e.g. Claude Cowork — target your session's outputs folder there).\n\n`format=svg` is the engine's vector export: text is outlined into paths (renders identically everywhere, but is not editable text in the SVG), and raster images are embedded in the file at source resolution — an SVG of a photo-heavy design can be much larger than its source images.\n\n`format=imgly` writes a portable, self-contained `.imgly` design file (scene + all asset bytes bundled) — the inverse of `import`, and the only format that stays editable: a copy to move, back up or send. Export it only when the person asks for the design file: the design is already saved. Whole-design only: `blockId` is not accepted. Because the archive inlines every referenced asset it is the heaviest call this server makes, and it REFUSES rather than ship a design whose fonts or images could not be loaded — retry it, do not ignore it.\n\n`format=pdfx` runs the print PDF through a PDF/X conversion: CMYK with an embedded ICC profile and PDF/X conformance markers, ready for a print shop. Tune it via the optional `pdfx` object — conformance standard (X-4 default / X-3 / X-1a), output profile (fogra39/gracol/srgb/custom), transparency flattening and its resolution, OutputIntent metadata. srgb is never PDF/X compliant. The result carries `warnings` when the file breaks its standard (each names the fix): relay them or re-export before calling the file print-ready. CMYK and spot colours, bleed and the print checklist: `skill://codesign/formats/print.md`.\n\n`format=html` renders ONE page (`blockId`, as above) to responsive HTML5. Default is a single self-contained `.html` (assets inlined; animated designs get a CDN GSAP player injected so the file plays as-is); `html: { assets: \"external\" }` delivers html + separate image/font files as one `.zip`.\n\n`format=mp4` renders the authored timeline of one page (`blockId`, as above) to an H.264 `mp4` (`codec: 'hevc'` for H.265, where this host encodes it); duration comes from the scene, resolution from the page or `width`/`height`, which scale the video and leave the design as it is; frame rate is `fps` (default 30). Requires the native engine (the default). Long encodes report MCP progress notifications when the client sends a progressToken. The result also carries `duration` (seconds of video) and `audioDuration` (seconds of audio; absent when the mp4 has no audio track), both read from the encoded file — no need to probe it.\n\n`format=wav` / `format=m4a` renders the audio mix of one page (`blockId`, as above): every audio block and video-fill audio on it, over the page duration. `wav` is 48 kHz stereo 16-bit PCM, `m4a` is AAC (Opus where the engine has no AAC encoder). The result carries `duration` (seconds, read from the encoded file). To get one clip alone, export while it is the only audio on the page. Every clip sounds over exactly its own window (within a few ms), whatever its start and trim. `m4a` as a whole may sit ~35 ms late from AAC encoder priming, as in the mp4.",
             "inputSchema": {
               "type": "object",
               "properties": {
                 "design": {
                   "type": "string",
-                  "description": "The design this call is about: its `uri`, verbatim as `import`, `open` or `designs` gave it. Omitted ⇒ the design you are on. When other agents (subagents) share this connection, always pass it."
+                  "description": "The design this call is about: its `uri`, verbatim as `import` or `designs` gave it."
                 },
                 "format": {
                   "type": "string",
@@ -357,6 +341,7 @@
                 }
               },
               "required": [
+                "design",
                 "format"
               ],
               "additionalProperties": false
@@ -364,7 +349,7 @@
           },
           {
             "name": "designs",
-            "description": "The saved designs you can `open` or `import` a copy of, newest first, a page at a time. The one you are working on is marked `current`. A row marked `unsaved` is work an earlier session left before it was saved: `open` it to continue.",
+            "description": "The saved designs, newest first, a page at a time: pass one's `uri` as `design` to work on it, or `import` it for a copy. A row marked `unsaved` is work an earlier session left before it was saved: pass its `uri` as `design` to continue it.",
             "inputSchema": {
               "type": "object",
               "properties": {
@@ -387,13 +372,13 @@
           },
           {
             "name": "scorecard",
-            "description": "Record the verdict of a judge loop you have COMPLETED for the design you are working on — the final step of the `judge` skill. Recording is a claim about work already done: never call this without having scored the axes against actual `preview` renders of the design in its current state.\n\n`verdict: 'pass'` — every applicable axis scored ≥ 8; the design may be delivered. `verdict: 'fail'` — you are stopping with an axis below 8 (e.g. the user cut remediation short); the failure stays on record.\n\nThere is no `revision`: the verdict covers the session as it stands when you record it, and ANY later `edit` or `import` clears it — so judge last, and re-judge after every further change. `export` checks it: delivering or saving a design the latest verdict does not cover adds a reminder to its result.",
+            "description": "Record the verdict of a judge loop you have COMPLETED for `design` — the final step of the `judge` skill. Recording is a claim about work already done: never call this without having scored the axes against actual `preview` renders of the design in its current state.\n\n`verdict: 'pass'` — every applicable axis scored ≥ 8; the design may be delivered. `verdict: 'fail'` — you are stopping with an axis below 8 (e.g. the user cut remediation short); the failure stays on record.\n\nThere is no `revision`: the verdict covers the session as it stands when you record it, and ANY later `edit` or `import` clears it — so judge last, and re-judge after every further change. `export` checks it: delivering or saving a design the latest verdict does not cover adds a reminder to its result.",
             "inputSchema": {
               "type": "object",
               "properties": {
                 "design": {
                   "type": "string",
-                  "description": "The design this call is about: its `uri`, verbatim as `import`, `open` or `designs` gave it. Omitted ⇒ the design you are on. When other agents (subagents) share this connection, always pass it."
+                  "description": "The design this call is about: its `uri`, verbatim as `import` or `designs` gave it."
                 },
                 "verdict": {
                   "type": "string",
@@ -405,6 +390,7 @@
                 }
               },
               "required": [
+                "design",
                 "verdict"
               ],
               "additionalProperties": false
@@ -415,24 +401,21 @@
           },
           {
             "name": "rename",
-            "description": "Give a design its title — the name `designs` lists it by.\n\nWithout `uri`, renames the design you are working on: if it is saved already, it is renamed now, and otherwise its first change saves it under the title. With `uri` (from `designs` or `import`), renames that saved design.\n\nReturns JSON `{ uri, title, previousTitle }`, or `{ title }` while the design has no change saved yet. Nothing in the design changes.",
+            "description": "Give a design its title — the name `designs` lists it by.\n\nRenames `design` now; a design with no change saved yet is saved under the title at its first change.\n\nReturns JSON `{ uri, title, previousTitle }`, or `{ title }` while the design has no change saved yet. Nothing in the design changes.",
             "inputSchema": {
               "type": "object",
               "properties": {
-                "design": {
-                  "type": "string",
-                  "description": "The design this call is about: its `uri`, verbatim as `import`, `open` or `designs` gave it. Omitted ⇒ the design you are on. When other agents (subagents) share this connection, always pass it."
-                },
                 "title": {
                   "type": "string",
                   "description": "The new title."
                 },
-                "uri": {
+                "design": {
                   "type": "string",
-                  "description": "A saved design to rename. Omit it to rename the design you are working on."
+                  "description": "The design this call is about: its `uri`, verbatim as `import` or `designs` gave it."
                 }
               },
               "required": [
+                "design",
                 "title"
               ],
               "additionalProperties": false
@@ -446,7 +429,7 @@
               "properties": {
                 "design": {
                   "type": "string",
-                  "description": "The design this call is about: its `uri`, verbatim as `import`, `open` or `designs` gave it. Omitted ⇒ the design you are on. When other agents (subagents) share this connection, always pass it."
+                  "description": "The design this call is about: its `uri`, verbatim as `import` or `designs` gave it."
                 },
                 "items": {
                   "type": "array",
@@ -484,10 +467,14 @@
           },
           {
             "name": "view",
-            "description": "Get a URL the human can open to view and edit the design you are working on in CE.SDK. Returns the design's stable URL — it follows every change, so print it ONCE and don't re-emit a fresh URL every turn. The page is a full editor; when the human clicks 'Save', their edits land in the same design file. A new design is viewable after its first change. The editor opens in the mode the human last chose for this design, else 'motion' (timeline) when the design has animation, video, audio or timed blocks and 'design' otherwise; pass `mode` to force one. The human can change the design there and save it: your next call says so, and you `preview` their version before you continue.",
+            "description": "Get a URL the human can open to view and edit `design` in CE.SDK. Returns the design's stable URL — it follows every change, so print it ONCE and don't re-emit a fresh URL every turn. The page is a full editor; when the human clicks 'Save', their edits land in the same design file. A new design is viewable after its first change. The editor opens in the mode the human last chose for this design, else 'motion' (timeline) when the design has animation, video, audio or timed blocks and 'design' otherwise; pass `mode` to force one. The human can change the design there and save it: your next call says so, and you `preview` their version before you continue.",
             "inputSchema": {
               "type": "object",
               "properties": {
+                "design": {
+                  "type": "string",
+                  "description": "The design this call is about: its `uri`, verbatim as `import` or `designs` gave it."
+                },
                 "mode": {
                   "type": "string",
                   "enum": [
@@ -497,7 +484,9 @@
                   "description": "Editor mode to open in: 'motion' shows the timeline and clip tools, 'design' the still-design editor."
                 }
               },
-              "required": [],
+              "required": [
+                "design"
+              ],
               "additionalProperties": false
             },
             "annotations": {
@@ -743,7 +732,7 @@
             "name": "brand",
             "description": "Use when applying a brand kit / brand style to an existing CoDesign / CE.SDK design — a rules-governed restyle (recolor + refont + logo + treatment by role), not a free-form style change; when a restyled design reads off-brand (free-chosen colors, wrong accent, a second colour used as structure, a coloured button the brand forbids, a headline set in a weight the brand bans, a flat bordered card, or the wrong / recoloured / redrawn logo); when loading a brand's fonts, wordmark SVG, or signature device into a scene; or when turning an external brand (a guidelines PDF, a website / URL, a Figma file, or a raw asset dump) into a reusable brand kit.",
             "mimeType": "text/markdown",
-            "size": 33771
+            "size": 33828
           },
           {
             "uri": "skill://codesign/create/SKILL.md",
@@ -764,7 +753,7 @@
             "name": "judge",
             "description": "The quality gate and the rules every design is built to. Read it, with its design-rules.md, before the first `edit` of any design: the rules are what you build to, and the gate is the mandatory step before reporting a design done. Also when the user asks for a design review, score, audit, or QA, or when a design needs remediation after a failed review. The axes, the gate, the scorecard format and the remediation loop are defined in this skill's body — do not judge from memory of this description.",
             "mimeType": "text/markdown",
-            "size": 30130
+            "size": 30086
           },
           {
             "uri": "skill://codesign/launch-video/SKILL.md",
@@ -785,7 +774,7 @@
             "name": "localize",
             "description": "Use when creating or fixing translated / localized variants of an existing CoDesign / CE.SDK design (e.g. de/ja/ru/ar editions); when a localized edition's text blocks or decorative elements have drifted, re-centered, or resized away from the source layout; when translated copy is tofu, overflowing, mis-tracked, or the wrong font after a language swap; or when loading a non-Latin script (Cyrillic / CJK / Arabic RTL / Vietnamese) font into a scene. Also for animated / video designs: longer holds, re-timed reveals, a new voice-over and captions per language.",
             "mimeType": "text/markdown",
-            "size": 35014
+            "size": 35013
           },
           {
             "uri": "skill://codesign/models/SKILL.md",
@@ -806,7 +795,7 @@
             "name": "resize",
             "description": "Use when resizing or reformatting a CoDesign / CE.SDK design to a new size or aspect ratio (ig-post ↔ ig-square ↔ ig-story ↔ widescreen, or a custom W×H); when building the size/format editions of a design from an existing design or from a brief; or when a reformatted edition has a dead void / letterboxed empty band, drifted or broken margins, off-canvas or clipped elements, mis-scaled decoration, or a stretched / squished layout. Also for animated / video designs: timed blocks, animations, captions, and audio carried into each edition.",
             "mimeType": "text/markdown",
-            "size": 5958
+            "size": 5987
           },
           {
             "uri": "skill://codesign/templates/SKILL.md",
@@ -820,7 +809,7 @@
             "name": "video-thumbnail-template",
             "description": "Use when building a reusable thumbnail template and design guideline for a video channel (YouTube and other 16:9 video platforms) — from a channel link whose latest thumbnails set the style, from one or more example thumbnails or designs, or from scratch; or when making new thumbnails from such a template, one at a time or in a batch.",
             "mimeType": "text/markdown",
-            "size": 9725
+            "size": 9670
           }
         ]
       },
@@ -924,8 +913,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/brand/SKILL.md",
-                "digest": "sha256:22481c56765f00d7954f2a034dcf1aa4a78a4cd0a8d8b9548566abe4bba195c5",
-                "size": 33771
+                "digest": "sha256:5815a5fe6a5c8f1d74deb1efb11f002e9b4c12737e5c01219143374cf099219d",
+                "size": 33828
               },
               {
                 "uri": "skill://codesign/brand/reference/asset-loading.md",
@@ -1066,8 +1055,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/judge/SKILL.md",
-                "digest": "sha256:49eeccfdf7839b5c98b2a6508dbf94eb7c6160b07e126b835c58e798f65a7140",
-                "size": 30130
+                "digest": "sha256:43f47e4228ff350a3a26b4181ec0e4c53ddbd31638660a01a7553cc5ac5ae11d",
+                "size": 30086
               },
               {
                 "uri": "skill://codesign/judge/design-rules.md",
@@ -1125,8 +1114,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/localize/SKILL.md",
-                "digest": "sha256:55790bb3da22f9cd868d3bd35a0f517385883a1a72ed4a414e083f1ca943b3d2",
-                "size": 35014
+                "digest": "sha256:e687d6f62dbedcdab38dd100cf7c3b9c90d46252938579641dc6b27ee5164a8f",
+                "size": 35013
               },
               {
                 "uri": "skill://codesign/localize/reference/arabic.md",
@@ -1234,13 +1223,13 @@
             "resources": [
               {
                 "uri": "skill://codesign/resize/SKILL.md",
-                "digest": "sha256:2fb9599d2e067e70b07baea599f7ca95a53e3cf9c21ea21e102c64a1bd8163da",
-                "size": 5958
+                "digest": "sha256:36c98039f77284af863e452b36546e526ab3a2789948ece9ba07e2c110cf991a",
+                "size": 5987
               },
               {
                 "uri": "skill://codesign/resize/editions.md",
-                "digest": "sha256:24ef1071f3c4727b6a3679d2130b140a1b2516c500f16075200a810f318cc3b8",
-                "size": 2738
+                "digest": "sha256:125312270e4ae2c2acd0f63e5c360244717cecb0ffa496f210d110627d54ea0a",
+                "size": 2724
               },
               {
                 "uri": "skill://codesign/resize/workflow.md",
@@ -1273,8 +1262,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/video-thumbnail-template/SKILL.md",
-                "digest": "sha256:2930ad1cf1e2273b70c6b0e84a749e55d4072e8f09bf7e6288974cd626c38e0b",
-                "size": 9725
+                "digest": "sha256:f7c588a5f3a8ba80b5054b931f5bfec33139fd77398eefccb680faa6d195fc40",
+                "size": 9670
               }
             ]
           }
@@ -1286,13 +1275,13 @@
         "tools": [
           {
             "name": "edit",
-            "description": "Edit the CE.SDK canvas by running JavaScript against the live CreativeEngine. The result becomes the session’s current state.\n\n⚠ BEFORE your first `edit`, read `skill://codesign/api/SKILL.md`, `skill://codesign/judge/SKILL.md` and `skill://codesign/judge/design-rules.md` in one message: the edit-code API and the rules a design is built to. Worked examples, and the lookup for a cryptic error (\"Known engine defects\"), are `skill://codesign/api/recipes.md`.\n\nThere is no `parent` and no revision id: `edit` always continues the design in front of you.\n\nEvery successful edit is kept — the product stores the design after each one, so there is nothing to save.\n\nReturns: the first content part is JSON `{ names?, unlistedNames? }` — the named blocks in the scene, which are exactly the strings `engine.design.findByName(name)` resolves in your NEXT edit. Name what you build and re-find it instead of matching copy. A scene with more names than one result holds lists the first ones the engine finds and counts the rest in `unlistedNames`: read the names you need in your code, e.g. from `getProps(root, { children: true, props: ['name'] })`, and return only those. When the edit changed the scene, the result also ends with a render of the first page it changed — for a still page the same render a `preview` of it gives, including its note on what is too small to read and the call that zooms it — so verify and judge it from this render instead of spending a `preview` call. Use `preview` for the other pages, video frames and another design; set `render: false` to leave the image out of an edit that changes the scene (an edit that changes nothing gets none).\n\n`code` return value: `undefined` or `null` (no message back), `{ type: \"text\", text }`, `{ type: \"image\", data: \"<base64>\", mimeType }`, or an array of those; a string or any other JSON value comes back as its text. A value JSON cannot hold (bytes such as a Blob or a buffer, functions, Map, Set, Promise, also inside an object or array) is not shown: a note says so, and the edit is kept.\n\nEdit code runs with `engine.design`: scene, pages, props, text, variables, spot colours, transitions. An unmarked call written as engine.block/scene/variable/editor/asset/event stops the edit before it runs, with nothing applied, and the result says what to use instead.\n\n`code` scope: `engine.design`, plus `await findText(copy)` / `await findAllText(copy)` (async like every `engine.design` member) for reaching a block by its text. Use them instead of comparing text strings with `===` — the copy on the page routinely carries a trailing space or an NBSP (before a `€`/`%`), which is what makes hand-rolled lookups throw. Matching folds those space variants and trims; a miss lists the copy actually on the page.\n\nDirty-on-throw: if your `code` throws, nothing is checkpointed and the next `edit` reloads the session from its last good state. Do not catch-and-swallow errors that should propagate — let them throw so this safety contract kicks in.",
+            "description": "Edit the CE.SDK canvas by running JavaScript against the live CreativeEngine. The result becomes the design’s current state.\n\n⚠ BEFORE your first `edit`, read `skill://codesign/api/SKILL.md`, `skill://codesign/judge/SKILL.md` and `skill://codesign/judge/design-rules.md` in one message: the edit-code API and the rules a design is built to. Worked examples, and the lookup for a cryptic error (\"Known engine defects\"), are `skill://codesign/api/recipes.md`.\n\nThere is no `parent` and no revision id: `edit` always continues from the current state of `design`.\n\nEvery successful edit is kept — the product stores the design after each one, so there is nothing to save.\n\nReturns: the first content part is JSON `{ names?, unlistedNames? }` — the named blocks in the scene, which are exactly the strings `engine.design.findByName(name)` resolves in your NEXT edit. Name what you build and re-find it instead of matching copy. A scene with more names than one result holds lists the first ones the engine finds and counts the rest in `unlistedNames`: read the names you need in your code, e.g. from `getProps(root, { children: true, props: ['name'] })`, and return only those. When the edit changed the scene, the result also ends with a render of the first page it changed — for a still page the same render a `preview` of it gives, including its note on what is too small to read and the call that zooms it — so verify and judge it from this render instead of spending a `preview` call. Use `preview` for the other pages, video frames and another design; set `render: false` to leave the image out of an edit that changes the scene (an edit that changes nothing gets none).\n\n`code` return value: `undefined` or `null` (no message back), `{ type: \"text\", text }`, `{ type: \"image\", data: \"<base64>\", mimeType }`, or an array of those; a string or any other JSON value comes back as its text. A value JSON cannot hold (bytes such as a Blob or a buffer, functions, Map, Set, Promise, also inside an object or array) is not shown: a note says so, and the edit is kept.\n\nEdit code runs with `engine.design`: scene, pages, props, text, variables, spot colours, transitions. An unmarked call written as engine.block/scene/variable/editor/asset/event stops the edit before it runs, with nothing applied, and the result says what to use instead.\n\n`code` scope: `engine.design`, plus `await findText(copy)` / `await findAllText(copy)` (async like every `engine.design` member) for reaching a block by its text. Use them instead of comparing text strings with `===` — the copy on the page routinely carries a trailing space or an NBSP (before a `€`/`%`), which is what makes hand-rolled lookups throw. Matching folds those space variants and trims; a miss lists the copy actually on the page.\n\nDirty-on-throw: if your `code` throws, nothing is checkpointed and the next `edit` reloads the session from its last good state. Do not catch-and-swallow errors that should propagate — let them throw so this safety contract kicks in.",
             "inputSchema": {
               "type": "object",
               "properties": {
                 "design": {
                   "type": "string",
-                  "description": "The design this call is about: its `uri`, verbatim as `import`, `open` or `designs` gave it. Omitted ⇒ the design you are on. When other agents (subagents) share this connection, always pass it."
+                  "description": "The design this call is about: its `uri`, verbatim as `import` or `designs` gave it."
                 },
                 "code": {
                   "type": "string",
@@ -1312,6 +1301,7 @@
                 }
               },
               "required": [
+                "design",
                 "code"
               ],
               "additionalProperties": false
@@ -1319,13 +1309,13 @@
           },
           {
             "name": "preview",
-            "description": "Render blocks (almost always pages) to inline images so you can see the result.\n\n`blockIds` is a LIST, rendered in the order you give it: `[pageId]` for one page, `[a, b]` for a subset, or OMIT it entirely to preview every page of the design in document order.\n\nThere is nothing to address: this always renders the design you are working on. Its last state is loaded before rendering, so the ids always resolve against the right scene — never against a different design another agent may have loaded on a shared server.\n\nPreview several blocks at once when REVIEWING or capturing a finished design — a whole deck in one call, or just the pages a fix touched. While BUILDING a multi-page design, keep previewing each page right after you build it: batching there does not avoid the bugs, it only delays finding them.\n\nAnimated or video designs (any scene mode): pass `time` (seconds along the timeline of what is rendered — the page, since a block is previewed in place on it; 0 = first frame) to render any frame as a still — use `export format=mp4` for motion. `time` applies to every block in the call, and each timed preview (and every preview of a Video-mode scene) returns `{blockId, time, duration}` JSON alongside its image; `duration` is the scrubbable range.\n\nOutput is always PNG (lossless — thin lines render exactly). EACH block gets the full 0.25 megapixel budget, adjusted to its own aspect ratio — a square page renders 512×512, a 1:4 page 256×1024. There are no size or format knobs, and at most 10 blocks render per call.\n\nTo SEE SMALL TYPE as it is actually set — legal copy, a caption, a label — the simplest zoom is to pass THAT BLOCK'S id: `blockIds: [<textId>]` renders it on its page, framed, with context around it. No coordinates needed.\n\nFor a tighter or arbitrary crop, pass `region`: a rectangle `{x, y, width, height}` with ONE id in `blockIds`. It is measured from the top-left corner of that block's PAGE, in the design's units (the page's own width and height bound it) — the same numbers on page 1 and page 5, and NOT pixels of a preview image you already have. `globalBoundingBox` is in scene coordinates: for a block, subtract its page's `globalBoundingBox` x and y, or pass back the `region` a `preview({ blockIds: [<blockId>] })` reported. A rectangle that runs off the page is trimmed to it, one that misses it is moved onto it, and the result says `clampedToPage`. Every partial render reports the `region` it shows in these coordinates, ready to pass back. The crop is rendered into the same budget, so a smaller rectangle means bigger pixels, and it is never enlarged past the design's own resolution.\n\nPreviewing a block that is NOT a page renders it IN PLACE on its page — background and neighbours included — so you score what is actually on the page. `export` still produces the block alone when you need it with an alpha channel. For native-resolution certainty, `export` the page and open its `httpUrl`.\n\nTo look at an ASSET rather than the design — an image you just generated, one the customer uploaded, or one an asset search returned — pass `uri` instead: the `uri` (or `meta.thumbUri`) an earlier tool result in this session gave you, never one you assembled or found on the web. An image an asset source lists shows as its thumbnail; a stored one too large to show comes back downscaled when this deployment can shrink its format. Nothing is rendered and no design is touched; you simply see the picture.",
+            "description": "Render blocks (almost always pages) to inline images so you can see the result.\n\n`blockIds` is a LIST, rendered in the order you give it: `[pageId]` for one page, `[a, b]` for a subset, or OMIT it entirely to preview every page of the design in document order.\n\n`design` names the design to render. Its last state is loaded before rendering, so the ids always resolve against that design's scene.\n\nPreview several blocks at once when REVIEWING or capturing a finished design — a whole deck in one call, or just the pages a fix touched. While BUILDING a multi-page design, keep previewing each page right after you build it: batching there does not avoid the bugs, it only delays finding them.\n\nAnimated or video designs (any scene mode): pass `time` (seconds along the timeline of what is rendered — the page, since a block is previewed in place on it; 0 = first frame) to render any frame as a still — use `export format=mp4` for motion. `time` applies to every block in the call, and each timed preview (and every preview of a Video-mode scene) returns `{blockId, time, duration}` JSON alongside its image; `duration` is the scrubbable range.\n\nOutput is always PNG (lossless — thin lines render exactly). EACH block gets the full 0.25 megapixel budget, adjusted to its own aspect ratio — a square page renders 512×512, a 1:4 page 256×1024. There are no size or format knobs, and at most 10 blocks render per call.\n\nTo SEE SMALL TYPE as it is actually set — legal copy, a caption, a label — the simplest zoom is to pass THAT BLOCK'S id: `blockIds: [<textId>]` renders it on its page, framed, with context around it. No coordinates needed.\n\nFor a tighter or arbitrary crop, pass `region`: a rectangle `{x, y, width, height}` with ONE id in `blockIds`. It is measured from the top-left corner of that block's PAGE, in the design's units (the page's own width and height bound it) — the same numbers on page 1 and page 5, and NOT pixels of a preview image you already have. `globalBoundingBox` is in scene coordinates: for a block, subtract its page's `globalBoundingBox` x and y, or pass back the `region` a `preview({ blockIds: [<blockId>] })` reported. A rectangle that runs off the page is trimmed to it, one that misses it is moved onto it, and the result says `clampedToPage`. Every partial render reports the `region` it shows in these coordinates, ready to pass back. The crop is rendered into the same budget, so a smaller rectangle means bigger pixels, and it is never enlarged past the design's own resolution.\n\nPreviewing a block that is NOT a page renders it IN PLACE on its page — background and neighbours included — so you score what is actually on the page. `export` still produces the block alone when you need it with an alpha channel. For native-resolution certainty, `export` the page and open its `httpUrl`.\n\nTo look at an ASSET rather than the design — an image you just generated, one the customer uploaded, or one an asset search returned — pass `uri` instead: the `uri` (or `meta.thumbUri`) an earlier tool result in this session gave you, never one you assembled or found on the web. An image an asset source lists shows as its thumbnail; a stored one too large to show comes back downscaled when this deployment can shrink its format. Nothing is rendered and no design is touched; you simply see the picture.",
             "inputSchema": {
               "type": "object",
               "properties": {
                 "design": {
                   "type": "string",
-                  "description": "The design this call is about: its `uri`, verbatim as `import`, `open` or `designs` gave it. Omitted ⇒ the design you are on. When other agents (subagents) share this connection, always pass it."
+                  "description": "The design this call is about: its `uri`, verbatim as `import` or `designs` gave it."
                 },
                 "uri": {
                   "type": "string",
@@ -1380,7 +1370,7 @@
           },
           {
             "name": "import",
-            "description": "Import a design FILE as a NEW design — a CE.SDK `.imgly` design file; a Photoshop (`.psd`/`.psb`), InDesign (`.idml`), PowerPoint (`.pptx`) or PDF file; a Lottie animation (`.json`/`.lottie`), which becomes a one-page video design with editable, keyframed layers; a Figma file (`.fig`), whose first canvas becomes the design, a page for each top-level frame and one more for what lies outside the frames (the warnings name any other canvases); or a plain image or SVG, which becomes a one-page design sized to the image. To make a media file (image/font/video/audio) available for use INSIDE a design instead of becoming one: Use `asset_add` to bring it into the workspace, then apply it inside `edit`.\n\nSource: `{ url }` (http/https), `{ uri }` (a saved design — you get a copy of it — or a file you were given, or a template `asset_search` lists from an installed pack: the new design starts as that template), `{ demo }` (a design bundled with this server — ids: `\"cybernews\"`) or `{ path }` (absolute local file path).\n\nEvery import starts a NEW design, and you work on it from then on: the design you were on is left as it is. To keep working on a saved design itself rather than a copy, use `open` with its `uri`. With only a `title` and no `source` (`import({ title: 'Poster' })`), it starts an empty design: do that for every new design, before you name it or build it.\n\nReturns JSON `{ uri, title, format }` — the new design, saved after every change; to continue it later, `open` this `uri`. Foreign-format imports may add `warnings` (what did not survive — substituted fonts, unsupported features): treat them as your touch-up list — `preview` the pages, then repair with `edit`.",
+            "description": "Import a design FILE as a NEW design — a CE.SDK `.imgly` design file; a Photoshop (`.psd`/`.psb`), InDesign (`.idml`), PowerPoint (`.pptx`) or PDF file; a Lottie animation (`.json`/`.lottie`), which becomes a one-page video design with editable, keyframed layers; a Figma file (`.fig`), whose first canvas becomes the design, a page for each top-level frame and one more for what lies outside the frames (the warnings name any other canvases); or a plain image or SVG, which becomes a one-page design sized to the image. To make a media file (image/font/video/audio) available for use INSIDE a design instead of becoming one: Use `asset_add` to bring it into the workspace, then apply it inside `edit`.\n\nSource: `{ url }` (http/https), `{ uri }` (a saved design — you get a copy of it — or a file you were given, or a template `asset_search` lists from an installed pack: the new design starts as that template), `{ demo }` (a design bundled with this server — ids: `\"cybernews\"`) or `{ path }` (absolute local file path).\n\nEvery import starts a NEW design; every other design is left as it is. To work on a saved design itself rather than a copy, pass its `uri` as `design`. With only a `title` and no `source` (`import({ title: 'Poster' })`), it starts an empty design: do that for every new design, before you name it or build it.\n\nReturns JSON `{ uri, title, format }` — the new design, saved after every change. Pass this `uri` as `design` to every call about it. Foreign-format imports may add `warnings` (what did not survive — substituted fonts, unsupported features): treat them as your touch-up list — `preview` the pages, then repair with `edit`.",
             "inputSchema": {
               "type": "object",
               "properties": {
@@ -1420,31 +1410,14 @@
             }
           },
           {
-            "name": "open",
-            "description": "Work on a saved design itself: every later edit is saved into it. Pass the `uri` an `import` or `designs` gave you, verbatim. To start from a copy instead, `import` its `uri`. Returns `{ uri, title }`.",
-            "inputSchema": {
-              "type": "object",
-              "properties": {
-                "uri": {
-                  "type": "string",
-                  "description": "The design to work on."
-                }
-              },
-              "required": [
-                "uri"
-              ],
-              "additionalProperties": false
-            }
-          },
-          {
             "name": "export",
-            "description": "Export the design you are working on — `format` picks the deliverable: `pdf` (print PDF), `png`/`jpeg`/`webp` (image), `svg` (vector SVG), `pdfx` (print-ready PDF/X), `html` (responsive HTML5), `idml` (Adobe InDesign), `psd` (layered PSD), `fig` (Figma), `mp4` (video), `wav`/`m4a` (audio), `imgly` (editable design file). Renders `blockId` — or the whole document when `blockId` is omitted; `mp4`/`wav`/`m4a`/`html`/`psd` render one page: pass its id as `blockId`, or omit it on a one-page design.\n\nYour edits are saved to the design as you make them (the viewer shows it), so there is nothing to save: every format is a copy for the person — a pdf to print, a png to post, `imgly` the editable design file with its images.\n\nReturns JSON `{ uri, httpUrl, bytes, format }` (plus `path` when you pass `outPath`). `uri` is the durable handle — treat it as opaque and pass it back verbatim where a URI is wanted. `httpUrl` is a fetch link tied to this process — fetch it to download the bytes to disk, or hand it to the user.\n\n`outPath` (optional, absolute path including the filename): ALSO write the artifact to that local path — the workspace copy is still written, and the response then carries `path`. Use it when the file is wanted on disk, and always when your environment cannot fetch localhost URLs (sandboxed harnesses, e.g. Claude Cowork — target your session's outputs folder there).\n\n`format=svg` is the engine's vector export: text is outlined into paths (renders identically everywhere, but is not editable text in the SVG), and raster images are embedded in the file at source resolution — an SVG of a photo-heavy design can be much larger than its source images.\n\n`format=imgly` writes a portable, self-contained `.imgly` design file (scene + all asset bytes bundled) — the inverse of `import`, and the only format that stays editable: a copy to move, back up or send. Export it only when the person asks for the design file: the design is already saved. Whole-design only: `blockId` is not accepted. Because the archive inlines every referenced asset it is the heaviest call this server makes, and it REFUSES rather than ship a design whose fonts or images could not be loaded — retry it, do not ignore it.\n\n`format=pdfx` runs the print PDF through a PDF/X conversion: CMYK with an embedded ICC profile and PDF/X conformance markers, ready for a print shop. Tune it via the optional `pdfx` object — conformance standard (X-4 default / X-3 / X-1a), output profile (fogra39/gracol/srgb/custom), transparency flattening and its resolution, OutputIntent metadata. srgb is never PDF/X compliant. The result carries `warnings` when the file breaks its standard (each names the fix): relay them or re-export before calling the file print-ready. CMYK and spot colours, bleed and the print checklist: `skill://codesign/formats/print.md`.\n\n`format=html` renders ONE page (`blockId`, as above) to responsive HTML5. Default is a single self-contained `.html` (assets inlined; animated designs get a CDN GSAP player injected so the file plays as-is); `html: { assets: \"external\" }` delivers html + separate image/font files as one `.zip`.\n\n`format=mp4` renders the authored timeline of one page (`blockId`, as above) to an H.264 `mp4` (`codec: 'hevc'` for H.265, where this host encodes it); duration comes from the scene, resolution from the page or `width`/`height`, which scale the video and leave the design as it is; frame rate is `fps` (default 30). Requires the native engine (the default). Long encodes report MCP progress notifications when the client sends a progressToken. The result also carries `duration` (seconds of video) and `audioDuration` (seconds of audio; absent when the mp4 has no audio track), both read from the encoded file — no need to probe it.\n\n`format=wav` / `format=m4a` renders the audio mix of one page (`blockId`, as above): every audio block and video-fill audio on it, over the page duration. `wav` is 48 kHz stereo 16-bit PCM, `m4a` is AAC (Opus where the engine has no AAC encoder). The result carries `duration` (seconds, read from the encoded file). To get one clip alone, export while it is the only audio on the page. Every clip sounds over exactly its own window (within a few ms), whatever its start and trim. `m4a` as a whole may sit ~35 ms late from AAC encoder priming, as in the mp4.",
+            "description": "Export `design` — `format` picks the deliverable: `pdf` (print PDF), `png`/`jpeg`/`webp` (image), `svg` (vector SVG), `pdfx` (print-ready PDF/X), `html` (responsive HTML5), `idml` (Adobe InDesign), `psd` (layered PSD), `fig` (Figma), `mp4` (video), `wav`/`m4a` (audio), `imgly` (editable design file). Renders `blockId` — or the whole document when `blockId` is omitted; `mp4`/`wav`/`m4a`/`html`/`psd` render one page: pass its id as `blockId`, or omit it on a one-page design.\n\nYour edits are saved to the design as you make them (the viewer shows it), so there is nothing to save: every format is a copy for the person — a pdf to print, a png to post, `imgly` the editable design file with its images.\n\nReturns JSON `{ uri, httpUrl, bytes, format }` (plus `path` when you pass `outPath`). `uri` is the durable handle — treat it as opaque and pass it back verbatim where a URI is wanted. `httpUrl` is a fetch link tied to this process — fetch it to download the bytes to disk, or hand it to the user.\n\n`outPath` (optional, absolute path including the filename): ALSO write the artifact to that local path — the workspace copy is still written, and the response then carries `path`. Use it when the file is wanted on disk, and always when your environment cannot fetch localhost URLs (sandboxed harnesses, e.g. Claude Cowork — target your session's outputs folder there).\n\n`format=svg` is the engine's vector export: text is outlined into paths (renders identically everywhere, but is not editable text in the SVG), and raster images are embedded in the file at source resolution — an SVG of a photo-heavy design can be much larger than its source images.\n\n`format=imgly` writes a portable, self-contained `.imgly` design file (scene + all asset bytes bundled) — the inverse of `import`, and the only format that stays editable: a copy to move, back up or send. Export it only when the person asks for the design file: the design is already saved. Whole-design only: `blockId` is not accepted. Because the archive inlines every referenced asset it is the heaviest call this server makes, and it REFUSES rather than ship a design whose fonts or images could not be loaded — retry it, do not ignore it.\n\n`format=pdfx` runs the print PDF through a PDF/X conversion: CMYK with an embedded ICC profile and PDF/X conformance markers, ready for a print shop. Tune it via the optional `pdfx` object — conformance standard (X-4 default / X-3 / X-1a), output profile (fogra39/gracol/srgb/custom), transparency flattening and its resolution, OutputIntent metadata. srgb is never PDF/X compliant. The result carries `warnings` when the file breaks its standard (each names the fix): relay them or re-export before calling the file print-ready. CMYK and spot colours, bleed and the print checklist: `skill://codesign/formats/print.md`.\n\n`format=html` renders ONE page (`blockId`, as above) to responsive HTML5. Default is a single self-contained `.html` (assets inlined; animated designs get a CDN GSAP player injected so the file plays as-is); `html: { assets: \"external\" }` delivers html + separate image/font files as one `.zip`.\n\n`format=mp4` renders the authored timeline of one page (`blockId`, as above) to an H.264 `mp4` (`codec: 'hevc'` for H.265, where this host encodes it); duration comes from the scene, resolution from the page or `width`/`height`, which scale the video and leave the design as it is; frame rate is `fps` (default 30). Requires the native engine (the default). Long encodes report MCP progress notifications when the client sends a progressToken. The result also carries `duration` (seconds of video) and `audioDuration` (seconds of audio; absent when the mp4 has no audio track), both read from the encoded file — no need to probe it.\n\n`format=wav` / `format=m4a` renders the audio mix of one page (`blockId`, as above): every audio block and video-fill audio on it, over the page duration. `wav` is 48 kHz stereo 16-bit PCM, `m4a` is AAC (Opus where the engine has no AAC encoder). The result carries `duration` (seconds, read from the encoded file). To get one clip alone, export while it is the only audio on the page. Every clip sounds over exactly its own window (within a few ms), whatever its start and trim. `m4a` as a whole may sit ~35 ms late from AAC encoder priming, as in the mp4.",
             "inputSchema": {
               "type": "object",
               "properties": {
                 "design": {
                   "type": "string",
-                  "description": "The design this call is about: its `uri`, verbatim as `import`, `open` or `designs` gave it. Omitted ⇒ the design you are on. When other agents (subagents) share this connection, always pass it."
+                  "description": "The design this call is about: its `uri`, verbatim as `import` or `designs` gave it."
                 },
                 "format": {
                   "type": "string",
@@ -1589,6 +1562,7 @@
                 }
               },
               "required": [
+                "design",
                 "format"
               ],
               "additionalProperties": false
@@ -1596,7 +1570,7 @@
           },
           {
             "name": "designs",
-            "description": "The saved designs you can `open` or `import` a copy of, newest first, a page at a time. The one you are working on is marked `current`. A row marked `unsaved` is work an earlier session left before it was saved: `open` it to continue.",
+            "description": "The saved designs, newest first, a page at a time: pass one's `uri` as `design` to work on it, or `import` it for a copy. A row marked `unsaved` is work an earlier session left before it was saved: pass its `uri` as `design` to continue it.",
             "inputSchema": {
               "type": "object",
               "properties": {
@@ -1619,13 +1593,13 @@
           },
           {
             "name": "scorecard",
-            "description": "Record the verdict of a judge loop you have COMPLETED for the design you are working on — the final step of the `judge` skill. Recording is a claim about work already done: never call this without having scored the axes against actual `preview` renders of the design in its current state.\n\n`verdict: 'pass'` — every applicable axis scored ≥ 8; the design may be delivered. `verdict: 'fail'` — you are stopping with an axis below 8 (e.g. the user cut remediation short); the failure stays on record.\n\nThere is no `revision`: the verdict covers the session as it stands when you record it, and ANY later `edit` or `import` clears it — so judge last, and re-judge after every further change. `export` checks it: delivering or saving a design the latest verdict does not cover adds a reminder to its result.",
+            "description": "Record the verdict of a judge loop you have COMPLETED for `design` — the final step of the `judge` skill. Recording is a claim about work already done: never call this without having scored the axes against actual `preview` renders of the design in its current state.\n\n`verdict: 'pass'` — every applicable axis scored ≥ 8; the design may be delivered. `verdict: 'fail'` — you are stopping with an axis below 8 (e.g. the user cut remediation short); the failure stays on record.\n\nThere is no `revision`: the verdict covers the session as it stands when you record it, and ANY later `edit` or `import` clears it — so judge last, and re-judge after every further change. `export` checks it: delivering or saving a design the latest verdict does not cover adds a reminder to its result.",
             "inputSchema": {
               "type": "object",
               "properties": {
                 "design": {
                   "type": "string",
-                  "description": "The design this call is about: its `uri`, verbatim as `import`, `open` or `designs` gave it. Omitted ⇒ the design you are on. When other agents (subagents) share this connection, always pass it."
+                  "description": "The design this call is about: its `uri`, verbatim as `import` or `designs` gave it."
                 },
                 "verdict": {
                   "type": "string",
@@ -1637,6 +1611,7 @@
                 }
               },
               "required": [
+                "design",
                 "verdict"
               ],
               "additionalProperties": false
@@ -1647,24 +1622,21 @@
           },
           {
             "name": "rename",
-            "description": "Give a design its title — the name `designs` lists it by.\n\nWithout `uri`, renames the design you are working on: if it is saved already, it is renamed now, and otherwise its first change saves it under the title. With `uri` (from `designs` or `import`), renames that saved design.\n\nReturns JSON `{ uri, title, previousTitle }`, or `{ title }` while the design has no change saved yet. Nothing in the design changes.",
+            "description": "Give a design its title — the name `designs` lists it by.\n\nRenames `design` now; a design with no change saved yet is saved under the title at its first change.\n\nReturns JSON `{ uri, title, previousTitle }`, or `{ title }` while the design has no change saved yet. Nothing in the design changes.",
             "inputSchema": {
               "type": "object",
               "properties": {
-                "design": {
-                  "type": "string",
-                  "description": "The design this call is about: its `uri`, verbatim as `import`, `open` or `designs` gave it. Omitted ⇒ the design you are on. When other agents (subagents) share this connection, always pass it."
-                },
                 "title": {
                   "type": "string",
                   "description": "The new title."
                 },
-                "uri": {
+                "design": {
                   "type": "string",
-                  "description": "A saved design to rename. Omit it to rename the design you are working on."
+                  "description": "The design this call is about: its `uri`, verbatim as `import` or `designs` gave it."
                 }
               },
               "required": [
+                "design",
                 "title"
               ],
               "additionalProperties": false
@@ -1678,7 +1650,7 @@
               "properties": {
                 "design": {
                   "type": "string",
-                  "description": "The design this call is about: its `uri`, verbatim as `import`, `open` or `designs` gave it. Omitted ⇒ the design you are on. When other agents (subagents) share this connection, always pass it."
+                  "description": "The design this call is about: its `uri`, verbatim as `import` or `designs` gave it."
                 },
                 "items": {
                   "type": "array",
@@ -1716,10 +1688,14 @@
           },
           {
             "name": "view",
-            "description": "Get a URL the human can open to view and edit the design you are working on in CE.SDK. Returns the design's stable URL — it follows every change, so print it ONCE and don't re-emit a fresh URL every turn. The page is a full editor; when the human clicks 'Save', their edits land in the same design file. A new design is viewable after its first change. The editor opens in the mode the human last chose for this design, else 'motion' (timeline) when the design has animation, video, audio or timed blocks and 'design' otherwise; pass `mode` to force one. The human can change the design there and save it: your next call says so, and you `preview` their version before you continue.",
+            "description": "Get a URL the human can open to view and edit `design` in CE.SDK. Returns the design's stable URL — it follows every change, so print it ONCE and don't re-emit a fresh URL every turn. The page is a full editor; when the human clicks 'Save', their edits land in the same design file. A new design is viewable after its first change. The editor opens in the mode the human last chose for this design, else 'motion' (timeline) when the design has animation, video, audio or timed blocks and 'design' otherwise; pass `mode` to force one. The human can change the design there and save it: your next call says so, and you `preview` their version before you continue.",
             "inputSchema": {
               "type": "object",
               "properties": {
+                "design": {
+                  "type": "string",
+                  "description": "The design this call is about: its `uri`, verbatim as `import` or `designs` gave it."
+                },
                 "mode": {
                   "type": "string",
                   "enum": [
@@ -1729,7 +1705,9 @@
                   "description": "Editor mode to open in: 'motion' shows the timeline and clip tools, 'design' the still-design editor."
                 }
               },
-              "required": [],
+              "required": [
+                "design"
+              ],
               "additionalProperties": false
             },
             "annotations": {
@@ -1955,7 +1933,7 @@
             "name": "brand",
             "description": "Use when applying a brand kit / brand style to an existing CoDesign / CE.SDK design — a rules-governed restyle (recolor + refont + logo + treatment by role), not a free-form style change; when a restyled design reads off-brand (free-chosen colors, wrong accent, a second colour used as structure, a coloured button the brand forbids, a headline set in a weight the brand bans, a flat bordered card, or the wrong / recoloured / redrawn logo); when loading a brand's fonts, wordmark SVG, or signature device into a scene; or when turning an external brand (a guidelines PDF, a website / URL, a Figma file, or a raw asset dump) into a reusable brand kit.",
             "mimeType": "text/markdown",
-            "size": 33771
+            "size": 33828
           },
           {
             "uri": "skill://codesign/create/SKILL.md",
@@ -1976,7 +1954,7 @@
             "name": "judge",
             "description": "The quality gate and the rules every design is built to. Read it, with its design-rules.md, before the first `edit` of any design: the rules are what you build to, and the gate is the mandatory step before reporting a design done. Also when the user asks for a design review, score, audit, or QA, or when a design needs remediation after a failed review. The axes, the gate, the scorecard format and the remediation loop are defined in this skill's body — do not judge from memory of this description.",
             "mimeType": "text/markdown",
-            "size": 30130
+            "size": 30086
           },
           {
             "uri": "skill://codesign/launch-video/SKILL.md",
@@ -1997,7 +1975,7 @@
             "name": "localize",
             "description": "Use when creating or fixing translated / localized variants of an existing CoDesign / CE.SDK design (e.g. de/ja/ru/ar editions); when a localized edition's text blocks or decorative elements have drifted, re-centered, or resized away from the source layout; when translated copy is tofu, overflowing, mis-tracked, or the wrong font after a language swap; or when loading a non-Latin script (Cyrillic / CJK / Arabic RTL / Vietnamese) font into a scene. Also for animated / video designs: longer holds, re-timed reveals, a new voice-over and captions per language.",
             "mimeType": "text/markdown",
-            "size": 35014
+            "size": 35013
           },
           {
             "uri": "skill://codesign/models/SKILL.md",
@@ -2018,7 +1996,7 @@
             "name": "resize",
             "description": "Use when resizing or reformatting a CoDesign / CE.SDK design to a new size or aspect ratio (ig-post ↔ ig-square ↔ ig-story ↔ widescreen, or a custom W×H); when building the size/format editions of a design from an existing design or from a brief; or when a reformatted edition has a dead void / letterboxed empty band, drifted or broken margins, off-canvas or clipped elements, mis-scaled decoration, or a stretched / squished layout. Also for animated / video designs: timed blocks, animations, captions, and audio carried into each edition.",
             "mimeType": "text/markdown",
-            "size": 5958
+            "size": 5987
           },
           {
             "uri": "skill://codesign/templates/SKILL.md",
@@ -2032,7 +2010,7 @@
             "name": "video-thumbnail-template",
             "description": "Use when building a reusable thumbnail template and design guideline for a video channel (YouTube and other 16:9 video platforms) — from a channel link whose latest thumbnails set the style, from one or more example thumbnails or designs, or from scratch; or when making new thumbnails from such a template, one at a time or in a batch.",
             "mimeType": "text/markdown",
-            "size": 9725
+            "size": 9670
           }
         ]
       },
@@ -2136,8 +2114,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/brand/SKILL.md",
-                "digest": "sha256:22481c56765f00d7954f2a034dcf1aa4a78a4cd0a8d8b9548566abe4bba195c5",
-                "size": 33771
+                "digest": "sha256:5815a5fe6a5c8f1d74deb1efb11f002e9b4c12737e5c01219143374cf099219d",
+                "size": 33828
               },
               {
                 "uri": "skill://codesign/brand/reference/asset-loading.md",
@@ -2278,8 +2256,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/judge/SKILL.md",
-                "digest": "sha256:49eeccfdf7839b5c98b2a6508dbf94eb7c6160b07e126b835c58e798f65a7140",
-                "size": 30130
+                "digest": "sha256:43f47e4228ff350a3a26b4181ec0e4c53ddbd31638660a01a7553cc5ac5ae11d",
+                "size": 30086
               },
               {
                 "uri": "skill://codesign/judge/design-rules.md",
@@ -2337,8 +2315,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/localize/SKILL.md",
-                "digest": "sha256:55790bb3da22f9cd868d3bd35a0f517385883a1a72ed4a414e083f1ca943b3d2",
-                "size": 35014
+                "digest": "sha256:e687d6f62dbedcdab38dd100cf7c3b9c90d46252938579641dc6b27ee5164a8f",
+                "size": 35013
               },
               {
                 "uri": "skill://codesign/localize/reference/arabic.md",
@@ -2446,13 +2424,13 @@
             "resources": [
               {
                 "uri": "skill://codesign/resize/SKILL.md",
-                "digest": "sha256:2fb9599d2e067e70b07baea599f7ca95a53e3cf9c21ea21e102c64a1bd8163da",
-                "size": 5958
+                "digest": "sha256:36c98039f77284af863e452b36546e526ab3a2789948ece9ba07e2c110cf991a",
+                "size": 5987
               },
               {
                 "uri": "skill://codesign/resize/editions.md",
-                "digest": "sha256:24ef1071f3c4727b6a3679d2130b140a1b2516c500f16075200a810f318cc3b8",
-                "size": 2738
+                "digest": "sha256:125312270e4ae2c2acd0f63e5c360244717cecb0ffa496f210d110627d54ea0a",
+                "size": 2724
               },
               {
                 "uri": "skill://codesign/resize/workflow.md",
@@ -2485,8 +2463,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/video-thumbnail-template/SKILL.md",
-                "digest": "sha256:2930ad1cf1e2273b70c6b0e84a749e55d4072e8f09bf7e6288974cd626c38e0b",
-                "size": 9725
+                "digest": "sha256:f7c588a5f3a8ba80b5054b931f5bfec33139fd77398eefccb680faa6d195fc40",
+                "size": 9670
               }
             ]
           }

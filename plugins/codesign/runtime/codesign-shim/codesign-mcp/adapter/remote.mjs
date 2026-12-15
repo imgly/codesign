@@ -62,6 +62,7 @@ async function connectRemote(opts) {
 		...opts.chatClientKind !== void 0 ? { chatClientKind: opts.chatClientKind } : {},
 		...opts.chatHarness !== void 0 ? { chatHarness: opts.chatHarness } : {},
 		...opts.oneShot === true ? { oneShot: true } : {},
+		...opts.designPerCall === true ? { designPerCall: true } : {},
 		...rejoin !== void 0 ? { session: rejoin } : opts.attach !== void 0 ? { attach: opts.attach } : {}
 	}, { timeoutMs: CHANNEL_OPEN_MS });
 	const connect = async (retry = false) => {

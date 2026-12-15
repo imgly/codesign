@@ -65,7 +65,9 @@ function readSnapshot() {
 /** Before the install: the lists from the snapshot; a call waits for the install, then everything goes through the router. */
 function snapshotChannel(snapshot, client, opts) {
 	let live;
+	let liveOpened;
 	let connecting;
+	let closed = false;
 	const progress = /* @__PURE__ */ new Set();
 	const toolsChanged = /* @__PURE__ */ new Set();
 	const designChanged = /* @__PURE__ */ new Set();
@@ -80,6 +82,8 @@ function snapshotChannel(snapshot, client, opts) {
 			throw err;
 		});
 		startFailure = void 0;
+		if (closed) opened.link.close();
+		liveOpened = opened;
 		live = opened.link;
 		opened.link.onProgress((p) => {
 			for (const listener of progress) listener(p);
@@ -141,32 +145,52 @@ function snapshotChannel(snapshot, client, opts) {
 		}
 	};
 	ready().catch(() => void 0);
-	return {
-		link: {
-			request: (async (method, params) => {
-				if (live !== void 0) return live.request(method, params);
-				switch (method) {
-					case "tools.list": return { tools: snapshot.toolsFor[client.name ?? ""] ?? snapshot.tools };
-					case "instructions": return { text: snapshot.instructions };
-					case "skills.list": return { skills: snapshot.skills };
-					case "prompts.list": return { prompts: snapshot.prompts };
-					case "tools.cancel":
-						waiting.get(String(params.call))?.();
-						return {};
-					case "tools.call": return waitAndCall(params);
-					default: return (await ready()).request(method, params);
-				}
-			}),
-			onProgress(listener) {
-				progress.add(listener);
-				return () => progress.delete(listener);
-			},
-			onToolsChanged: (listener) => void toolsChanged.add(listener),
-			onDesignChanged: (listener) => void designChanged.add(listener),
-			close: () => live?.close()
+	const link = {
+		request: (async (method, params) => {
+			if (live !== void 0) return live.request(method, params);
+			switch (method) {
+				case "tools.list": return { tools: snapshot.toolsFor[client.name ?? ""] ?? snapshot.tools };
+				case "instructions": return { text: snapshot.instructions };
+				case "skills.list": return { skills: snapshot.skills };
+				case "prompts.list": return { prompts: snapshot.prompts };
+				case "tools.cancel":
+					waiting.get(String(params.call))?.();
+					return {};
+				case "tools.call": return waitAndCall(params);
+				default: return (await ready()).request(method, params);
+			}
+		}),
+		onProgress(listener) {
+			progress.add(listener);
+			return () => progress.delete(listener);
 		},
+		onToolsChanged: (listener) => void toolsChanged.add(listener),
+		onDesignChanged: (listener) => void designChanged.add(listener),
+		close: () => {
+			closed = true;
+			live?.close();
+		}
+	};
+	return {
+		link,
 		instructions: snapshot.instructions,
-		version: snapshot.runtime
+		version: snapshot.runtime,
+		designs: (onLink) => {
+			let routed;
+			const live = () => routed ??= liveOpened?.designs?.(onLink);
+			return {
+				main: () => ({
+					request: (method, params) => (live()?.main() ?? link).request(method, params),
+					onProgress: (listener) => (live()?.main() ?? link).onProgress(listener)
+				}),
+				use: async (name, args) => live()?.use(name, args) ?? {
+					link,
+					done: () => void 0
+				},
+				drop: (design, refused) => live()?.drop(design, refused),
+				close: () => (live() ?? link).close()
+			};
+		}
 	};
 }
 async function runMcp(env = process.env) {
@@ -469,4 +493,4 @@ if (process.argv[1] !== void 0 && realpathSync(fileURLToPath(import.meta.url)) =
 }
 
 //#endregion
-export { cliCommand, ensureDaemon, ensureInstalled, ensureSeed, installRetryMs, nodeTooOld, progressEveryMs, runBootstrap, runMcp };
+export { cliCommand, ensureDaemon, ensureInstalled, ensureSeed, installRetryMs, nodeTooOld, progressEveryMs, runBootstrap, runMcp, snapshotChannel };
