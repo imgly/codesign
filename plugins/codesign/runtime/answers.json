@@ -1,5 +1,5 @@
 {
-  "runtime": "0.9.1-next.20261217101258.g0fc5fe7",
+  "runtime": "0.9.1-next.20261217123744.g0ef3ac4",
   "protocolVersions": [
     "2025-11-25",
     "2025-06-18",
@@ -25,7 +25,7 @@
     },
     "serverInfo": {
       "name": "codesign",
-      "version": "0.9.1-next.20261217101258.g0fc5fe7",
+      "version": "0.9.1-next.20261217123744.g0ef3ac4",
       "websiteUrl": "https://codesign.co",
       "icons": [
         {
@@ -906,8 +906,8 @@
               },
               {
                 "uri": "skill://codesign/api/video.md",
-                "digest": "sha256:9957d5b944e7d9862b6c54c0533bb731b1b6652eb1d4ca11d283515ca035516e",
-                "size": 20145
+                "digest": "sha256:50429dffbd8c34787e27b68659ea7bfc546a67ed9fd5062deff1bb91640fdd61",
+                "size": 20113
               }
             ]
           },
@@ -2172,8 +2172,8 @@
               },
               {
                 "uri": "skill://codesign/api/video.md",
-                "digest": "sha256:9957d5b944e7d9862b6c54c0533bb731b1b6652eb1d4ca11d283515ca035516e",
-                "size": 20145
+                "digest": "sha256:50429dffbd8c34787e27b68659ea7bfc546a67ed9fd5062deff1bb91640fdd61",
+                "size": 20113
               }
             ]
           },
