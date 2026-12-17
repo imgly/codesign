@@ -1,5 +1,5 @@
 {
-  "runtime": "0.9.1-next.20261217093401.g2b02fac",
+  "runtime": "0.9.1-next.20261217101258.g0fc5fe7",
   "protocolVersions": [
     "2025-11-25",
     "2025-06-18",
@@ -25,7 +25,7 @@
     },
     "serverInfo": {
       "name": "codesign",
-      "version": "0.9.1-next.20261217093401.g2b02fac",
+      "version": "0.9.1-next.20261217101258.g0fc5fe7",
       "websiteUrl": "https://codesign.co",
       "icons": [
         {
@@ -46,7 +46,7 @@
         }
       ]
     },
-    "instructions": "**IMG.LY CoDesign** MCP server: design with a CE.SDK engine. Tool names here are bare (`edit`): call the prefixed name in your tool list (e.g. `mcp__codesign__edit`); `Edit` is your host's file editor. Skills: the installed skill of that name, else its `skill://codesign/<name>/SKILL.md` resource.\n\n**Before your first `edit`**, read in ONE message, in parallel: `skill://codesign/api/SKILL.md`, `skill://codesign/judge/SKILL.md` and `skill://codesign/judge/design-rules.md`; for a new design also `skill://codesign/create/SKILL.md`. Never guess an engine method or prop.\n\n**The loop, for every canvas change:**\n1. **Brief.** Derive what the request answers. If two or more of topic, audience, visual direction, brand and format are open (a supplied brand kit, reference or earlier design counts as stated), ask ONE round of options plus `Decide automatically` before the first `edit`, also when told to work through without stopping. Never invent the user's values (brand colours, fonts, a locale's wording): `skill://codesign/create/intake.md`.\n   Register the brief's acceptance items with `checklist({ items })` first.\n2. **Build one complete page per `edit`**, page 1 first; name blocks and find them with `findByName`. A new design is scene first: `create({ type: 'scene', children: [page] })`; a later scene replaces the design and every block built before it. Change an existing design, a copy included, in place: resize its pages and move, restyle or rewrite their blocks; never delete its pages to build them again.\n3. **Look** at the render each changing `edit` returns (`preview` for more). Edit again only for an objective bug (overflow, overlap, missing glyphs); polish waits for the judge.\n4. **Judge** with the `judge` loop; fix each axis below 8 in place, never by rebuilding. Never report an unjudged design as done; record the pass with `scorecard({ verdict: 'pass' })` (a later `edit` or `import` clears it).\n5. **Reply.** Every change is saved to the design as you make it; there is nothing to save. Report its `uri` and `export` a file when the brief asks.\n   `import({ title })` starts a design and returns its `uri`: pass it as `design` on every call about it; `import` a copy for another edition (a locale, a format).\n\nAny design can become a video: add timed content to the scene you have, never rebuild it; read `skill://codesign/api/video.md` first.\n\n**Design must-haves:**\n- Use the brief's copy verbatim; where it gives none, write copy that is generic but true. Never invent a name, price, date, place, product or claim.\n- Fill the format: margins 8–12 % of the shortest side, no dead bands.\n- Legible sizes. Screen: body ≥ 16 px and ≥ 1.5 % of the page height, captions ≥ 12 px, nothing below 11 px. Print: body 9–12 pt, captions ≥ 7 pt, nothing below 5 pt.\n- No widows or orphans in headings and short blocks.\n- Text padded inside its container; nothing crowds, overlaps or leaves the page.\n- One alignment grid; repeated items built identically.\n- Text contrast ≥ 4.5:1 on its actual background.\n- Template slots stay editable (`editor/select` plus `text/edit` or `fill/change`).\n\n**Speak the user's language** in everything they read. The design's own text follows the brief, else that language (say so); changing it is the `localize` skill, on request. Never translate ids, tool names, typed values or URLs, and translate a chip's label, never its value.\n\nSkills: `api` and `judge` first (above); as the brief needs, `create` `animate` `brand` `resize` `auto-layout` `depth` `localize` `layerize` `formats` `templates` `onboard` `video-thumbnail-template` `launch-video`. Read `models` before any `asset_generate` call."
+    "instructions": "**IMG.LY CoDesign** MCP server: design with a CE.SDK engine. Tool names here are bare (`edit`): call the prefixed name in your tool list (e.g. `mcp__codesign__edit`); `Edit` is your host's file editor. Skills: the installed skill of that name, else its `skill://codesign/<name>/SKILL.md` resource.\n\n**Before your first `edit`**, read in ONE message, in parallel: `skill://codesign/api/SKILL.md`, `skill://codesign/judge/SKILL.md` and `skill://codesign/judge/design-rules.md`; for a new design also `skill://codesign/create/SKILL.md`. Never guess an engine method or prop.\n\n**The loop, for every canvas change:**\n1. **Brief.** Derive what the request answers. If two or more of topic, audience, visual direction, brand and format are open (a supplied brand kit, reference or earlier design counts as stated), ask ONE round of options plus `Decide automatically` before the first `edit`, also when told to work through without stopping. Never invent the user's values (brand colours, fonts, a locale's wording): `skill://codesign/create/intake.md`.\n   Register the brief's acceptance items with `checklist({ design, items })` right after `import({ title })`.\n2. **Build one complete page per `edit`**, page 1 first; name blocks and find them with `findByName`. A new design is scene first: `create({ type: 'scene', children: [page] })`; a later scene replaces the design and every block built before it. Change an existing design, a copy included, in place: resize its pages and move, restyle or rewrite their blocks; never delete its pages to build them again.\n3. **Look** at the render each changing `edit` returns (`preview` for more). Edit again only for an objective bug (overflow, overlap, missing glyphs); polish waits for the judge.\n4. **Judge** with the `judge` loop; fix each axis below 8 in place, never by rebuilding. Never report an unjudged design as done; record the pass with `scorecard({ verdict: 'pass' })` (a later `edit` or `import` clears it).\n5. **Reply.** Every change is saved to the design as you make it; there is nothing to save. Report its `uri` and `export` a file when the brief asks.\n   `import({ title })` starts a design and returns its `uri`: pass it as `design` on every call about it; `import` a copy for another edition (a locale, a format).\n\nAny design can become a video: add timed content to the scene you have, never rebuild it; read `skill://codesign/api/video.md` first.\n\n**Design must-haves:**\n- Use the brief's copy verbatim; where it gives none, write copy that is generic but true. Never invent a name, price, date, place, product or claim.\n- Fill the format: margins 8–12 % of the shortest side, no dead bands.\n- Legible sizes. Screen: body ≥ 16 px and ≥ 1.5 % of the page height, captions ≥ 12 px, nothing below 11 px. Print: body 9–12 pt, captions ≥ 7 pt, nothing below 5 pt.\n- No widows or orphans in headings and short blocks.\n- Text padded inside its container; nothing crowds, overlaps or leaves the page.\n- One alignment grid; repeated items built identically.\n- Text contrast ≥ 4.5:1 on its actual background.\n- Template slots stay editable (`editor/select` plus `text/edit` or `fill/change`).\n\n**Speak the user's language** in everything they read. The design's own text follows the brief, else that language (say so); changing it is the `localize` skill, on request. Never translate ids, tool names, typed values or URLs, and translate a chip's label, never its value.\n\nSkills: `api` and `judge` first (above); as the brief needs, `create` `animate` `brand` `resize` `auto-layout` `depth` `localize` `layerize` `formats` `templates` `onboard` `video-thumbnail-template` `launch-video`. Read `models` before any `asset_generate` call."
   },
   "lists": {
     "": {
@@ -88,13 +88,13 @@
           },
           {
             "name": "preview",
-            "description": "Render blocks (almost always pages) to inline images so you can see the result.\n\n`blockIds` is a LIST, rendered in the order you give it: `[pageId]` for one page, `[a, b]` for a subset, or OMIT it entirely to preview every page of the design in document order.\n\n`design` names the design to render. Its last state is loaded before rendering, so the ids always resolve against that design's scene.\n\nPreview several blocks at once when REVIEWING or capturing a finished design — a whole deck in one call, or just the pages a fix touched. While BUILDING a multi-page design, keep previewing each page right after you build it: batching there does not avoid the bugs, it only delays finding them.\n\nAnimated or video designs (any scene mode): pass `time` (seconds along the timeline of what is rendered — the page, since a block is previewed in place on it; 0 = first frame) to render any frame as a still — use `export format=mp4` for motion. `time` applies to every block in the call, and each timed preview (and every preview of a Video-mode scene) returns `{blockId, time, duration}` JSON alongside its image; `duration` is the scrubbable range.\n\nOutput is always PNG (lossless — thin lines render exactly). EACH block gets the full 0.25 megapixel budget, adjusted to its own aspect ratio — a square page renders 512×512, a 1:4 page 256×1024. There are no size or format knobs, and at most 10 blocks render per call.\n\nTo SEE SMALL TYPE as it is actually set — legal copy, a caption, a label — the simplest zoom is to pass THAT BLOCK'S id: `blockIds: [<textId>]` renders it on its page, framed, with context around it. No coordinates needed.\n\nFor a tighter or arbitrary crop, pass `region`: a rectangle `{x, y, width, height}` with ONE id in `blockIds`. It is measured from the top-left corner of that block's PAGE, in the design's units (the page's own width and height bound it) — the same numbers on page 1 and page 5, and NOT pixels of a preview image you already have. `globalBoundingBox` is in scene coordinates: for a block, subtract its page's `globalBoundingBox` x and y, or pass back the `region` a `preview({ blockIds: [<blockId>] })` reported. A rectangle that runs off the page is trimmed to it, one that misses it is moved onto it, and the result says `clampedToPage`. Every partial render reports the `region` it shows in these coordinates, ready to pass back. The crop is rendered into the same budget, so a smaller rectangle means bigger pixels, and it is never enlarged past the design's own resolution.\n\nPreviewing a block that is NOT a page renders it IN PLACE on its page — background and neighbours included — so you score what is actually on the page. `export` still produces the block alone when you need it with an alpha channel. For native-resolution certainty, `export` the page and open its `httpUrl`.\n\nTo look at an ASSET rather than the design — an image you just generated, one the customer uploaded, or one an asset search returned — pass `uri` instead: the `uri` (or `meta.thumbUri`) an earlier tool result in this session gave you, never one you assembled or found on the web. An image an asset source lists shows as its thumbnail; a stored one too large to show comes back downscaled when this deployment can shrink its format. Nothing is rendered and no design is touched; you simply see the picture.",
+            "description": "Render blocks (almost always pages) to inline images so you can see the result.\n\n`blockIds` is a LIST, rendered in the order you give it: `[pageId]` for one page, `[a, b]` for a subset, or OMIT it entirely to preview every page of the design in document order.\n\n`design` names the design to render. Its last state is loaded before rendering, so the ids always resolve against that design's scene.\n\nPreview several blocks at once when REVIEWING or capturing a finished design — a whole deck in one call, or just the pages a fix touched. While BUILDING a multi-page design, keep previewing each page right after you build it: batching there does not avoid the bugs, it only delays finding them.\n\nAnimated or video designs (any scene mode): pass `time` (seconds along the timeline of what is rendered — the page, since a block is previewed in place on it; 0 = first frame) to render any frame as a still — use `export format=mp4` for motion. `time` applies to every block in the call, and each timed preview (and every preview of a Video-mode scene) returns `{blockId, time, duration}` JSON alongside its image; `duration` is the scrubbable range.\n\nOutput is always PNG (lossless — thin lines render exactly). EACH block gets the full 0.25 megapixel budget, adjusted to its own aspect ratio — a square page renders 512×512, a 1:4 page 256×1024. There are no size or format knobs, and at most 10 blocks render per call.\n\nTo SEE SMALL TYPE as it is actually set — legal copy, a caption, a label — the simplest zoom is to pass THAT BLOCK'S id: `blockIds: [<textId>]` renders it on its page, framed, with context around it. No coordinates needed.\n\nFor a tighter or arbitrary crop, pass `region`: a rectangle `{x, y, width, height}` with ONE id in `blockIds`. It is measured from the top-left corner of that block's PAGE, in the design's units (the page's own width and height bound it) — the same numbers on page 1 and page 5, and NOT pixels of a preview image you already have. `globalBoundingBox` is in scene coordinates: for a block, subtract its page's `globalBoundingBox` x and y, or pass back the `region` a `preview` with `blockIds: [<blockId>]` reported. A rectangle that runs off the page is trimmed to it, one that misses it is moved onto it, and the result says `clampedToPage`. Every partial render reports the `region` it shows in these coordinates, ready to pass back. The crop is rendered into the same budget, so a smaller rectangle means bigger pixels, and it is never enlarged past the design's own resolution.\n\nPreviewing a block that is NOT a page renders it IN PLACE on its page — background and neighbours included — so you score what is actually on the page. `export` still produces the block alone when you need it with an alpha channel. For native-resolution certainty, `export` the page and open its `httpUrl`.\n\nTo look at an ASSET rather than the design — an image you just generated, one the customer uploaded, or one an asset search returned — pass `uri` instead: the `uri` (or `meta.thumbUri`) an earlier tool result in this session gave you, never one you assembled or found on the web. An image an asset source lists shows as its thumbnail; a stored one too large to show comes back downscaled when this deployment can shrink its format. Nothing is rendered and no design is touched; you simply see the picture.",
             "inputSchema": {
               "type": "object",
               "properties": {
                 "design": {
                   "type": "string",
-                  "description": "The design this call is about: its `uri`, verbatim as `import` or `designs` gave it."
+                  "description": "The design this call is about: its `uri`, verbatim as `import` or `designs` gave it. Required, except with `uri` (an asset's preview)."
                 },
                 "uri": {
                   "type": "string",
@@ -500,7 +500,10 @@
                   }
                 }
               },
-              "additionalProperties": false
+              "additionalProperties": false,
+              "required": [
+                "design"
+              ]
             },
             "annotations": {
               "readOnlyHint": true
@@ -801,7 +804,7 @@
             "name": "judge",
             "description": "The quality gate and the rules every design is built to. Read it, with its design-rules.md, before the first `edit` of any design: the rules are what you build to, and the gate is the mandatory step before reporting a design done. Also when the user asks for a design review, score, audit, or QA, or when a design needs remediation after a failed review. The axes, the gate, the scorecard format and the remediation loop are defined in this skill's body — do not judge from memory of this description.",
             "mimeType": "text/markdown",
-            "size": 30086
+            "size": 30045
           },
           {
             "uri": "skill://codesign/launch-video/SKILL.md",
@@ -822,7 +825,7 @@
             "name": "localize",
             "description": "Use when creating or fixing translated / localized variants of an existing CoDesign / CE.SDK design (e.g. de/ja/ru/ar editions); when a localized edition's text blocks or decorative elements have drifted, re-centered, or resized away from the source layout; when translated copy is tofu, overflowing, mis-tracked, or the wrong font after a language swap; or when loading a non-Latin script (Cyrillic / CJK / Arabic RTL / Vietnamese) font into a scene. Also for animated / video designs: longer holds, re-timed reveals, a new voice-over and captions per language.",
             "mimeType": "text/markdown",
-            "size": 35013
+            "size": 35021
           },
           {
             "uri": "skill://codesign/models/SKILL.md",
@@ -857,7 +860,7 @@
             "name": "video-thumbnail-template",
             "description": "Use when building a reusable thumbnail template and design guideline for a video channel (YouTube and other 16:9 video platforms) — from a channel link whose latest thumbnails set the style, from one or more example thumbnails or designs, or from scratch; or when making new thumbnails from such a template, one at a time or in a batch.",
             "mimeType": "text/markdown",
-            "size": 9670
+            "size": 9680
           }
         ]
       },
@@ -961,7 +964,7 @@
             "resources": [
               {
                 "uri": "skill://codesign/brand/SKILL.md",
-                "digest": "sha256:5815a5fe6a5c8f1d74deb1efb11f002e9b4c12737e5c01219143374cf099219d",
+                "digest": "sha256:5a03859a2424d6da16cebc902d7d7010e02d96ad53608d22dd3a84927f27485a",
                 "size": 33828
               },
               {
@@ -1117,8 +1120,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/judge/SKILL.md",
-                "digest": "sha256:43f47e4228ff350a3a26b4181ec0e4c53ddbd31638660a01a7553cc5ac5ae11d",
-                "size": 30086
+                "digest": "sha256:c73d48e7060ee8ee0002e014dcc111d188bfd2857cd781788da705198e4366d6",
+                "size": 30045
               },
               {
                 "uri": "skill://codesign/judge/design-rules.md",
@@ -1176,8 +1179,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/localize/SKILL.md",
-                "digest": "sha256:e687d6f62dbedcdab38dd100cf7c3b9c90d46252938579641dc6b27ee5164a8f",
-                "size": 35013
+                "digest": "sha256:4ecb45b33d2f8cf2c10f775511e403f503729a6927ad5c5de54f1ccf84797605",
+                "size": 35021
               },
               {
                 "uri": "skill://codesign/localize/reference/arabic.md",
@@ -1285,7 +1288,7 @@
             "resources": [
               {
                 "uri": "skill://codesign/resize/SKILL.md",
-                "digest": "sha256:811e6aaa8d548344a4e9541a3360686543f7eeccdec58fd021d713844a0b263b",
+                "digest": "sha256:2ed95028f802c4d1c8cabd4b556cf7f0e07aa9fb8aaf67e73c8d13d8500b7fc4",
                 "size": 6293
               },
               {
@@ -1295,8 +1298,8 @@
               },
               {
                 "uri": "skill://codesign/resize/workflow.md",
-                "digest": "sha256:605666ece17e479ca60509b7821992a9a13758437936be7ed2ccb09052931a0f",
-                "size": 20950
+                "digest": "sha256:be8abe593e0ef51fa2badb8d111acaf663bed44994cfdb7432d59d929ecb5e3e",
+                "size": 20958
               }
             ]
           },
@@ -1324,8 +1327,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/video-thumbnail-template/SKILL.md",
-                "digest": "sha256:f7c588a5f3a8ba80b5054b931f5bfec33139fd77398eefccb680faa6d195fc40",
-                "size": 9670
+                "digest": "sha256:d5936421e3edb08ba8a3469c1e4252f2a6ee0f45c5e4cfdb67fe559253a708bf",
+                "size": 9680
               }
             ]
           }
@@ -1371,13 +1374,13 @@
           },
           {
             "name": "preview",
-            "description": "Render blocks (almost always pages) to inline images so you can see the result.\n\n`blockIds` is a LIST, rendered in the order you give it: `[pageId]` for one page, `[a, b]` for a subset, or OMIT it entirely to preview every page of the design in document order.\n\n`design` names the design to render. Its last state is loaded before rendering, so the ids always resolve against that design's scene.\n\nPreview several blocks at once when REVIEWING or capturing a finished design — a whole deck in one call, or just the pages a fix touched. While BUILDING a multi-page design, keep previewing each page right after you build it: batching there does not avoid the bugs, it only delays finding them.\n\nAnimated or video designs (any scene mode): pass `time` (seconds along the timeline of what is rendered — the page, since a block is previewed in place on it; 0 = first frame) to render any frame as a still — use `export format=mp4` for motion. `time` applies to every block in the call, and each timed preview (and every preview of a Video-mode scene) returns `{blockId, time, duration}` JSON alongside its image; `duration` is the scrubbable range.\n\nOutput is always PNG (lossless — thin lines render exactly). EACH block gets the full 0.25 megapixel budget, adjusted to its own aspect ratio — a square page renders 512×512, a 1:4 page 256×1024. There are no size or format knobs, and at most 10 blocks render per call.\n\nTo SEE SMALL TYPE as it is actually set — legal copy, a caption, a label — the simplest zoom is to pass THAT BLOCK'S id: `blockIds: [<textId>]` renders it on its page, framed, with context around it. No coordinates needed.\n\nFor a tighter or arbitrary crop, pass `region`: a rectangle `{x, y, width, height}` with ONE id in `blockIds`. It is measured from the top-left corner of that block's PAGE, in the design's units (the page's own width and height bound it) — the same numbers on page 1 and page 5, and NOT pixels of a preview image you already have. `globalBoundingBox` is in scene coordinates: for a block, subtract its page's `globalBoundingBox` x and y, or pass back the `region` a `preview({ blockIds: [<blockId>] })` reported. A rectangle that runs off the page is trimmed to it, one that misses it is moved onto it, and the result says `clampedToPage`. Every partial render reports the `region` it shows in these coordinates, ready to pass back. The crop is rendered into the same budget, so a smaller rectangle means bigger pixels, and it is never enlarged past the design's own resolution.\n\nPreviewing a block that is NOT a page renders it IN PLACE on its page — background and neighbours included — so you score what is actually on the page. `export` still produces the block alone when you need it with an alpha channel. For native-resolution certainty, `export` the page and open its `httpUrl`.\n\nTo look at an ASSET rather than the design — an image you just generated, one the customer uploaded, or one an asset search returned — pass `uri` instead: the `uri` (or `meta.thumbUri`) an earlier tool result in this session gave you, never one you assembled or found on the web. An image an asset source lists shows as its thumbnail; a stored one too large to show comes back downscaled when this deployment can shrink its format. Nothing is rendered and no design is touched; you simply see the picture.",
+            "description": "Render blocks (almost always pages) to inline images so you can see the result.\n\n`blockIds` is a LIST, rendered in the order you give it: `[pageId]` for one page, `[a, b]` for a subset, or OMIT it entirely to preview every page of the design in document order.\n\n`design` names the design to render. Its last state is loaded before rendering, so the ids always resolve against that design's scene.\n\nPreview several blocks at once when REVIEWING or capturing a finished design — a whole deck in one call, or just the pages a fix touched. While BUILDING a multi-page design, keep previewing each page right after you build it: batching there does not avoid the bugs, it only delays finding them.\n\nAnimated or video designs (any scene mode): pass `time` (seconds along the timeline of what is rendered — the page, since a block is previewed in place on it; 0 = first frame) to render any frame as a still — use `export format=mp4` for motion. `time` applies to every block in the call, and each timed preview (and every preview of a Video-mode scene) returns `{blockId, time, duration}` JSON alongside its image; `duration` is the scrubbable range.\n\nOutput is always PNG (lossless — thin lines render exactly). EACH block gets the full 0.25 megapixel budget, adjusted to its own aspect ratio — a square page renders 512×512, a 1:4 page 256×1024. There are no size or format knobs, and at most 10 blocks render per call.\n\nTo SEE SMALL TYPE as it is actually set — legal copy, a caption, a label — the simplest zoom is to pass THAT BLOCK'S id: `blockIds: [<textId>]` renders it on its page, framed, with context around it. No coordinates needed.\n\nFor a tighter or arbitrary crop, pass `region`: a rectangle `{x, y, width, height}` with ONE id in `blockIds`. It is measured from the top-left corner of that block's PAGE, in the design's units (the page's own width and height bound it) — the same numbers on page 1 and page 5, and NOT pixels of a preview image you already have. `globalBoundingBox` is in scene coordinates: for a block, subtract its page's `globalBoundingBox` x and y, or pass back the `region` a `preview` with `blockIds: [<blockId>]` reported. A rectangle that runs off the page is trimmed to it, one that misses it is moved onto it, and the result says `clampedToPage`. Every partial render reports the `region` it shows in these coordinates, ready to pass back. The crop is rendered into the same budget, so a smaller rectangle means bigger pixels, and it is never enlarged past the design's own resolution.\n\nPreviewing a block that is NOT a page renders it IN PLACE on its page — background and neighbours included — so you score what is actually on the page. `export` still produces the block alone when you need it with an alpha channel. For native-resolution certainty, `export` the page and open its `httpUrl`.\n\nTo look at an ASSET rather than the design — an image you just generated, one the customer uploaded, or one an asset search returned — pass `uri` instead: the `uri` (or `meta.thumbUri`) an earlier tool result in this session gave you, never one you assembled or found on the web. An image an asset source lists shows as its thumbnail; a stored one too large to show comes back downscaled when this deployment can shrink its format. Nothing is rendered and no design is touched; you simply see the picture.",
             "inputSchema": {
               "type": "object",
               "properties": {
                 "design": {
                   "type": "string",
-                  "description": "The design this call is about: its `uri`, verbatim as `import` or `designs` gave it."
+                  "description": "The design this call is about: its `uri`, verbatim as `import` or `designs` gave it. Required, except with `uri` (an asset's preview)."
                 },
                 "uri": {
                   "type": "string",
@@ -1783,7 +1786,10 @@
                   }
                 }
               },
-              "additionalProperties": false
+              "additionalProperties": false,
+              "required": [
+                "design"
+              ]
             },
             "annotations": {
               "readOnlyHint": true
@@ -2064,7 +2070,7 @@
             "name": "judge",
             "description": "The quality gate and the rules every design is built to. Read it, with its design-rules.md, before the first `edit` of any design: the rules are what you build to, and the gate is the mandatory step before reporting a design done. Also when the user asks for a design review, score, audit, or QA, or when a design needs remediation after a failed review. The axes, the gate, the scorecard format and the remediation loop are defined in this skill's body — do not judge from memory of this description.",
             "mimeType": "text/markdown",
-            "size": 30086
+            "size": 30045
           },
           {
             "uri": "skill://codesign/launch-video/SKILL.md",
@@ -2085,7 +2091,7 @@
             "name": "localize",
             "description": "Use when creating or fixing translated / localized variants of an existing CoDesign / CE.SDK design (e.g. de/ja/ru/ar editions); when a localized edition's text blocks or decorative elements have drifted, re-centered, or resized away from the source layout; when translated copy is tofu, overflowing, mis-tracked, or the wrong font after a language swap; or when loading a non-Latin script (Cyrillic / CJK / Arabic RTL / Vietnamese) font into a scene. Also for animated / video designs: longer holds, re-timed reveals, a new voice-over and captions per language.",
             "mimeType": "text/markdown",
-            "size": 35013
+            "size": 35021
           },
           {
             "uri": "skill://codesign/models/SKILL.md",
@@ -2120,7 +2126,7 @@
             "name": "video-thumbnail-template",
             "description": "Use when building a reusable thumbnail template and design guideline for a video channel (YouTube and other 16:9 video platforms) — from a channel link whose latest thumbnails set the style, from one or more example thumbnails or designs, or from scratch; or when making new thumbnails from such a template, one at a time or in a batch.",
             "mimeType": "text/markdown",
-            "size": 9670
+            "size": 9680
           }
         ]
       },
@@ -2224,7 +2230,7 @@
             "resources": [
               {
                 "uri": "skill://codesign/brand/SKILL.md",
-                "digest": "sha256:5815a5fe6a5c8f1d74deb1efb11f002e9b4c12737e5c01219143374cf099219d",
+                "digest": "sha256:5a03859a2424d6da16cebc902d7d7010e02d96ad53608d22dd3a84927f27485a",
                 "size": 33828
               },
               {
@@ -2380,8 +2386,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/judge/SKILL.md",
-                "digest": "sha256:43f47e4228ff350a3a26b4181ec0e4c53ddbd31638660a01a7553cc5ac5ae11d",
-                "size": 30086
+                "digest": "sha256:c73d48e7060ee8ee0002e014dcc111d188bfd2857cd781788da705198e4366d6",
+                "size": 30045
               },
               {
                 "uri": "skill://codesign/judge/design-rules.md",
@@ -2439,8 +2445,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/localize/SKILL.md",
-                "digest": "sha256:e687d6f62dbedcdab38dd100cf7c3b9c90d46252938579641dc6b27ee5164a8f",
-                "size": 35013
+                "digest": "sha256:4ecb45b33d2f8cf2c10f775511e403f503729a6927ad5c5de54f1ccf84797605",
+                "size": 35021
               },
               {
                 "uri": "skill://codesign/localize/reference/arabic.md",
@@ -2548,7 +2554,7 @@
             "resources": [
               {
                 "uri": "skill://codesign/resize/SKILL.md",
-                "digest": "sha256:811e6aaa8d548344a4e9541a3360686543f7eeccdec58fd021d713844a0b263b",
+                "digest": "sha256:2ed95028f802c4d1c8cabd4b556cf7f0e07aa9fb8aaf67e73c8d13d8500b7fc4",
                 "size": 6293
               },
               {
@@ -2558,8 +2564,8 @@
               },
               {
                 "uri": "skill://codesign/resize/workflow.md",
-                "digest": "sha256:605666ece17e479ca60509b7821992a9a13758437936be7ed2ccb09052931a0f",
-                "size": 20950
+                "digest": "sha256:be8abe593e0ef51fa2badb8d111acaf663bed44994cfdb7432d59d929ecb5e3e",
+                "size": 20958
               }
             ]
           },
@@ -2587,8 +2593,8 @@
             "resources": [
               {
                 "uri": "skill://codesign/video-thumbnail-template/SKILL.md",
-                "digest": "sha256:f7c588a5f3a8ba80b5054b931f5bfec33139fd77398eefccb680faa6d195fc40",
-                "size": 9670
+                "digest": "sha256:d5936421e3edb08ba8a3469c1e4252f2a6ee0f45c5e4cfdb67fe559253a708bf",
+                "size": 9680
               }
             ]
           }
