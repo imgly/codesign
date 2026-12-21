@@ -1,5 +1,5 @@
 {
-  "runtime": "0.9.1-next.20261221155715.g73b5d2c",
+  "runtime": "0.9.1-next.20261221205740.gbbcbdfc",
   "protocolVersions": [
     "2025-11-25",
     "2025-06-18",
@@ -25,7 +25,7 @@
     },
     "serverInfo": {
       "name": "codesign",
-      "version": "0.9.1-next.20261221155715.g73b5d2c",
+      "version": "0.9.1-next.20261221205740.gbbcbdfc",
       "websiteUrl": "https://codesign.co",
       "icons": [
         {
