@@ -1,5 +1,5 @@
 {
-  "runtime": "0.9.1-canary.20261223073218.gdd6ab9f",
+  "runtime": "0.9.1-canary.20261223135126.g9380b7f",
   "protocolVersions": [
     "2025-11-25",
     "2025-06-18",
@@ -25,7 +25,7 @@
     },
     "serverInfo": {
       "name": "codesign",
-      "version": "0.9.1-canary.20261223073218.gdd6ab9f",
+      "version": "0.9.1-canary.20261223135126.g9380b7f",
       "websiteUrl": "https://codesign.co",
       "icons": [
         {
