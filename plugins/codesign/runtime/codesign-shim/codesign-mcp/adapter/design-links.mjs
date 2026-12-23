@@ -45,7 +45,7 @@ function designLinks(first, connect, onLink) {
 		busy.delete(link);
 		if (retired.delete(link)) link.close();
 	};
-	/** Before import/open on main: move main off a unit that a design channel uses. */
+	/** Before import on main: move main off a unit that a design channel uses. */
 	const freeMain = async () => {
 		const unit = main.unit();
 		if (unit === void 0) return;
