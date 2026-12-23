@@ -4,6 +4,37 @@ import { randomUUID } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 
 //#region ../codesign-router/dist/config/unit-config.js
+function telemetryChoice(client, machine, releaseBuild) {
+	const off = machine.reports === "off";
+	const usage = client?.usage !== void 0 ? {
+		usage: client.usage,
+		usageDecidedBy: "client"
+	} : off ? {
+		usage: false,
+		usageDecidedBy: "machine"
+	} : machine.analytics === "denied" ? {
+		usage: false,
+		usageDecidedBy: "consent"
+	} : {
+		usage: releaseBuild,
+		usageDecidedBy: "default"
+	};
+	const errors = client?.errors !== void 0 ? {
+		errors: client.errors,
+		errorsDecidedBy: "client"
+	} : off ? {
+		errors: false,
+		errorsDecidedBy: "machine"
+	} : {
+		errors: releaseBuild,
+		errorsDecidedBy: "default"
+	};
+	return {
+		...usage,
+		...errors,
+		...off && { machineOptOut: true }
+	};
+}
 const ON = /* @__PURE__ */ new Set([
 	"on",
 	"true",
@@ -65,4 +96,4 @@ function workspacePathFromEnv(env, cwd) {
 }
 
 //#endregion
-export { clientConfigFromEnv, workspacePathFromEnv };
+export { clientConfigFromEnv, telemetryChoice, workspacePathFromEnv };

@@ -8,6 +8,28 @@ import { randomUUID } from "node:crypto";
 //#region src/adapter/remote.ts
 /** How often a call is resent to its unit after the router died under it. */
 const RESENDS = 3;
+const REFUSED_RETRY_MS = 5e3;
+const REFUSED = /* @__PURE__ */ new Set([
+	"ENOENT",
+	"ECONNREFUSED",
+	"ECONNRESET",
+	"EAGAIN"
+]);
+/** Start the router and connect; a refused connect (a router dying after the start's probe) starts it again. */
+async function reachRouter(opts, closed) {
+	const until = Date.now() + REFUSED_RETRY_MS;
+	for (;;) {
+		if (closed()) throw new Error("the link was closed");
+		await opts.startRouter();
+		try {
+			return await connectUnix(opts.socket);
+		} catch (err) {
+			const code = err.code;
+			if (code === void 0 || !REFUSED.has(code) || Date.now() > until) throw err;
+			await new Promise((resolve) => setTimeout(resolve, 50));
+		}
+	}
+}
 const ROUTER_RESTARTED = "The CoDesign server restarted during this call. Call it again.";
 /** Connects and opens the channel, so the first request needs no wait. */
 async function connectRemote(opts) {
@@ -40,14 +62,16 @@ async function connectRemote(opts) {
 		...opts.chatClientKind !== void 0 ? { chatClientKind: opts.chatClientKind } : {},
 		...opts.chatHarness !== void 0 ? { chatHarness: opts.chatHarness } : {},
 		...opts.oneShot === true ? { oneShot: true } : {},
+		...opts.designPerCall === true ? { designPerCall: true } : {},
 		...rejoin !== void 0 ? { session: rejoin } : opts.attach !== void 0 ? { attach: opts.attach } : {}
 	}, { timeoutMs: CHANNEL_OPEN_MS });
-	const connect = async () => {
-		await opts.startRouter();
-		const next = new Peer(await connectUnix(opts.socket), {
+	const connect = async (retry = false) => {
+		const next = new Peer(await reachRouter(opts, () => closed), {
 			role: "client",
 			remote: "router"
 		});
+		let handedOff = false;
+		next.on("server.handoff", () => handedOff = true);
 		let opened;
 		try {
 			routerVersion = (await next.request("hello", {
@@ -70,7 +94,8 @@ async function connectRemote(opts) {
 			if (closed) throw new Error("the link was closed");
 		} catch (err) {
 			next.close();
-			throw err;
+			if (retry || closed || !handedOff) throw err;
+			return connect(true);
 		}
 		peer = next;
 		channel = opened.channel;

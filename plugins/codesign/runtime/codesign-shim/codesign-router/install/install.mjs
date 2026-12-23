@@ -49,9 +49,10 @@ async function noteOutcome(paths, outcome) {
 	}, { name: "install-outcomes.json" }).catch(() => void 0);
 }
 var InstallError = class extends Error {
-	constructor(kind, message) {
+	constructor(kind, message, network = false) {
 		super(message);
 		this.kind = kind;
+		this.network = network;
 		this.name = "InstallError";
 	}
 };
@@ -109,19 +110,36 @@ function recordAccepted(paths, manifest) {
 		}
 	});
 }
+/** The whole manifest request, as the launcher's `manifestClient`. */
+const MANIFEST_TIMEOUT_MS = 6e4;
 async function fetchManifest(channel, opts = {}) {
 	const env = opts.env ?? process.env;
 	const releaseBuild = opts.releaseBuild ?? true;
 	const url = `${releaseBase(channel, env, releaseBuild)}/latest-${channel}.json`;
-	const response = await (opts.fetch ?? globalThis.fetch)(url, opts.signal !== void 0 ? { signal: opts.signal } : void 0).catch((err) => {
-		if (opts.signal?.aborted) throw stopped();
-		throw new InstallError("download", `${url}: ${err instanceof Error ? err.message : String(err)}`);
-	});
-	if (!response.ok) throw new InstallError("download", `${url}: HTTP ${response.status}`);
-	return verifyManifest(await response.json().catch(() => {
-		if (opts.signal?.aborted) throw stopped();
-		return {};
-	}), opts.publicKeys ?? (!releaseBuild && env.IMGLY_CODESIGN_PUBLIC_KEY !== void 0 ? [env.IMGLY_CODESIGN_PUBLIC_KEY] : RUNTIME_PUBLIC_KEYS), channel);
+	const timeoutMs = opts.timeoutMs ?? 6e4;
+	const limit = idleLimit(timeoutMs, opts.signal);
+	const get = async () => {
+		const response = await (opts.fetch ?? globalThis.fetch)(url, { signal: opts.signal === void 0 ? limit.abort.signal : AbortSignal.any([limit.abort.signal, opts.signal]) }).catch((err) => {
+			if (opts.signal?.aborted) throw stopped();
+			throw new InstallError("download", `${url}: ${err instanceof Error ? err.message : String(err)}`, true);
+		});
+		if (!response.ok) throw new InstallError("download", `${url}: HTTP ${response.status}`);
+		return await response.json().catch(() => {
+			if (opts.signal?.aborted) throw stopped();
+			return {};
+		});
+	};
+	let signed;
+	try {
+		signed = await Promise.race([get(), limit.stalled.catch(() => {
+			if (opts.signal?.aborted) throw stopped();
+			throw new InstallError("download", `${url}: no answer within ${timeoutMs / 1e3} s`, true);
+		})]);
+	} finally {
+		limit.stop();
+	}
+	const keys = opts.publicKeys ?? (!releaseBuild && env.IMGLY_CODESIGN_PUBLIC_KEY !== void 0 ? [env.IMGLY_CODESIGN_PUBLIC_KEY] : RUNTIME_PUBLIC_KEYS);
+	return verifyManifest(signed, keys, channel);
 }
 function readUpdateState(paths) {
 	try {
@@ -410,12 +428,12 @@ function activate(paths, version, platform = process.platform) {
 	}
 }
 /** Download, check and unpack into a fresh temporary directory under `parent`; returns it. Nothing is left on failure. */
-async function unpackArtifact(artifact, parent, progress, fetchImpl = globalThis.fetch, unpacking, signal) {
+async function unpackArtifact(artifact, parent, progress, fetchImpl = globalThis.fetch, unpacking, signal, idleMs = DOWNLOAD_IDLE_MS) {
 	if (signal?.aborted) throw stopped();
 	const dir = join(parent, `.staging-${process.pid}-${Math.random().toString(36).slice(2, 8)}`);
 	const archive = `${dir}.tar.gz`;
 	try {
-		const sum = await downloadWithRetry(artifact, archive, progress, fetchImpl, signal);
+		const sum = await downloadWithRetry(artifact, archive, progress, fetchImpl, idleMs, signal);
 		if (sum !== artifact.sha256) throw new InstallError("checksum", `${artifact.url}: sha256 ${sum}, expected ${artifact.sha256}`);
 		if (unpacking !== void 0) progress(unpacking);
 		mkdirSync(dir, { recursive: true });
@@ -433,30 +451,91 @@ async function unpackArtifact(artifact, parent, progress, fetchImpl = globalThis
 }
 /** A pause before the one retry of a download that failed on the network. */
 const RETRY_PAUSE_MS = 1e3;
+/** A download that gets no byte for this long is cut, as the launcher's own (`downloadIdle`). */
+const DOWNLOAD_IDLE_MS = 6e4;
 /** Stream `artifact` into `file`, once more after a network error (never after an HTTP status or a wrong size); returns its sha256. */
-async function downloadWithRetry(artifact, file, progress, fetchImpl, signal) {
+async function downloadWithRetry(artifact, file, progress, fetchImpl, idleMs, signal) {
 	const { url } = artifact;
 	for (let attempt = 1;; attempt++) try {
-		return await download(artifact, file, fetchImpl, signal);
+		return await download(artifact, file, fetchImpl, idleMs, signal);
 	} catch (err) {
 		if (signal?.aborted) throw stopped();
 		if (err instanceof InstallError) throw err;
 		const reason = err instanceof Error ? err.message : String(err);
-		if (attempt > 1) throw new InstallError("download", `${url}: ${reason}`);
+		if (attempt > 1) throw new InstallError("download", `${url}: ${reason}`, true);
 		progress(`retrying ${url} after: ${reason}`);
-		await new Promise((resolve) => setTimeout(resolve, RETRY_PAUSE_MS));
+		await new Promise((resolve) => {
+			const done = () => {
+				clearTimeout(pause);
+				signal?.removeEventListener("abort", done);
+				resolve();
+			};
+			const pause = setTimeout(done, RETRY_PAUSE_MS);
+			signal?.addEventListener("abort", done, { once: true });
+			if (signal?.aborted) done();
+		});
+		if (signal?.aborted) throw stopped();
 	}
 }
-/** Never more than the `size` the signed manifest names reaches `file`. */
-async function download({ url, size }, file, fetchImpl, signal) {
+/** Never more than the `size` the signed manifest names reaches `file`; no byte for `idleMs` fails it, even a fetch that ignores its signal. */
+async function download(artifact, file, fetchImpl, idleMs, signal) {
+	const idle = idleLimit(idleMs, signal);
+	const work = stream(artifact, file, fetchImpl, idle.abort, idle.touch, signal);
+	try {
+		return await Promise.race([work, idle.stalled]);
+	} catch (err) {
+		let settle;
+		await Promise.race([work.catch(() => void 0), new Promise((resolve) => settle = setTimeout(resolve, SETTLE_MS))]);
+		clearTimeout(settle);
+		throw err;
+	} finally {
+		idle.stop();
+	}
+}
+/** How long a cut download may take to close its file. */
+const SETTLE_MS = 1e3;
+/** Rejects `stalled` and aborts once `touch` was not called for `ms`, or as stopped when `signal` aborts; the race, not the signal, ends a fetch that hangs. */
+function idleLimit(ms, signal) {
 	const abort = new AbortController();
+	let timer;
+	let fire = (_err) => {};
+	const stalled = new Promise((_resolve, reject) => fire = reject);
+	const end = (err) => {
+		clearTimeout(timer);
+		abort.abort(err);
+		fire(err);
+	};
+	const touch = () => {
+		clearTimeout(timer);
+		timer = setTimeout(() => end(/* @__PURE__ */ new Error(`no data for ${ms / 1e3} s`)), ms);
+	};
+	const onStop = () => end(stopped());
+	touch();
+	signal?.addEventListener("abort", onStop, { once: true });
+	if (signal?.aborted) onStop();
+	return {
+		abort,
+		touch,
+		stalled,
+		stop: () => {
+			clearTimeout(timer);
+			signal?.removeEventListener("abort", onStop);
+		}
+	};
+}
+async function stream({ url, size }, file, fetchImpl, abort, touch, signal) {
 	const response = await fetchImpl(url, { signal: signal === void 0 ? abort.signal : AbortSignal.any([abort.signal, signal]) });
+	if (abort.signal.aborted) {
+		await response.body?.cancel().catch(() => void 0);
+		throw abort.signal.reason;
+	}
 	if (!response.ok || response.body === null) throw new InstallError("download", `${url}: HTTP ${response.status}`);
 	const hash = createHash("sha256");
 	let received = 0;
 	let oversize;
 	try {
 		await pipeline(Readable.fromWeb(response.body), new Transform({ transform(chunk, _encoding, done) {
+			touch();
 			received += chunk.length;
 			if (received > size) {
 				oversize = new InstallError("download", `${url}: the server sent more than the ${size} bytes the release names`);
@@ -465,7 +544,7 @@ async function download({ url, size }, file, fetchImpl, signal) {
 			}
 			hash.update(chunk);
 			done(null, chunk);
-		} }), createWriteStream(file));
+		} }), createWriteStream(file), { signal: abort.signal });
 	} catch (err) {
 		throw oversize ?? err;
 	}
@@ -660,4 +739,4 @@ function writeAtomic(file, text) {
 }
 
 //#endregion
-export { CHANNELS, InstallError, RUNTIME_PUBLIC_KEYS, WORKSPACE_FORMAT_FLOOR, activate, alive, assertAcceptable, collect, currentPlatform, currentVersion, fetchManifest, installRelease, keyIdOf, linkEnginePack, onCollect, readUpdateState, recordAccepted, releaseBase, tarCommand, unpackArtifact, untar, verifyManifest, versionComplete, withInstallLock, writeUpdateState };
+export { CHANNELS, DOWNLOAD_IDLE_MS, InstallError, MANIFEST_TIMEOUT_MS, RUNTIME_PUBLIC_KEYS, WORKSPACE_FORMAT_FLOOR, activate, alive, assertAcceptable, collect, currentPlatform, currentVersion, fetchManifest, installRelease, keyIdOf, linkEnginePack, onCollect, readUpdateState, recordAccepted, releaseBase, tarCommand, unpackArtifact, untar, verifyManifest, versionComplete, withInstallLock, writeUpdateState };

@@ -1,19 +1,19 @@
 import { ProtocolError } from "../../codesign-router/peer/ndjson.mjs";
 
 //#region src/adapter/design-links.ts
-/** The tools whose call may name its design (the unit's `DESIGN_TOOLS`). */
 const DESIGN_TOOLS = [
 	"edit",
 	"preview",
 	"export",
 	"scorecard",
 	"checklist",
+	"view",
 	"rename"
 ];
 /** The tools that move the unit they run on to another design. */
-const MOVES = ["import", "open"];
+const MOVES = ["import"];
 /** The design a call names, when its tool takes one. */
-const designOf = (name, args) => DESIGN_TOOLS.includes(name) && typeof args.design === "string" ? args.design : void 0;
+const designOf = (name, args) => DESIGN_TOOLS.includes(name) && typeof args.design === "string" && args.design !== "" ? args.design : void 0;
 /** The unit holds another design than the call named: open that design's unit and send the call there. */
 const notHeld = (err) => err instanceof ProtocolError && err.kind === "not_live";
 /** connect(attach) opens a channel on attach's unit; connect() on a new unit. */
@@ -45,7 +45,7 @@ function designLinks(first, connect, onLink) {
 		busy.delete(link);
 		if (retired.delete(link)) link.close();
 	};
-	/** Before import/open on main: move main off a unit that a design channel uses. */
+	/** Before import on main: move main off a unit that a design channel uses. */
 	const freeMain = async () => {
 		const unit = main.unit();
 		if (unit === void 0) return;

@@ -22,6 +22,7 @@ const METHOD_TIMEOUTS = {
 	"styles.copy": null,
 	"styles.delete": null,
 	"styles.migrate": null,
+	"store.installFolder": null,
 	"pack.remove": null,
 	"pack.create": null,
 	"agent.signin.code": null,

@@ -11,6 +11,7 @@ import { answersOnceStarted } from "./codesign-shim/codesign-router/router/hando
 import { startServer } from "./codesign-shim/codesign-router/client/index.mjs";
 import { checkDue, checkWhenDue, createUpdater } from "./codesign-shim/codesign-router/install/updater.mjs";
 import { renderAnswers } from "./codesign-shim/codesign-mcp/runtime/shim/answers.mjs";
+import { fallbackFacts, fallbackReason, reportFallback } from "./codesign-shim/codesign-mcp/runtime/shim/fallback-report.mjs";
 import { routerChannel, runAdapter } from "./codesign-shim/codesign-mcp/adapter/main.mjs";
 import { spawn } from "node:child_process";
 import { appendFileSync, closeSync, createReadStream, existsSync, fstatSync, mkdirSync, openSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
@@ -64,7 +65,9 @@ function readSnapshot() {
 /** Before the install: the lists from the snapshot; a call waits for the install, then everything goes through the router. */
 function snapshotChannel(snapshot, client, opts) {
 	let live;
+	let liveOpened;
 	let connecting;
+	let closed = false;
 	const progress = /* @__PURE__ */ new Set();
 	const toolsChanged = /* @__PURE__ */ new Set();
 	const designChanged = /* @__PURE__ */ new Set();
@@ -79,6 +82,8 @@ function snapshotChannel(snapshot, client, opts) {
 			throw err;
 		});
 		startFailure = void 0;
+		if (closed) opened.link.close();
+		liveOpened = opened;
 		live = opened.link;
 		opened.link.onProgress((p) => {
 			for (const listener of progress) listener(p);
@@ -140,37 +145,60 @@ function snapshotChannel(snapshot, client, opts) {
 		}
 	};
 	ready().catch(() => void 0);
-	return {
-		link: {
-			request: (async (method, params) => {
-				if (live !== void 0) return live.request(method, params);
-				switch (method) {
-					case "tools.list": return { tools: snapshot.toolsFor[client.name ?? ""] ?? snapshot.tools };
-					case "instructions": return { text: snapshot.instructions };
-					case "skills.list": return { skills: snapshot.skills };
-					case "prompts.list": return { prompts: snapshot.prompts };
-					case "tools.cancel":
-						waiting.get(String(params.call))?.();
-						return {};
-					case "tools.call": return waitAndCall(params);
-					default: return (await ready()).request(method, params);
-				}
-			}),
-			onProgress(listener) {
-				progress.add(listener);
-				return () => progress.delete(listener);
-			},
-			onToolsChanged: (listener) => void toolsChanged.add(listener),
-			onDesignChanged: (listener) => void designChanged.add(listener),
-			close: () => live?.close()
+	const link = {
+		request: (async (method, params) => {
+			if (live !== void 0) return live.request(method, params);
+			switch (method) {
+				case "tools.list": return { tools: snapshot.toolsFor[client.name ?? ""] ?? snapshot.tools };
+				case "instructions": return { text: snapshot.instructions };
+				case "skills.list": return { skills: snapshot.skills };
+				case "prompts.list": return { prompts: snapshot.prompts };
+				case "tools.cancel":
+					waiting.get(String(params.call))?.();
+					return {};
+				case "tools.call": return waitAndCall(params);
+				default: return (await ready()).request(method, params);
+			}
+		}),
+		onProgress(listener) {
+			progress.add(listener);
+			return () => progress.delete(listener);
 		},
+		onToolsChanged: (listener) => void toolsChanged.add(listener),
+		onDesignChanged: (listener) => void designChanged.add(listener),
+		close: () => {
+			closed = true;
+			live?.close();
+		}
+	};
+	return {
+		link,
 		instructions: snapshot.instructions,
-		version: snapshot.runtime
+		version: snapshot.runtime,
+		designs: (onLink) => {
+			let routed;
+			const live = () => routed ??= liveOpened?.designs?.(onLink);
+			return {
+				main: () => ({
+					request: (method, params) => (live()?.main() ?? link).request(method, params),
+					onProgress: (listener) => (live()?.main() ?? link).onProgress(listener)
+				}),
+				use: async (name, args) => live()?.use(name, args) ?? {
+					link,
+					done: () => void 0
+				},
+				drop: (design, refused) => live()?.drop(design, refused),
+				close: () => (live() ?? link).close()
+			};
+		}
 	};
 }
 async function runMcp(env = process.env) {
 	const paths = runtimePaths(runtimeHome(env));
 	const snapshot = readSnapshot();
+	const reason = fallbackReason(env);
+	delete env.IMGLY_CODESIGN_FALLBACK;
+	if (reason !== void 0) reportFallback(env, paths, { facts: fallbackFacts(reason, env, snapshot?.runtime) });
 	const progressMs = progressEveryMs(env);
 	const installed = () => cliCommand(paths, env) !== void 0;
 	const retryMs = installRetryMs(env);
@@ -325,7 +353,7 @@ function lastInstallFailure(paths, from) {
 	} catch {
 		return;
 	}
-	return added.split("\n").map((line) => /install failed: (.*)$/.exec(line)?.[1]).filter((reason) => reason !== void 0).at(-1);
+	return added.split("\n").map((line) => /install failed: (?:network: )?(.*)$/.exec(line)?.[1]).filter((reason) => reason !== void 0).at(-1);
 }
 /** `bootstrap ensure` (or `check`) in a detached process that writes to logs/install.log. */
 function spawnInstaller(paths, env, verb = "ensure") {
@@ -379,7 +407,7 @@ async function runBootstrap(args, env = process.env) {
 	try {
 		version = await ensureInstalled(paths, env, say, core);
 	} catch (err) {
-		logInstall(paths, `install failed: ${err instanceof Error ? err.message : String(err)}`);
+		logInstall(paths, `install failed: ${err instanceof InstallError && err.network ? "network: " : ""}${err instanceof Error ? err.message : String(err)}`);
 		if (!toLog) throw err;
 		process.exitCode = 1;
 		return;
@@ -465,4 +493,4 @@ if (process.argv[1] !== void 0 && realpathSync(fileURLToPath(import.meta.url)) =
 }
 
 //#endregion
-export { cliCommand, ensureDaemon, ensureInstalled, ensureSeed, installRetryMs, nodeTooOld, progressEveryMs, runBootstrap, runMcp };
+export { cliCommand, ensureDaemon, ensureInstalled, ensureSeed, installRetryMs, nodeTooOld, progressEveryMs, runBootstrap, runMcp, snapshotChannel };
