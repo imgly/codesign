@@ -1,5 +1,5 @@
 import { InstallError, currentPlatform, currentVersion, fetchManifest, onCollect, readUpdateState, unpackArtifact, withInstallLock } from "./install.mjs";
-import { AGENTS, agentPins, npmInstallArgs, packVersion, patchStagedPack, stagedPackProblem } from "./agent-sources.mjs";
+import { AGENTS, agentPins, npmInstallArgs, packVersion, patchStagedPack, stagePackageJson, stagedPackProblem } from "./agent-sources.mjs";
 import { execFile } from "node:child_process";
 import { accessSync, constants, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -23,7 +23,7 @@ function coreManifest(paths, version) {
 		return;
 	}
 }
-/** The pack `version`'s core pins for agent `name`, `claude-0.93.0`; in a non-release build without that core, the checkout's pin. */
+/** The pack `version`'s core pins for agent `name`, `claude-0.119.0`; in a non-release build without that core, the checkout's pin. */
 function pinnedAgentPack(paths, name, version = currentVersion(paths), releaseBuild = true) {
 	const manifest = version === void 0 ? void 0 : coreManifest(paths, version);
 	if (manifest !== void 0) return manifest.agents?.[name];
@@ -121,7 +121,7 @@ function installFromNpm(paths, source, platform, dir, onProgress, npm = findNpm(
 		mkdirSync(stage);
 		try {
 			onProgress(`installing the ${source.name} agent ${packVersion(source)} from npm (a development build)`);
-			writeFileSync(join(stage, "package.json"), "{\"private\":true}");
+			writeFileSync(join(stage, "package.json"), stagePackageJson(source));
 			await new Promise((resolve, reject) => execFile(npm[0], [...npm.slice(1), ...npmInstallArgs(source, platform)], {
 				windowsHide: true,
 				cwd: stage,
