@@ -96,6 +96,7 @@ function runtimePaths(home, platform = process.platform) {
 		agents: {
 			claude: join(agents, "claude"),
 			codex: join(agents, "codex"),
+			antigravity: join(agents, "antigravity"),
 			packs: join(agents, "packs")
 		},
 		conversations,

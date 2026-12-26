@@ -87,7 +87,23 @@ function clientConfigFromEnv(env = process.env, releaseBuild = true, cwd = proce
 	};
 	const workspacePath = workspacePathFromEnv(env, cwd);
 	if (workspacePath !== void 0) config.workspacePath = workspacePath;
+	const store = storeEnvFromEnv(env.CODESIGN_STORE);
+	if (store !== void 0) config.store = {
+		enabled: true,
+		env: store
+	};
 	return config;
+}
+/** CODESIGN_STORE: `production` or `staging` (`on`, `1` and `true` mean production); none when off, unset or unknown. */
+function storeEnvFromEnv(value) {
+	const v = value?.trim().toLowerCase() ?? "";
+	if (v === "staging") return "staging";
+	if ([
+		"production",
+		"on",
+		"1",
+		"true"
+	].includes(v)) return "production";
 }
 /** The workspace folder CODESIGN_WORKSPACE names, trimmed; none when it is unset or blank. */
 function workspacePathFromEnv(env, cwd) {
@@ -96,4 +112,4 @@ function workspacePathFromEnv(env, cwd) {
 }
 
 //#endregion
-export { clientConfigFromEnv, telemetryChoice, workspacePathFromEnv };
+export { clientConfigFromEnv, storeEnvFromEnv, telemetryChoice, workspacePathFromEnv };

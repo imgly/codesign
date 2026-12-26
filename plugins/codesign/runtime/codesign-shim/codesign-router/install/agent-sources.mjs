@@ -13,9 +13,10 @@ const CODEX_TRIPLES = {
 const AGENTS = [{
 	name: "claude",
 	adapter: "@agentclientprotocol/claude-agent-acp",
-	version: "0.93.0",
+	version: "0.119.0",
 	sdk: "@anthropic-ai/claude-agent-sdk",
-	sdkVersion: "0.3.300",
+	sdkVersion: "0.3.354",
+	pinSdk: true,
 	cli: (platform) => ({
 		pkg: `@anthropic-ai/claude-agent-sdk-${platform}`,
 		bin: platform.startsWith("win32") ? "claude.exe" : "claude"
@@ -40,9 +41,16 @@ const AGENTS = [{
 function packVersion(agent) {
 	return agent.patch?.pack ?? agent.version;
 }
-/** What a core's manifest.json names under `agents`: agent → its pack, `claude-0.93.0`. */
+/** What a core's manifest.json names under `agents`: agent → its pack, `claude-0.119.0`. */
 function agentPins() {
 	return Object.fromEntries(AGENTS.map((a) => [a.name, `${a.name}-${packVersion(a)}`]));
+}
+/** The staging folder's package.json, where npm reads the SDK's override from. */
+function stagePackageJson(agent) {
+	return JSON.stringify({
+		private: true,
+		...agent.pinSdk && { overrides: { [agent.sdk]: agent.sdkVersion } }
+	});
 }
 /** `npm` arguments that install `agent`'s pack for `platform` into the current directory. */
 function npmInstallArgs(agent, platform) {
@@ -97,4 +105,4 @@ function patchStagedPack(agent, stage) {
 }
 
 //#endregion
-export { AGENTS, agentPins, applyDiff, npmInstallArgs, packVersion, patchStagedPack, stagedPackProblem };
+export { AGENTS, agentPins, applyDiff, npmInstallArgs, packVersion, patchStagedPack, stagePackageJson, stagedPackProblem };
