@@ -13,6 +13,7 @@ const METHOD_TIMEOUTS = {
 	"permission.request": null,
 	"agent.install": null,
 	"pack.install": null,
+	"store.install": null,
 	"workspace.import": null,
 	"assets.import": null,
 	"designs.remove": null,
@@ -24,6 +25,7 @@ const METHOD_TIMEOUTS = {
 	"styles.migrate": null,
 	"store.installFolder": null,
 	"pack.remove": null,
+	"store.remove": null,
 	"pack.create": null,
 	"agent.signin.code": null,
 	"draft.save": 3e4
